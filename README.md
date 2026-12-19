@@ -349,11 +349,14 @@ assets/
 
 docs/screenshots/              16 dashboard captures used in this README
 tools/
+  pipeline.ps1                 ONE-COMMAND orchestrator: brand -> build -> validate ->
+                               Desktop refresh+save -> capture -> redact -> kpis
   build-brand-assets.mjs       regenerate theme + logo PNG + 16 page backgrounds (needs sharp)
   build-sunbuggy-pbip.ps1      regenerate model + 6 topic reports from the CSVs
   build-all-report.mjs         re-assemble sunbuggy-all.Report from the topic reports
   validate-pbir-bindings.mjs   offline check: every field binding exists in TMDL
   verify-kpis.mjs              recompute headline KPIs straight from the CSVs
+  detect-canvas.mjs            auto-detect the canvas rect in a Desktop screenshot (no hardcoded crop)
   capture-screenshots.ps1      re-capture docs/screenshots from the open report
   redact-screenshots.ps1       mosaic employee names in 4 of the captures (run after capture)
   open-report.ps1              launch a .pbip, wait, report errors, screenshot
@@ -367,6 +370,12 @@ tools/
 ## Regenerating data & rebuilding the PBIP
 
 ```powershell
+# ONE COMMAND: brand assets -> PBIP build -> validate -> Desktop refresh + save
+#              -> screenshots -> redaction -> KPI check
+powershell -ExecutionPolicy Bypass -File tools\pipeline.ps1 -CloseDesktop
+# (run a subset: -Stages validate,kpis   or   -Stages capture,redact)
+
+# --- or the manual steps ---
 # 1. regenerate any topic's mock data (seeded, deterministic)
 cd vehicle-telematics
 npm install          # first time only (@faker-js/faker)
@@ -400,6 +409,9 @@ business rule.
   captures screenshots for design review.
 - `tools/capture-screenshots.ps1` + `tools/redact-screenshots.ps1` — recapture this
   README's screenshots from the open report and mosaic employee names in four pages.
+- `tools/pipeline.ps1` — runs all of the above in sequence with verification gates
+  (fails loudly if the bindings are invalid, the refresh never completes or `cache.abf`
+  is not written). Canvas crop is auto-detected by `tools/detect-canvas.mjs`.
 
 ---
 
