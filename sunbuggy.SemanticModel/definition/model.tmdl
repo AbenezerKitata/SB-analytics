@@ -1,0 +1,57 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_tips", "dim_payment_method", "dim_tip_policy", "dim_tip_source", "fact_work_orders", "dim_failure_code", "dim_priority", "dim_repair_category", "dim_repair_shift", "dim_technician", "dim_work_order_status", "dim_work_type", "fact_po_lines", "dim_part", "dim_part_category", "dim_po_status", "dim_purchase_order", "dim_supplier", "fact_trips", "fact_pings", "fact_events", "fact_daily_vehicle_summary", "dim_driver", "dim_event_type", "dim_geofence_zone", "dim_terrain", "dim_trip_purpose", "dim_weather_condition", "fact_shifts", "fact_daily_labor_summary", "dim_employee_shift_pattern", "dim_shift_status", "dim_shift_type", "dim_date", "dim_employee", "dim_location", "dim_role", "dim_tour", "dim_vehicle"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_tips
+ref table dim_payment_method
+ref table dim_tip_policy
+ref table dim_tip_source
+ref table fact_work_orders
+ref table dim_failure_code
+ref table dim_priority
+ref table dim_repair_category
+ref table dim_repair_shift
+ref table dim_technician
+ref table dim_work_order_status
+ref table dim_work_type
+ref table fact_po_lines
+ref table dim_part
+ref table dim_part_category
+ref table dim_po_status
+ref table dim_purchase_order
+ref table dim_supplier
+ref table fact_trips
+ref table fact_pings
+ref table fact_events
+ref table fact_daily_vehicle_summary
+ref table dim_driver
+ref table dim_event_type
+ref table dim_geofence_zone
+ref table dim_terrain
+ref table dim_trip_purpose
+ref table dim_weather_condition
+ref table fact_shifts
+ref table fact_daily_labor_summary
+ref table dim_employee_shift_pattern
+ref table dim_shift_status
+ref table dim_shift_type
+ref table dim_date
+ref table dim_employee
+ref table dim_location
+ref table dim_role
+ref table dim_tour
+ref table dim_vehicle
+
+ref cultureInfo en-US
+

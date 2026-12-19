@@ -1,0 +1,39 @@
+PatternID,EmployeeID,MondayFlag,TuesdayFlag,WednesdayFlag,ThursdayFlag,FridayFlag,SaturdayFlag,SundayFlag,UsualShiftTypeID,TargetHoursPerWeek,PatternNote
+1,1,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern
+2,2,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern
+3,3,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern
+4,4,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+5,5,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+6,6,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+7,7,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+8,8,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+9,9,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+10,10,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+11,11,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+12,12,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+13,13,0,1,0,1,0,1,0,1,14,Part-Time — 3 days/week
+14,14,1,1,1,0,1,1,1,1,35,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+15,15,1,1,1,0,1,1,1,1,28,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+16,16,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+17,17,0,1,0,1,0,1,0,1,23,Part-Time — 3 days/week
+18,18,1,1,1,0,1,1,1,1,32,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+19,19,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+20,20,1,1,1,0,1,1,1,1,35,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+21,21,1,1,1,0,1,1,1,1,35,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+22,22,1,1,1,0,1,1,1,1,30,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+23,23,1,1,1,1,1,1,1,2,40,"Full-Time — guest-facing, works weekends on rotation"
+24,24,1,1,1,1,1,1,1,2,40,"Full-Time — guest-facing, works weekends on rotation"
+25,25,1,1,1,1,1,1,1,2,40,"Full-Time — guest-facing, works weekends on rotation"
+26,26,0,1,0,1,0,1,0,2,21,Part-Time — 3 days/week
+27,27,0,1,0,1,0,1,0,2,18,Part-Time — 3 days/week
+28,28,1,1,1,0,1,1,1,2,33,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+29,29,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+30,30,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+31,31,0,1,0,1,0,1,0,1,19,Part-Time — 3 days/week
+32,32,1,1,1,1,1,1,1,1,40,"Full-Time — guest-facing, works weekends on rotation"
+33,33,1,1,1,0,1,1,1,1,34,Seasonal — spring/fall peak heavy (fades in summer heat & winter)
+34,34,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern (weekend on-call rotation)
+35,35,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern (weekend on-call rotation)
+36,36,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern (weekend on-call rotation)
+37,37,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern (weekend on-call rotation)
+38,38,1,1,1,1,1,0,0,1,40,Full-Time weekday pattern (weekend on-call rotation)

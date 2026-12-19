@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  40,
+                     "z":  0,
+                     "x":  40,
+                     "tabOrder":  0,
+                     "height":  460
+                 },
+    "name":  "v01Visuale7bc395f014a286d",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_repair_category"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "RepairCategoryName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "RepairCategoryName",
+                                                                                             "queryRef":  "dim_repair_category.RepairCategoryName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_work_orders"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Work Orders"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Work Orders",
+                                                                                      "queryRef":  "fact_work_orders.Work Orders"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

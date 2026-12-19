@@ -1,0 +1,52 @@
+[
+  {
+    "EventTypeID": 1,
+    "EventTypeName": "Harsh Braking",
+    "Description": "Deceleration below −0.40 g."
+  },
+  {
+    "EventTypeID": 2,
+    "EventTypeName": "Rapid Acceleration",
+    "Description": "Acceleration above +0.35 g."
+  },
+  {
+    "EventTypeID": 3,
+    "EventTypeName": "Overspeed",
+    "Description": "Above the zone speed limit."
+  },
+  {
+    "EventTypeID": 4,
+    "EventTypeName": "Prolonged Idle",
+    "Description": "Engine idling > 5 min stationary."
+  },
+  {
+    "EventTypeID": 5,
+    "EventTypeName": "Sharp Cornering",
+    "Description": "Lateral g above 0.45 in a turn."
+  },
+  {
+    "EventTypeID": 6,
+    "EventTypeName": "Geofence Exit",
+    "Description": "Left the assigned operating zone."
+  },
+  {
+    "EventTypeID": 7,
+    "EventTypeName": "DTC Raised",
+    "Description": "Diagnostic trouble code stored."
+  },
+  {
+    "EventTypeID": 8,
+    "EventTypeName": "Low Fuel",
+    "Description": "Fuel level below 15%."
+  },
+  {
+    "EventTypeID": 9,
+    "EventTypeName": "Low Battery",
+    "Description": "Battery voltage below 11.8 V."
+  },
+  {
+    "EventTypeID": 10,
+    "EventTypeName": "Trip Interrupted",
+    "Description": "Trip ended early (breakdown/weather)."
+  }
+]

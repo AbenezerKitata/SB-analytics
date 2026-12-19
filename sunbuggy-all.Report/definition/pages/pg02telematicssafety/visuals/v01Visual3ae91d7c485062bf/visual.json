@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 280,
+    "y": 40,
+    "z": 0,
+    "x": 40,
+    "tabOrder": 0,
+    "height": 170
+  },
+  "name": "v01Visual3ae91d7c485062bf",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_trips"
+                    }
+                  },
+                  "Property": "Harsh Events per 100 km"
+                }
+              },
+              "nativeQueryRef": "Harsh Events per 100 km",
+              "queryRef": "fact_trips.Harsh Events per 100 km"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

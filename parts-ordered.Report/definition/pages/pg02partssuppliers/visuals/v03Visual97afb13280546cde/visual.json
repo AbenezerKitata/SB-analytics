@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  580,
+                     "z":  2,
+                     "x":  980,
+                     "tabOrder":  2,
+                     "height":  420
+                 },
+    "name":  "v03Visual97afb13280546cde",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_supplier"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "SupplierName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "SupplierName",
+                                                                                             "queryRef":  "dim_supplier.SupplierName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_po_lines"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Fill Rate"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Fill Rate",
+                                                                                      "queryRef":  "fact_po_lines.Fill Rate"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

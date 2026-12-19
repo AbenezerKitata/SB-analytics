@@ -1,0 +1,52 @@
+[
+  {
+    "TechnicianID": 34,
+    "EmployeeCode": "EMP-034",
+    "FullName": "Twila Leannon",
+    "HomeLocationID": 1,
+    "HireDate": "2022-08-23",
+    "TerminationDate": "",
+    "HourlyWageUSD": 25.04,
+    "CertificationLevel": "ASE Master"
+  },
+  {
+    "TechnicianID": 35,
+    "EmployeeCode": "EMP-035",
+    "FullName": "Franco Windler-Fritsch",
+    "HomeLocationID": 3,
+    "HireDate": "2021-05-11",
+    "TerminationDate": "",
+    "HourlyWageUSD": 29.68,
+    "CertificationLevel": "ASE Master"
+  },
+  {
+    "TechnicianID": 36,
+    "EmployeeCode": "EMP-036",
+    "FullName": "Elise Bashirian",
+    "HomeLocationID": 2,
+    "HireDate": "2023-03-23",
+    "TerminationDate": "",
+    "HourlyWageUSD": 27.3,
+    "CertificationLevel": "ASE Certified"
+  },
+  {
+    "TechnicianID": 37,
+    "EmployeeCode": "EMP-037",
+    "FullName": "Jo Gottlieb",
+    "HomeLocationID": 1,
+    "HireDate": "2024-08-17",
+    "TerminationDate": "2025-04-30",
+    "HourlyWageUSD": 26.69,
+    "CertificationLevel": "Factory-Trained"
+  },
+  {
+    "TechnicianID": 38,
+    "EmployeeCode": "EMP-038",
+    "FullName": "Dawn Kuhn",
+    "HomeLocationID": 1,
+    "HireDate": "2025-04-24",
+    "TerminationDate": "",
+    "HourlyWageUSD": 31.1,
+    "CertificationLevel": "ASE Certified"
+  }
+]

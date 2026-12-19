@@ -1,0 +1,29 @@
+[
+  {
+    "LocationID": 1,
+    "LocationCode": "LV-NELLIS",
+    "LocationName": "Nellis Dunes",
+    "City": "Las Vegas",
+    "State": "NV",
+    "LocationType": "Flagship",
+    "OperatingSeason": "Open year-round"
+  },
+  {
+    "LocationID": 2,
+    "LocationCode": "LV-JEAN",
+    "LocationName": "Jean Dry Lake",
+    "City": "Jean",
+    "State": "NV",
+    "LocationType": "Satellite",
+    "OperatingSeason": "Open year-round"
+  },
+  {
+    "LocationID": 3,
+    "LocationCode": "LV-APEX",
+    "LocationName": "Apex — Valley of Fire Corridor",
+    "City": "Moapa",
+    "State": "NV",
+    "LocationType": "Seasonal Satellite",
+    "OperatingSeason": "Mar–May & Sep–Oct (weather permitting)"
+  }
+]

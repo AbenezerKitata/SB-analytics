@@ -1,0 +1,8 @@
+{
+  "name": "pg03telematicsfleet",
+  "displayOption": "FitToPage",
+  "width": 1920,
+  "height": 1080,
+  "displayName": "Telematics · Fleet & Zones",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json"
+}

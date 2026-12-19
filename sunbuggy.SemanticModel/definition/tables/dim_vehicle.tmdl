@@ -1,0 +1,84 @@
+table dim_vehicle
+	lineageTag: 65708a93-539d-4ea7-9db9-b3f8acde2b0a
+
+	column VehicleID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: e8e76193-797e-4878-a708-02f564181c39
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleCode
+		dataType: string
+		lineageTag: f4657aea-6c93-4975-bd94-4bf5e3e2577e
+		summarizeBy: none
+		sourceColumn: VehicleCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleClass
+		dataType: string
+		lineageTag: 8a528b68-610b-44f9-aae8-8320104428df
+		summarizeBy: none
+		sourceColumn: VehicleClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacitySeats
+		dataType: int64
+		formatString: 0
+		lineageTag: c3392793-b3e9-473b-9adb-f7a04ceae4c5
+		summarizeBy: sum
+		sourceColumn: CapacitySeats
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 412c4d52-968a-40eb-a543-8d4b0119d891
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 99deb072-d0b1-432f-ab89-754409ab21fe
+		summarizeBy: sum
+		sourceColumn: ModelYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nickname
+		dataType: string
+		lineageTag: 47f09d90-f889-4986-98fd-e6de20503bec
+		summarizeBy: none
+		sourceColumn: Nickname
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperationalStatus
+		dataType: string
+		lineageTag: f8c57cc5-c3e2-403a-8229-d66ed01da3ca
+		summarizeBy: none
+		sourceColumn: OperationalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vehicle = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_vehicle.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"VehicleID", Int64.Type}, {"VehicleCode", type text}, {"VehicleClass", type text}, {"CapacitySeats", Int64.Type}, {"LocationID", Int64.Type}, {"ModelYear", Int64.Type}, {"Nickname", type text}, {"OperationalStatus", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

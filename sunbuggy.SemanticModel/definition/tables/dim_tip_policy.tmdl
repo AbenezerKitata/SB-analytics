@@ -1,0 +1,61 @@
+table dim_tip_policy
+	lineageTag: 17f9265d-4ae1-4503-9f2a-95733ac8c22b
+
+	column PolicyID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 09c51870-6145-4519-b1bf-b50d883e9aff
+		summarizeBy: count
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: d5f353de-a0e2-42ad-bb87-ab17b4ae78ee
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 99fa4e49-4f0d-439c-943d-8ffb3941b54f
+		summarizeBy: sum
+		sourceColumn: EffectiveYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column PoolContributionPct
+		dataType: double
+		lineageTag: f5e5f410-25a1-499f-ae29-c5b3299e0df5
+		summarizeBy: sum
+		sourceColumn: PoolContributionPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Notes
+		dataType: string
+		lineageTag: 61f71dde-eab6-47b7-ac1d-d4de902b8be6
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tip_policy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_tip_policy.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PolicyID", Int64.Type}, {"LocationID", Int64.Type}, {"EffectiveYear", Int64.Type}, {"PoolContributionPct", type number}, {"Notes", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

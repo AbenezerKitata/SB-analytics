@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  280,
+                     "y":  40,
+                     "z":  3,
+                     "x":  940,
+                     "tabOrder":  3,
+                     "height":  170
+                 },
+    "name":  "v04Visualfae19cb0674d2358",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Data":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Measure":  {
+                                                                                                                       "Expression":  {
+                                                                                                                                          "SourceRef":  {
+                                                                                                                                                            "Entity":  "fact_work_orders"
+                                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                       "Property":  "Total Downtime Hours"
+                                                                                                                   }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "Total Downtime Hours",
+                                                                                         "queryRef":  "fact_work_orders.Total Downtime Hours"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "cardVisual",
+                   "drillFilterOtherVisuals":  true
+               }
+}

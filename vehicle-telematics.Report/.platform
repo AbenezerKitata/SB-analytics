@@ -1,0 +1,11 @@
+{
+    "config":  {
+                   "version":  "2.0",
+                   "logicalId":  "4b9298e6-d514-41f9-90b4-b838256f4fa5"
+               },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata":  {
+                     "displayName":  "vehicle-telematics",
+                     "type":  "Report"
+                 }
+}

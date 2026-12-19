@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  650,
+                     "z":  5,
+                     "x":  40,
+                     "tabOrder":  5,
+                     "height":  380
+                 },
+    "name":  "v06Visual01b846af9c2ed357",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_part"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "PartName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "PartName",
+                                                                                             "queryRef":  "dim_part.PartName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_po_lines"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Total Ordered Value USD"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Total Ordered Value USD",
+                                                                                      "queryRef":  "fact_po_lines.Total Ordered Value USD"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

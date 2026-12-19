@@ -1,0 +1,41 @@
+table dim_work_order_status
+	lineageTag: 26c1dea0-287e-423d-b5d2-2981dd7e465c
+
+	column StatusID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: d026287d-b12d-41c5-b262-a6cf2569f4fd
+		summarizeBy: count
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusName
+		dataType: string
+		lineageTag: e89f3281-4a1c-40eb-b676-b1e53f4f3222
+		summarizeBy: none
+		sourceColumn: StatusName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 6ba77664-7bfe-471a-a8d1-8a2c55683114
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_work_order_status = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\dim_work_order_status.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"StatusID", Int64.Type}, {"StatusName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

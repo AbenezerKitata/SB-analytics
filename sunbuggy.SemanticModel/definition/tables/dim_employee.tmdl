@@ -1,0 +1,112 @@
+table dim_employee
+	lineageTag: fea80a20-2afe-4826-adb1-ee9e9cb1fe14
+
+	column EmployeeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 03538d3a-3f6d-4951-8d12-19b3cc3bc62e
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCode
+		dataType: string
+		lineageTag: 204a9ba5-d253-472a-98cd-7b777e63df1b
+		summarizeBy: none
+		sourceColumn: EmployeeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: 1ee9de1c-7306-4d0b-9f3e-71873a7068b9
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 86be5182-6f9a-47d2-ac9a-acd08e46ef9e
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e289e0b-67fe-4905-8a23-aa2851855c00
+		summarizeBy: count
+		sourceColumn: RoleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c3ea1ab-1129-4496-b92a-d24162591b4c
+		summarizeBy: count
+		sourceColumn: HomeLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 504ae849-f7e2-4298-8f0f-d513c67115db
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerminationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: acd1d14b-e47e-44f3-8705-fb0f6b4e78d0
+		summarizeBy: none
+		sourceColumn: TerminationDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmploymentType
+		dataType: string
+		lineageTag: fb4fc556-0d31-45b4-8279-5df53dbd8591
+		summarizeBy: none
+		sourceColumn: EmploymentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipEligibleFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d2b5aec-df60-4d32-aa37-f0921bac4b28
+		summarizeBy: sum
+		sourceColumn: TipEligibleFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyWageUSD
+		dataType: double
+		lineageTag: 4bf1d356-7c58-4b28-bc15-fb8aa7a038e9
+		summarizeBy: sum
+		sourceColumn: HourlyWageUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_employee.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"EmployeeID", Int64.Type}, {"EmployeeCode", type text}, {"FullName", type text}, {"Gender", type text}, {"RoleID", Int64.Type}, {"HomeLocationID", Int64.Type}, {"HireDate", type datetime}, {"TerminationDate", type datetime}, {"EmploymentType", type text}, {"TipEligibleFlag", Int64.Type}, {"HourlyWageUSD", type number}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

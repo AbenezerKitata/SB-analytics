@@ -1,0 +1,110 @@
+[
+  {
+    "ZoneID": 1,
+    "ZoneName": "Nellis Main Bowl",
+    "LocationID": 1,
+    "ZoneType": "Operating",
+    "SpeedLimitKph": 50,
+    "TerrainID": 1,
+    "Description": "Primary guest operating area at Nellis."
+  },
+  {
+    "ZoneID": 2,
+    "ZoneName": "Nellis North Dunes",
+    "LocationID": 1,
+    "ZoneType": "Operating",
+    "SpeedLimitKph": 55,
+    "TerrainID": 1,
+    "Description": "Northern dune field, steeper bowls."
+  },
+  {
+    "ZoneID": 3,
+    "ZoneName": "Nellis South Practice Loop",
+    "LocationID": 1,
+    "ZoneType": "Training",
+    "SpeedLimitKph": 35,
+    "TerrainID": 1,
+    "Description": "Training and warm-up loop."
+  },
+  {
+    "ZoneID": 4,
+    "ZoneName": "Nellis Staging & Pits",
+    "LocationID": 1,
+    "ZoneType": "Staging",
+    "SpeedLimitKph": 15,
+    "TerrainID": 5,
+    "Description": "Check-in, fueling and pits."
+  },
+  {
+    "ZoneID": 5,
+    "ZoneName": "Nellis Access Road",
+    "LocationID": 1,
+    "ZoneType": "Transit",
+    "SpeedLimitKph": 70,
+    "TerrainID": 4,
+    "Description": "Paved access/egress road."
+  },
+  {
+    "ZoneID": 6,
+    "ZoneName": "Jean Dry Lake Bed",
+    "LocationID": 2,
+    "ZoneType": "Operating",
+    "SpeedLimitKph": 65,
+    "TerrainID": 2,
+    "Description": "Fast, flat lakebed runs."
+  },
+  {
+    "ZoneID": 7,
+    "ZoneName": "Jean Wash Trail",
+    "LocationID": 2,
+    "ZoneType": "Operating",
+    "SpeedLimitKph": 45,
+    "TerrainID": 3,
+    "Description": "Rocky wash singletrack."
+  },
+  {
+    "ZoneID": 8,
+    "ZoneName": "Jean Staging & Parking",
+    "LocationID": 2,
+    "ZoneType": "Staging",
+    "SpeedLimitKph": 15,
+    "TerrainID": 5,
+    "Description": "Parking and check-in area."
+  },
+  {
+    "ZoneID": 9,
+    "ZoneName": "Apex Corridor Dunes",
+    "LocationID": 3,
+    "ZoneType": "Operating",
+    "SpeedLimitKph": 50,
+    "TerrainID": 1,
+    "Description": "Valley of Fire corridor dunes."
+  },
+  {
+    "ZoneID": 10,
+    "ZoneName": "Apex Valley View Ridge",
+    "LocationID": 3,
+    "ZoneType": "Scenic",
+    "SpeedLimitKph": 40,
+    "TerrainID": 3,
+    "Description": "Scenic ridge overlook route."
+  },
+  {
+    "ZoneID": 11,
+    "ZoneName": "Apex Staging",
+    "LocationID": 3,
+    "ZoneType": "Staging",
+    "SpeedLimitKph": 15,
+    "TerrainID": 5,
+    "Description": "Seasonal satellite staging."
+  },
+  {
+    "ZoneID": 12,
+    "ZoneName": "Maintenance Yard — Nellis",
+    "LocationID": 1,
+    "ZoneType": "Maintenance",
+    "SpeedLimitKph": 20,
+    "TerrainID": 5,
+    "Description": "Workshop yard for test runs."
+  }
+]

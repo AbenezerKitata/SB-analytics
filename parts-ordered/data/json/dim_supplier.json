@@ -1,0 +1,112 @@
+[
+  {
+    "SupplierID": 1,
+    "SupplierCode": "SUP-001",
+    "SupplierName": "Desert Parts Direct",
+    "City": "Las Vegas",
+    "State": "NV",
+    "SupplierSpecialty": "General off-road parts",
+    "BaseLeadDays": 2,
+    "PaymentTerms": "Net 30",
+    "IsLocalFlag": 1
+  },
+  {
+    "SupplierID": 2,
+    "SupplierCode": "SUP-002",
+    "SupplierName": "Silver State Off-Road Supply",
+    "City": "Reno",
+    "State": "NV",
+    "SupplierSpecialty": "Suspension & performance parts",
+    "BaseLeadDays": 4,
+    "PaymentTerms": "Net 30",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 3,
+    "SupplierCode": "SUP-003",
+    "SupplierName": "Mojave Moto Parts",
+    "City": "St. George",
+    "State": "UT",
+    "SupplierSpecialty": "CVT & drivetrain",
+    "BaseLeadDays": 3,
+    "PaymentTerms": "Net 15",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 4,
+    "SupplierCode": "SUP-004",
+    "SupplierName": "Neon City Tire & Wheel",
+    "City": "Las Vegas",
+    "State": "NV",
+    "SupplierSpecialty": "Tires & wheels",
+    "BaseLeadDays": 2,
+    "PaymentTerms": "Net 30",
+    "IsLocalFlag": 1
+  },
+  {
+    "SupplierID": 5,
+    "SupplierCode": "SUP-005",
+    "SupplierName": "AllTerrain Electric",
+    "City": "Phoenix",
+    "State": "AZ",
+    "SupplierSpecialty": "Electrical components",
+    "BaseLeadDays": 5,
+    "PaymentTerms": "Net 45",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 6,
+    "SupplierCode": "SUP-006",
+    "SupplierName": "Summit Cooling Systems",
+    "City": "Denver",
+    "State": "CO",
+    "SupplierSpecialty": "Cooling systems",
+    "BaseLeadDays": 6,
+    "PaymentTerms": "Net 30",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 7,
+    "SupplierCode": "SUP-007",
+    "SupplierName": "Baja Fabrications",
+    "City": "San Diego",
+    "State": "CA",
+    "SupplierSpecialty": "Body & fabrication",
+    "BaseLeadDays": 7,
+    "PaymentTerms": "Net 15",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 8,
+    "SupplierCode": "SUP-008",
+    "SupplierName": "QuickShip Parts Warehouse",
+    "City": "Dallas",
+    "State": "TX",
+    "SupplierSpecialty": "National warehouse / emergency",
+    "BaseLeadDays": 2,
+    "PaymentTerms": "Net 7",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 9,
+    "SupplierCode": "SUP-009",
+    "SupplierName": "OEM Direct Powersports",
+    "City": "National",
+    "State": "—",
+    "SupplierSpecialty": "OEM genuine parts",
+    "BaseLeadDays": 8,
+    "PaymentTerms": "Net 45",
+    "IsLocalFlag": 0
+  },
+  {
+    "SupplierID": 10,
+    "SupplierCode": "SUP-010",
+    "SupplierName": "Valley Fluids & Lube",
+    "City": "Las Vegas",
+    "State": "NV",
+    "SupplierSpecialty": "Fluids & consumables",
+    "BaseLeadDays": 1,
+    "PaymentTerms": "Net 30",
+    "IsLocalFlag": 1
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "TipSourceID": 1,
+    "TipSourceName": "On-Tour Cash",
+    "IsPooledFlag": 0,
+    "Description": "Handed to the guide during/at end of tour."
+  },
+  {
+    "TipSourceID": 2,
+    "TipSourceName": "Post-Tour Card Gratuity",
+    "IsPooledFlag": 0,
+    "Description": "Added to the guest card after the tour."
+  },
+  {
+    "TipSourceID": 3,
+    "TipSourceName": "Group / Charter Gratuity",
+    "IsPooledFlag": 0,
+    "Description": "Larger parties and corporate groups (usually card)."
+  },
+  {
+    "TipSourceID": 4,
+    "TipSourceName": "Pooled Tips",
+    "IsPooledFlag": 1,
+    "Description": "Pool share credited to front-desk / shuttle staff."
+  },
+  {
+    "TipSourceID": 5,
+    "TipSourceName": "Post-Rental Tip",
+    "IsPooledFlag": 0,
+    "Description": "Tip left after an unguided private rental."
+  }
+]

@@ -1,0 +1,192 @@
+table fact_daily_labor_summary
+	lineageTag: fbe2e18c-1aa6-49c5-9601-a949fb50c48d
+
+	measure 'Location Days' = COUNTROWS(fact_daily_labor_summary)
+		formatString: #,##0
+		lineageTag: 5b65e36c-2419-4130-b400-f0709a442cf5
+
+	measure 'Avg Daily Utilisation %' = AVERAGE(fact_daily_labor_summary[UtilizationPct])
+		formatString: 0.0
+		lineageTag: ee922349-a5ce-40a5-b9b0-cbbd195bf2f4
+
+	column DailyLaborID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 6f06f195-4f06-45fc-bfe3-ca629594f8a2
+		summarizeBy: count
+		sourceColumn: DailyLaborID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateID
+		dataType: int64
+		formatString: 0
+		lineageTag: f850f2c8-3102-48cd-9ad1-56ad0f4f7e0d
+		summarizeBy: count
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 51d0cedd-86e6-4bc2-a2b2-fbbf93c4fdfe
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledShiftCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b118e8d-13b4-4c74-955d-08793e744a43
+		summarizeBy: sum
+		sourceColumn: ScheduledShiftCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualHeadcount
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eecea04-7921-4a15-8b74-ce4b3307fa2c
+		summarizeBy: sum
+		sourceColumn: ActualHeadcount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledHours
+		dataType: double
+		lineageTag: a760082e-89a3-47a3-9182-c0f656534005
+		summarizeBy: sum
+		sourceColumn: ScheduledHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualHours
+		dataType: double
+		lineageTag: 16392b85-5da9-41f8-9f58-25bb5eed0ced
+		summarizeBy: sum
+		sourceColumn: ActualHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeHours
+		dataType: double
+		lineageTag: 61277be6-03ad-4a63-bf2e-3aa3b44af037
+		summarizeBy: sum
+		sourceColumn: OvertimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeShiftCount
+		dataType: int64
+		formatString: 0
+		lineageTag: fb21c9ec-295e-4408-a129-d9930fbaba07
+		summarizeBy: sum
+		sourceColumn: OvertimeShiftCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbsenceCount
+		dataType: int64
+		formatString: 0
+		lineageTag: f3c2952d-a4b9-422d-ad06-39094db1aa71
+		summarizeBy: sum
+		sourceColumn: AbsenceCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PTOCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 03bf44a0-c119-4636-80e1-2eb138ef0b64
+		summarizeBy: sum
+		sourceColumn: PTOCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SentHomeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 482e052a-8b09-4563-b68d-6a230b445f29
+		summarizeBy: sum
+		sourceColumn: SentHomeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingCount
+		dataType: int64
+		formatString: 0
+		lineageTag: b22fb13b-77c0-41f0-a2b6-4ec7df11f08e
+		summarizeBy: sum
+		sourceColumn: TrainingCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancelledShiftCount
+		dataType: int64
+		formatString: 0
+		lineageTag: b460df49-c478-4b41-9d31-786c01d408e4
+		summarizeBy: sum
+		sourceColumn: CancelledShiftCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column BorrowedShiftCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 38790135-93eb-4927-9b79-01ace6732335
+		summarizeBy: sum
+		sourceColumn: BorrowedShiftCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LaborCostUSD
+		dataType: double
+		lineageTag: e1f37a66-27c6-41e1-9c3c-237168ce8695
+		summarizeBy: sum
+		sourceColumn: LaborCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgActualHoursPerWorkedShift
+		dataType: double
+		lineageTag: a37d41b9-d908-46e8-8124-1d4f6c7ffa7f
+		summarizeBy: sum
+		sourceColumn: AvgActualHoursPerWorkedShift
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UtilizationPct
+		dataType: double
+		lineageTag: 63534cf5-1e19-42e1-af8d-0f74aebe7abb
+		summarizeBy: sum
+		sourceColumn: UtilizationPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_daily_labor_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-scheduling\data\csv\fact_daily_labor_summary.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DailyLaborID", Int64.Type}, {"DateID", Int64.Type}, {"LocationID", Int64.Type}, {"ScheduledShiftCount", Int64.Type}, {"ActualHeadcount", Int64.Type}, {"ScheduledHours", type number}, {"ActualHours", type number}, {"OvertimeHours", type number}, {"OvertimeShiftCount", Int64.Type}, {"AbsenceCount", Int64.Type}, {"PTOCount", Int64.Type}, {"SentHomeCount", Int64.Type}, {"TrainingCount", Int64.Type}, {"CancelledShiftCount", Int64.Type}, {"BorrowedShiftCount", Int64.Type}, {"LaborCostUSD", type number}, {"AvgActualHoursPerWorkedShift", type number}, {"UtilizationPct", type number}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

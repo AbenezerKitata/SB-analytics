@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  280,
+                     "y":  40,
+                     "z":  3,
+                     "x":  940,
+                     "tabOrder":  3,
+                     "height":  170
+                 },
+    "name":  "v04Visualc109fe357a8db642",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Data":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Measure":  {
+                                                                                                                       "Expression":  {
+                                                                                                                                          "SourceRef":  {
+                                                                                                                                                            "Entity":  "fact_shifts"
+                                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                       "Property":  "Labor Cost USD"
+                                                                                                                   }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "Labor Cost USD",
+                                                                                         "queryRef":  "fact_shifts.Labor Cost USD"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "cardVisual",
+                   "drillFilterOtherVisuals":  true
+               }
+}

@@ -1,0 +1,324 @@
+table fact_work_orders
+	lineageTag: a030a8ba-e83a-4541-8290-114b9128f5a4
+
+	measure 'Work Orders' = COUNTROWS(fact_work_orders)
+		formatString: #,##0
+		lineageTag: b27c1366-8413-4302-a0b4-907c5c3c5555
+
+	measure 'Completed Work Orders' = CALCULATE(COUNTROWS(fact_work_orders), fact_work_orders[StatusID] = 1)
+		formatString: #,##0
+		lineageTag: 2ff8e214-dd8a-4c46-b137-6bbff51b90e7
+
+	measure 'Total Repair Cost USD' = SUM(fact_work_orders[TotalCostUSD])
+		formatString: #,##0
+		lineageTag: 106086c7-52da-4083-85dd-8ca12f9bf0bb
+
+	measure 'Total Labor Cost USD' = SUM(fact_work_orders[LaborCostUSD])
+		formatString: #,##0
+		lineageTag: c3e22b05-f185-497f-9023-3a880b2fb854
+
+	measure 'Total Parts Cost USD' = SUM(fact_work_orders[PartsCostUSD])
+		formatString: #,##0
+		lineageTag: 929a94ed-562c-487d-8b7d-6e438f5b7fae
+
+	measure 'Total Downtime Hours' = SUM(fact_work_orders[DowntimeHours])
+		formatString: #,##0
+		lineageTag: d80cbabd-190a-47d2-8be7-1fd11c9d0f6f
+
+	measure 'Avg Labor Hours' = AVERAGE(fact_work_orders[ActualLaborHours])
+		formatString: 0.0
+		lineageTag: 029fa834-272b-426a-ad2a-457cef742fa7
+
+	measure 'MTTR Hours' = DIVIDE([Total Downtime Hours], [Completed Work Orders])
+		formatString: 0.0
+		lineageTag: a472326c-9e78-4efc-9f14-375f08383997
+
+	measure 'Corrective Share' = DIVIDE(CALCULATE(COUNTROWS(fact_work_orders), fact_work_orders[WorkTypeID] = 1), COUNTROWS(fact_work_orders))
+		formatString: 0.0%
+		lineageTag: 36590c60-405b-4540-bbb5-ce23aea2de4b
+
+	measure 'Parts Pending Backlog' = CALCULATE(COUNTROWS(fact_work_orders), fact_work_orders[StatusID] = 5)
+		formatString: #,##0
+		lineageTag: 617bcb4d-f3e5-47f4-8f3c-52248459eae0
+
+	measure 'Warranty Recovery USD' = CALCULATE([Total Repair Cost USD], fact_work_orders[WarrantyClaimFlag] = 1)
+		formatString: #,##0
+		lineageTag: 45328c0e-ebf9-4af9-9d22-013f78991801
+
+	column WorkOrderID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: eed2dd7f-55cc-48ab-bdeb-3faddeb85092
+		summarizeBy: count
+		sourceColumn: WorkOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrderNumber
+		dataType: string
+		lineageTag: b558e39d-77da-4a0f-bbf9-6ecf8b44807a
+		summarizeBy: none
+		sourceColumn: WorkOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleID
+		dataType: int64
+		formatString: 0
+		lineageTag: e3bae757-c6c4-49ba-8eb2-825ce61d07e5
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c9133c1-68bc-4c8e-b56a-554c9a74322e
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TechnicianID
+		dataType: int64
+		formatString: 0
+		lineageTag: 37073b50-8335-407d-a5ba-2083375e2054
+		summarizeBy: count
+		sourceColumn: TechnicianID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d972c29-cf44-4515-9083-d63a88309256
+		summarizeBy: count
+		sourceColumn: WorkTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 325cbdd5-311d-40cb-851b-89b128c8267c
+		summarizeBy: count
+		sourceColumn: PriorityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RepairCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bd68da6-ed4e-443d-ab4e-c87e0b2b1fda
+		summarizeBy: count
+		sourceColumn: RepairCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FailureCodeID
+		dataType: int64
+		formatString: 0
+		lineageTag: bd96f833-6429-4f39-8759-bb44dfd1a408
+		summarizeBy: count
+		sourceColumn: FailureCodeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: a8803f54-8633-48ad-b2b9-4613a76c964b
+		summarizeBy: count
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7497bd9d-f6ce-42b9-ad95-66ee4a1f70df
+		summarizeBy: count
+		sourceColumn: ShiftID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: d674530a-e843-456f-9db2-c78414e6d484
+		summarizeBy: count
+		sourceColumn: ReportedDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4eca7be5-e2da-4f69-a014-bf57f8184c63
+		summarizeBy: count
+		sourceColumn: StartDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompletionDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: a84aa935-9f04-40a7-8d37-1657df3a95d4
+		summarizeBy: count
+		sourceColumn: CompletionDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c1204a18-3027-4f82-9a28-29d8fbea0803
+		summarizeBy: none
+		sourceColumn: ReportedDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9f40a687-b911-4cbb-a621-f498a16eefe9
+		summarizeBy: none
+		sourceColumn: StartDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompletionDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 67fbe19b-7465-4f81-8d66-e14d67cbe45e
+		summarizeBy: none
+		sourceColumn: CompletionDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledHours
+		dataType: double
+		lineageTag: cc1231b5-faac-421c-ad63-72e1bb6b375d
+		summarizeBy: sum
+		sourceColumn: ScheduledHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualLaborHours
+		dataType: double
+		lineageTag: beec5490-3d22-420d-a8c7-f8fbcb1e7b3e
+		summarizeBy: sum
+		sourceColumn: ActualLaborHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LaborCostUSD
+		dataType: double
+		lineageTag: 72c50394-aa49-4172-ab32-efc2284e1cc7
+		summarizeBy: sum
+		sourceColumn: LaborCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DowntimeHours
+		dataType: double
+		lineageTag: ba68ce8a-7efa-41c7-921f-15f01a9e52d7
+		summarizeBy: sum
+		sourceColumn: DowntimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PartsCostUSD
+		dataType: double
+		lineageTag: 21779f53-fcdc-4948-8f61-7ea9238708f2
+		summarizeBy: sum
+		sourceColumn: PartsCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalCostUSD
+		dataType: double
+		lineageTag: 68dd818d-aac9-49c2-a91f-6602380eeb05
+		summarizeBy: sum
+		sourceColumn: TotalCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OdometerHoursAtStart
+		dataType: double
+		lineageTag: 01591b39-aafb-4e7a-83b9-a549b151ce35
+		summarizeBy: sum
+		sourceColumn: OdometerHoursAtStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WarrantyClaimFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: e8cb99c9-d281-4ddf-9c06-2158c81d854c
+		summarizeBy: sum
+		sourceColumn: WarrantyClaimFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerImpactFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 95c0f26a-3929-46e1-a2c4-81b7090876d6
+		summarizeBy: sum
+		sourceColumn: CustomerImpactFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RootCause
+		dataType: string
+		lineageTag: 1f3cc76d-64d0-4782-a158-0ecffb80d796
+		summarizeBy: none
+		sourceColumn: RootCause
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResolutionNotes
+		dataType: string
+		lineageTag: 25b11cbb-93c2-4128-a210-edb5c8071328
+		summarizeBy: none
+		sourceColumn: ResolutionNotes
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceSystem
+		dataType: string
+		lineageTag: f62708fa-1fa2-49c6-b02c-e5de9a44dad8
+		summarizeBy: none
+		sourceColumn: SourceSystem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_work_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\fact_work_orders.csv"),[Delimiter=",", Columns=29, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"WorkOrderID", Int64.Type}, {"WorkOrderNumber", type text}, {"VehicleID", Int64.Type}, {"LocationID", Int64.Type}, {"TechnicianID", Int64.Type}, {"WorkTypeID", Int64.Type}, {"PriorityID", Int64.Type}, {"RepairCategoryID", Int64.Type}, {"FailureCodeID", Int64.Type}, {"StatusID", Int64.Type}, {"ShiftID", Int64.Type}, {"ReportedDateID", Int64.Type}, {"StartDateID", Int64.Type}, {"CompletionDateID", Int64.Type}, {"ReportedDateTime", type datetime}, {"StartDateTime", type datetime}, {"CompletionDateTime", type datetime}, {"ScheduledHours", type number}, {"ActualLaborHours", type number}, {"LaborCostUSD", type number}, {"DowntimeHours", type number}, {"PartsCostUSD", type number}, {"TotalCostUSD", type number}, {"OdometerHoursAtStart", type number}, {"WarrantyClaimFlag", Int64.Type}, {"CustomerImpactFlag", Int64.Type}, {"RootCause", type text}, {"ResolutionNotes", type text}, {"SourceSystem", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+SupplierID,SupplierCode,SupplierName,City,State,SupplierSpecialty,BaseLeadDays,PaymentTerms,IsLocalFlag
+1,SUP-001,Desert Parts Direct,Las Vegas,NV,General off-road parts,2,Net 30,1
+2,SUP-002,Silver State Off-Road Supply,Reno,NV,Suspension & performance parts,4,Net 30,0
+3,SUP-003,Mojave Moto Parts,St. George,UT,CVT & drivetrain,3,Net 15,0
+4,SUP-004,Neon City Tire & Wheel,Las Vegas,NV,Tires & wheels,2,Net 30,1
+5,SUP-005,AllTerrain Electric,Phoenix,AZ,Electrical components,5,Net 45,0
+6,SUP-006,Summit Cooling Systems,Denver,CO,Cooling systems,6,Net 30,0
+7,SUP-007,Baja Fabrications,San Diego,CA,Body & fabrication,7,Net 15,0
+8,SUP-008,QuickShip Parts Warehouse,Dallas,TX,National warehouse / emergency,2,Net 7,0
+9,SUP-009,OEM Direct Powersports,National,—,OEM genuine parts,8,Net 45,0
+10,SUP-010,Valley Fluids & Lube,Las Vegas,NV,Fluids & consumables,1,Net 30,1

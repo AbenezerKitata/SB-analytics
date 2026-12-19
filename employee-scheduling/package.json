@@ -1,0 +1,16 @@
+{
+  "name": "sunbuggy-employee-scheduling-mock-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seeded mock-data generator for the SunBuggy Employee Scheduling Power BI topic (Faker.js, MIT). Shares staff/locations/calendar 2023-2025 with the other SunBuggy topics.",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

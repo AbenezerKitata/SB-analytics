@@ -1,0 +1,41 @@
+table dim_repair_category
+	lineageTag: e787f485-dc3d-4979-be74-8a2ff8697e9f
+
+	column RepairCategoryID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: faad534e-8ce6-447c-88cb-0aae204d22b5
+		summarizeBy: count
+		sourceColumn: RepairCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RepairCategoryName
+		dataType: string
+		lineageTag: c8e617fe-55b9-4da2-99d2-8875cd86b314
+		summarizeBy: none
+		sourceColumn: RepairCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: e1b9077c-17f6-42c3-8711-92d1e1838ae3
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_repair_category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\dim_repair_category.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"RepairCategoryID", Int64.Type}, {"RepairCategoryName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

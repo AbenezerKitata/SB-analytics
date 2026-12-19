@@ -1,0 +1,223 @@
+table fact_po_lines
+	lineageTag: 682510af-6f33-4006-8b03-bc6129c68d3b
+
+	measure 'PO Lines' = COUNTROWS(fact_po_lines)
+		formatString: #,##0
+		lineageTag: a07a2c15-1175-4d63-be51-33ea4ef2c13b
+
+	measure 'Purchase Orders' = COUNTROWS(dim_purchase_order)
+		formatString: #,##0
+		lineageTag: d0900e0d-263a-427d-ab41-9d7833e09428
+
+	measure 'Total Ordered Value USD' = SUM(fact_po_lines[LineTotalUSD]) + SUM(fact_po_lines[ExpediteFeeUSD])
+		formatString: #,##0
+		lineageTag: 0bb67c23-ec53-45b3-9ef4-e7f43311bc07
+
+	measure 'Units Ordered' = SUM(fact_po_lines[QuantityOrdered])
+		formatString: #,##0
+		lineageTag: 435b3a51-b4cd-49bf-8a15-d58f4b3da829
+
+	measure 'Units Received' = SUM(fact_po_lines[QuantityReceived])
+		formatString: #,##0
+		lineageTag: 12dbfa7f-4d93-4317-acdb-452d7c5b3d08
+
+	measure 'Fill Rate' = DIVIDE([Units Received], [Units Ordered])
+		formatString: 0.0%
+		lineageTag: b44660a5-c9f4-41b2-9e96-3e68766b8444
+
+	measure 'Avg Lead Time Days' = AVERAGE(fact_po_lines[LeadTimeDays])
+		formatString: 0.0
+		lineageTag: f5b10cb9-d1d0-4c9a-9ee9-45995473d266
+
+	measure 'Emergency Spend Share' = DIVIDE(CALCULATE([Total Ordered Value USD], fact_po_lines[IsEmergencyFlag] = 1), [Total Ordered Value USD])
+		formatString: 0.0%
+		lineageTag: 5f3da0df-7399-4198-9277-f23a26957d86
+
+	measure 'Open POs' = CALCULATE(COUNTROWS(dim_purchase_order), dim_po_status[StatusID] = 1)
+		formatString: #,##0
+		lineageTag: 32d123cb-9d79-4ade-ac5c-e9c486370525
+
+	measure 'Allocated PO Lines' = CALCULATE(COUNTROWS(fact_po_lines), NOT ISBLANK(fact_po_lines[WorkOrderID]))
+		formatString: #,##0
+		lineageTag: 4a33e717-a8e2-4b26-b551-a18105cbac4c
+
+	measure 'Avg Unit Cost USD' = DIVIDE([Total Ordered Value USD], [Units Ordered])
+		formatString: #,##0.00
+		lineageTag: f70bbeec-ee58-4bfb-ac9c-715792afbb01
+
+	column LineID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: aa3945da-a2ac-477f-b0b3-839c2fc8ba68
+		summarizeBy: count
+		sourceColumn: LineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 479172f2-42e5-4b63-af7d-a6fb41070840
+		summarizeBy: count
+		sourceColumn: PurchaseOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		lineageTag: 619d0a66-ba20-4d58-b8a8-4c629e87c69c
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: d0d25b92-7b74-49f0-8728-4193110e1085
+		summarizeBy: count
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0db5b4db-876e-43d1-abdb-29ae357b5c92
+		summarizeBy: count
+		sourceColumn: PartID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleID
+		dataType: int64
+		formatString: 0
+		lineageTag: be6ba8da-3493-46c0-9df8-02d6514b4d36
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b68bc01-a599-49ce-9dbe-a0321e7b1a68
+		summarizeBy: count
+		sourceColumn: WorkOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkOrderNumber
+		dataType: string
+		lineageTag: bf90c893-fba4-4242-aabb-f79617277bf1
+		summarizeBy: none
+		sourceColumn: WorkOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ecf9496-84b8-406b-a914-d8abdf784334
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 390d0d73-58cb-440e-8c32-61fd0e2c71d5
+		summarizeBy: count
+		sourceColumn: OrderDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceiptDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c9a8075-02e1-47f8-8247-42ba11fe5cc0
+		summarizeBy: count
+		sourceColumn: ReceiptDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityOrdered
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f76b6d4-12c3-49c0-aa56-ce783e0dc450
+		summarizeBy: sum
+		sourceColumn: QuantityOrdered
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityReceived
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cd9c46e-eac0-4335-8556-fa329b4e46a0
+		summarizeBy: sum
+		sourceColumn: QuantityReceived
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCostUSD
+		dataType: double
+		lineageTag: 7740abcf-ed1e-4afd-ab99-aa66a880ac74
+		summarizeBy: sum
+		sourceColumn: UnitCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineTotalUSD
+		dataType: double
+		lineageTag: 9cc39989-4445-45f7-a68e-dfb90db18288
+		summarizeBy: sum
+		sourceColumn: LineTotalUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExpediteFeeUSD
+		dataType: double
+		lineageTag: dc24300c-abda-4997-af03-75c092af23e7
+		summarizeBy: sum
+		sourceColumn: ExpediteFeeUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LeadTimeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: f6d23659-b490-4b24-9583-26e03ec6c67c
+		summarizeBy: sum
+		sourceColumn: LeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsEmergencyFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 1db8ae5e-274b-4ff7-bf80-47775ee3bc58
+		summarizeBy: sum
+		sourceColumn: IsEmergencyFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_po_lines = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\parts-ordered\data\csv\fact_po_lines.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"LineID", Int64.Type}, {"PurchaseOrderID", Int64.Type}, {"PONumber", type text}, {"SupplierID", Int64.Type}, {"PartID", Int64.Type}, {"VehicleID", Int64.Type}, {"WorkOrderID", Int64.Type}, {"WorkOrderNumber", type text}, {"LocationID", Int64.Type}, {"OrderDateID", Int64.Type}, {"ReceiptDateID", Int64.Type}, {"QuantityOrdered", Int64.Type}, {"QuantityReceived", Int64.Type}, {"UnitCostUSD", type number}, {"LineTotalUSD", type number}, {"ExpediteFeeUSD", type number}, {"LeadTimeDays", Int64.Type}, {"IsEmergencyFlag", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,6 @@
+WeatherConditionID,WeatherConditionName,TempBiasC,Visibility,WindImpact
+1,Clear & Hot,7,Excellent,None
+2,Clear & Mild,0,Excellent,None
+3,Windy,-2,Good,Moderate — sand drift
+4,Overcast,-4,Good,None
+5,Dust Storm / Monsoon Rain,-3,Poor,High — trip disruptions possible

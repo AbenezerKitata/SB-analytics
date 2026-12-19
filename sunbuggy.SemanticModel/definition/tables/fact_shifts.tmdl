@@ -1,0 +1,249 @@
+table fact_shifts
+	lineageTag: 27004df6-b57a-4d0e-a9d0-f81e79ce2922
+
+	measure 'Scheduled Hours' = SUM(fact_shifts[ScheduledHours])
+		formatString: #,##0
+		lineageTag: 6f0b2447-41b2-4b48-a179-fbbc41e1c4a6
+
+	measure 'Actual Hours' = SUM(fact_shifts[ActualHours])
+		formatString: #,##0
+		lineageTag: 6c9bc34a-31e7-4b98-b428-96bac186993e
+
+	measure 'Overtime Hours' = SUM(fact_shifts[OvertimeHours])
+		formatString: #,##0
+		lineageTag: 19e73b37-f85c-42f4-a389-1a8cf7c810e8
+
+	measure 'Overtime Share %' = DIVIDE([Overtime Hours], [Actual Hours])
+		formatString: 0.0%
+		lineageTag: 5d8efd56-276c-422a-b1d1-8fc47bab2a49
+
+	measure 'Labor Cost USD' = SUM(fact_shifts[LaborCostUSD])
+		formatString: #,##0
+		lineageTag: 226faaa9-18e1-435d-bf44-d18c3876c677
+
+	measure 'Blended Wage USD/hr' = DIVIDE([Labor Cost USD], [Actual Hours])
+		formatString: #,##0.00
+		lineageTag: 506f142e-dff6-453a-a77e-7e9d06f68033
+
+	measure 'Shifts Worked' = CALCULATE(COUNTROWS(fact_shifts), fact_shifts[ActualHours] > 0)
+		formatString: #,##0
+		lineageTag: 35cc5e25-09a7-4e35-9da4-4f930658b81e
+
+	measure 'Schedule Utilisation %' = DIVIDE([Actual Hours], [Scheduled Hours])
+		formatString: 0.0%
+		lineageTag: 188b6fe8-864b-44a8-8a30-78d7352898ac
+
+	measure 'Absence Rate %' = DIVIDE(CALCULATE(COUNTROWS(fact_shifts), fact_shifts[StatusID] = 4) + CALCULATE(COUNTROWS(fact_shifts), fact_shifts[StatusID] = 5), COUNTROWS(fact_shifts))
+		formatString: 0.0%
+		lineageTag: 8d086831-526b-4062-a99a-4363fed8c984
+
+	measure 'Avg Hours per Worked Shift' = DIVIDE([Actual Hours], [Shifts Worked])
+		formatString: 0.0
+		lineageTag: 61023d3d-d228-44cc-8a4e-f0288d36e469
+
+	column ShiftID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: a42e1cce-6344-4a02-b549-966de8ff3a7e
+		summarizeBy: count
+		sourceColumn: ShiftID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 455d6c68-348f-4514-adc5-50a524aaef23
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleID
+		dataType: int64
+		formatString: 0
+		lineageTag: a77b6544-dc1a-46f8-81bc-0aec00bc9c9a
+		summarizeBy: count
+		sourceColumn: RoleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: f044f575-b1b1-4684-8c77-128e1e87d4ae
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 63a5c9a9-2526-4e21-89e5-ac9affab9148
+		summarizeBy: count
+		sourceColumn: HomeLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBorrowedLocationFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: fda6f596-9912-4114-81b8-2c801b604dad
+		summarizeBy: sum
+		sourceColumn: IsBorrowedLocationFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 23fe084a-cad7-4e23-b995-e5e655bb474b
+		summarizeBy: count
+		sourceColumn: ShiftTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: e4d0dd49-4fe5-48a1-8ef3-560cbafc7fb5
+		summarizeBy: count
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 22278850-731e-441a-a256-a8e038a47cc6
+		summarizeBy: count
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledStartTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a4f23bda-2596-4cd2-b256-82c251dc5f2b
+		summarizeBy: none
+		sourceColumn: ScheduledStartTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledEndTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7c8515ea-fafd-4c79-a53a-982831a554f5
+		summarizeBy: none
+		sourceColumn: ScheduledEndTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualStartTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bbac3cda-68b1-4d56-afb0-424a535492bd
+		summarizeBy: none
+		sourceColumn: ActualStartTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualEndTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 263c9e5f-bf54-4c50-9db4-bc6c2b43d1f1
+		summarizeBy: none
+		sourceColumn: ActualEndTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledHours
+		dataType: double
+		lineageTag: 2b6df064-1073-4eb8-8cfd-bd42279b1cd2
+		summarizeBy: sum
+		sourceColumn: ScheduledHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualHours
+		dataType: double
+		lineageTag: 109d7fae-e253-4901-9113-6fa1f9154cd5
+		summarizeBy: sum
+		sourceColumn: ActualHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeHours
+		dataType: double
+		lineageTag: 9d0165ca-c6be-43f2-8066-656075bc6872
+		summarizeBy: sum
+		sourceColumn: OvertimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsOvertimeFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: bdc51396-a4a5-4163-aada-3881b6500a36
+		summarizeBy: sum
+		sourceColumn: IsOvertimeFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column LateMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 94edc8c1-21af-4649-b71f-45be428ad54c
+		summarizeBy: sum
+		sourceColumn: LateMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column LaborCostUSD
+		dataType: double
+		lineageTag: b9467c1a-dd02-4dfc-a269-807a19e8d707
+		summarizeBy: sum
+		sourceColumn: LaborCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsWeekendShift
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d97cb83-9b57-4584-a5ed-70a5515fb231
+		summarizeBy: sum
+		sourceColumn: IsWeekendShift
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHolidayShift
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c86b140-0f28-4dae-82bc-09ba75b7e392
+		summarizeBy: sum
+		sourceColumn: IsHolidayShift
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_shifts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-scheduling\data\csv\fact_shifts.csv"),[Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ShiftID", Int64.Type}, {"EmployeeID", Int64.Type}, {"RoleID", Int64.Type}, {"LocationID", Int64.Type}, {"HomeLocationID", Int64.Type}, {"IsBorrowedLocationFlag", Int64.Type}, {"ShiftTypeID", Int64.Type}, {"StatusID", Int64.Type}, {"DateID", Int64.Type}, {"ScheduledStartTime", type datetime}, {"ScheduledEndTime", type datetime}, {"ActualStartTime", type datetime}, {"ActualEndTime", type datetime}, {"ScheduledHours", type number}, {"ActualHours", type number}, {"OvertimeHours", type number}, {"IsOvertimeFlag", Int64.Type}, {"LateMinutes", Int64.Type}, {"LaborCostUSD", type number}, {"IsWeekendShift", Int64.Type}, {"IsHolidayShift", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,50 @@
+{
+    "settings":  {
+                     "useStylableVisualContainerHeader":  true,
+                     "defaultDrillFilterOtherVisuals":  true,
+                     "exportDataMode":  "AllowSummarized",
+                     "allowChangeFilterTypes":  true,
+                     "useDefaultAggregateDisplayName":  true,
+                     "useEnhancedTooltips":  true
+                 },
+    "objects":  {
+                    "section":  [
+                                    {
+                                        "properties":  {
+                                                           "verticalAlignment":  {
+                                                                                     "expr":  {
+                                                                                                  "Literal":  {
+                                                                                                                  "Value":  "\u0027Top\u0027"
+                                                                                                              }
+                                                                                              }
+                                                                                 }
+                                                       }
+                                    }
+                                ]
+                },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+    "themeCollection":  {
+                            "baseTheme":  {
+                                              "name":  "Fluent2-CY26SU12",
+                                              "type":  "SharedResources",
+                                              "reportVersionAtImport":  {
+                                                                            "page":  "2.4.0",
+                                                                            "visual":  "2.16.0",
+                                                                            "report":  "3.5.0"
+                                                                        }
+                                          }
+                        },
+    "resourcePackages":  [
+                             {
+                                 "name":  "SharedResources",
+                                 "items":  [
+                                               {
+                                                   "path":  "BaseThemes/Fluent2-CY26SU12.json",
+                                                   "name":  "Fluent2-CY26SU12",
+                                                   "type":  "BaseTheme"
+                                               }
+                                           ],
+                                 "type":  "SharedResources"
+                             }
+                         ]
+}

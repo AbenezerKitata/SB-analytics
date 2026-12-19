@@ -1,0 +1,58 @@
+table dim_shift_type
+	lineageTag: dfd949f8-72ae-4d91-8e05-7b77438d6d31
+
+	column ShiftTypeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 6406ae26-41f7-4370-b442-3f750744c9b8
+		summarizeBy: count
+		sourceColumn: ShiftTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftName
+		dataType: string
+		lineageTag: 119e9907-4587-4fd8-8f4a-d2880083efd0
+		summarizeBy: none
+		sourceColumn: ShiftName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartTime
+		dataType: string
+		lineageTag: f28e7f40-fabf-4095-ad07-465cd7e2bbeb
+		summarizeBy: none
+		sourceColumn: StartTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndTime
+		dataType: string
+		lineageTag: da5fceec-3397-4947-a7fe-4309e6c17649
+		summarizeBy: none
+		sourceColumn: EndTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOvernightFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 968ac9b5-6570-4054-abdc-1506e8f75058
+		summarizeBy: sum
+		sourceColumn: IsOvernightFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shift_type = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-scheduling\data\csv\dim_shift_type.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ShiftTypeID", Int64.Type}, {"ShiftName", type text}, {"StartTime", type text}, {"EndTime", type text}, {"IsOvernightFlag", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

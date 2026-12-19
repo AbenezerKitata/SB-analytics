@@ -1,0 +1,44 @@
+[
+  {
+    "StatusID": 1,
+    "StatusName": "Worked",
+    "IsWorkedFlag": 1,
+    "Description": "Shift worked as scheduled (hours may vary)."
+  },
+  {
+    "StatusID": 2,
+    "StatusName": "Training",
+    "IsWorkedFlag": 1,
+    "Description": "New-starter training shift (paid, off-roster)."
+  },
+  {
+    "StatusID": 3,
+    "StatusName": "Sent Home Early",
+    "IsWorkedFlag": 1,
+    "Description": "Released early on a slow day (partial hours)."
+  },
+  {
+    "StatusID": 4,
+    "StatusName": "Absent — Sick",
+    "IsWorkedFlag": 0,
+    "Description": "Called in sick; no hours worked."
+  },
+  {
+    "StatusID": 5,
+    "StatusName": "Absent — No-Show",
+    "IsWorkedFlag": 0,
+    "Description": "Did not show and did not call."
+  },
+  {
+    "StatusID": 6,
+    "StatusName": "PTO / Approved Leave",
+    "IsWorkedFlag": 0,
+    "Description": "Pre-approved paid time off; no hours worked in this fact (PTO hours = scheduled)."
+  },
+  {
+    "StatusID": 7,
+    "StatusName": "Cancelled — Low Demand",
+    "IsWorkedFlag": 0,
+    "Description": "Shift cancelled by management before the day (slow day)."
+  }
+]

@@ -1,0 +1,41 @@
+table dim_payment_method
+	lineageTag: 52f2045c-80ec-4395-b9ef-f7f3f1f42795
+
+	column PaymentMethodID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 4cbf4acd-917f-4953-9349-fd87f0915d69
+		summarizeBy: count
+		sourceColumn: PaymentMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodName
+		dataType: string
+		lineageTag: 20b25f9b-1842-425e-90ee-eb7065c7b85b
+		summarizeBy: none
+		sourceColumn: PaymentMethodName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessingNote
+		dataType: string
+		lineageTag: 63d0a504-1c72-45b2-a603-52a202b11805
+		summarizeBy: none
+		sourceColumn: ProcessingNote
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_payment_method = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_payment_method.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PaymentMethodID", Int64.Type}, {"PaymentMethodName", type text}, {"ProcessingNote", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

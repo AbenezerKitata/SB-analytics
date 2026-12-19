@@ -1,0 +1,211 @@
+table fact_tips
+	lineageTag: e7faf944-9732-4f80-849f-01b8dee99d3f
+
+	measure 'Total Tips USD' = SUM(fact_tips[TipAmountUSD])
+		formatString: #,##0
+		lineageTag: 89272e70-7cc1-42ae-ad86-976dda08f09b
+
+	measure 'Total Ticket Revenue USD' = SUM(fact_tips[TicketRevenueUSD])
+		formatString: #,##0
+		lineageTag: 93bb7471-e7c5-47ab-98c9-b8e353eb349b
+
+	measure 'Avg Tip USD' = AVERAGE(fact_tips[TipAmountUSD])
+		formatString: #,##0.00
+		lineageTag: 67f1ead3-e41c-4419-9f13-43e97af4fe3c
+
+	measure 'Tips per Booking' = DIVIDE([Total Tips USD], COUNTROWS(fact_tips))
+		formatString: 0.00
+		lineageTag: ca8d1a9a-a123-4040-8a96-3bf829a7be22
+
+	measure 'Avg Tip % of Ticket' = DIVIDE([Total Tips USD], [Total Ticket Revenue USD])
+		formatString: 0.0%
+		lineageTag: 1e8306c8-c968-4ece-bff5-4a4fc06163a4
+
+	measure 'Direct Tips USD' = CALCULATE([Total Tips USD], fact_tips[IsPooledTip] = 0)
+		formatString: #,##0
+		lineageTag: 1604d7aa-4304-4e3d-bd5c-1e50df85db01
+
+	measure 'Pooled Tips USD' = CALCULATE([Total Tips USD], fact_tips[IsPooledTip] = 1)
+		formatString: #,##0
+		lineageTag: f9dca9ce-1662-4a4b-9a90-f49211c9284e
+
+	measure 'Tip Count' = COUNTROWS(fact_tips)
+		formatString: #,##0
+		lineageTag: f1cef3b2-b75a-4a45-b85d-f09a29f1ef63
+
+	column TipID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: d56b3a67-6390-4ad8-bf71-0ae879278e5b
+		summarizeBy: count
+		sourceColumn: TipID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9f7c3d6-0306-4408-81e3-cd90c075bfcc
+		summarizeBy: none
+		sourceColumn: TipDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 40e5f272-28bf-4a83-9d0c-d8a7d76d3662
+		summarizeBy: count
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BookingRef
+		dataType: string
+		lineageTag: 914cc082-aa18-4865-9ab2-548d5c715be3
+		summarizeBy: none
+		sourceColumn: BookingRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartySize
+		dataType: int64
+		formatString: 0
+		lineageTag: 30ef998f-bedc-4bd9-bbf5-33b29905a384
+		summarizeBy: sum
+		sourceColumn: PartySize
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bc3e5b4-aed5-4685-8a57-dda1193f89b8
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TourID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d99fcd5-2713-4383-ba50-fd07135dc43a
+		summarizeBy: count
+		sourceColumn: TourID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleID
+		dataType: int64
+		formatString: 0
+		lineageTag: ccad3d9c-428b-4096-8f7e-5aff14e082d3
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: e835b801-8e35-4acc-9fc8-5aaea88945f7
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleID
+		dataType: int64
+		formatString: 0
+		lineageTag: d7453eaa-c893-4969-a234-f43918a2ffb0
+		summarizeBy: count
+		sourceColumn: RoleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ee56b87-6d73-4027-bee4-0aa5f0ead833
+		summarizeBy: count
+		sourceColumn: PaymentMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipSourceID
+		dataType: int64
+		formatString: 0
+		lineageTag: 70faa8c1-f809-44f8-a69f-51108d4444c8
+		summarizeBy: count
+		sourceColumn: TipSourceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TicketRevenueUSD
+		dataType: double
+		lineageTag: a3b5f237-efd2-4a92-9334-46dcd9420011
+		summarizeBy: sum
+		sourceColumn: TicketRevenueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TipAmountUSD
+		dataType: double
+		lineageTag: 5c4f4580-6214-4af0-af3c-e3ccf144ae5c
+		summarizeBy: sum
+		sourceColumn: TipAmountUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TipPercentage
+		dataType: double
+		lineageTag: 511d8831-fd8a-4fa0-9897-51b693259656
+		summarizeBy: sum
+		sourceColumn: TipPercentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsPooledTip
+		dataType: int64
+		formatString: 0
+		lineageTag: 582d1533-31ae-4b7a-860a-43dc5196e0d2
+		summarizeBy: sum
+		sourceColumn: IsPooledTip
+
+		annotation SummarizationSetBy = Automatic
+
+	column PoolName
+		dataType: string
+		lineageTag: fe9979bd-d6a9-4545-b4fd-b653b3dd48d9
+		summarizeBy: none
+		sourceColumn: PoolName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerRating
+		dataType: int64
+		formatString: 0
+		lineageTag: f9861f7a-cbad-4cce-85e7-a0d0ecfa35d2
+		summarizeBy: sum
+		sourceColumn: CustomerRating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_tips = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\fact_tips.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TipID", Int64.Type}, {"TipDateTime", type datetime}, {"DateID", Int64.Type}, {"BookingRef", type text}, {"PartySize", Int64.Type}, {"LocationID", Int64.Type}, {"TourID", Int64.Type}, {"VehicleID", Int64.Type}, {"EmployeeID", Int64.Type}, {"RoleID", Int64.Type}, {"PaymentMethodID", Int64.Type}, {"TipSourceID", Int64.Type}, {"TicketRevenueUSD", type number}, {"TipAmountUSD", type number}, {"TipPercentage", type number}, {"IsPooledTip", Int64.Type}, {"PoolName", type text}, {"CustomerRating", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sunbuggy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4771200a-5dbd-4846-a72f-18d56233c9bd"
+  }
+}

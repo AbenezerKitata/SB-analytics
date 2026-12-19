@@ -1,0 +1,5 @@
+PaymentMethodID,PaymentMethodName,ProcessingNote
+1,Cash,Collected on site; no processing fee.
+2,Card,Added to card after tour; processing fee applies.
+3,Mobile Pay,Phone wallet (Apple Pay / Google Pay).
+4,Corporate Account,Billed to corporate group account.

@@ -1,0 +1,6 @@
+StatusID,StatusName,Description
+1,Completed,"Job finished, vehicle returned to service."
+2,Closed — No Fault Found,Inspected; no fault present.
+3,Cancelled,Job cancelled before work started.
+4,Deferred,Postponed by decision (non-urgent).
+5,Parts Pending,Open — awaiting parts (see Parts topic).

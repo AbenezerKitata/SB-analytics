@@ -1,0 +1,11 @@
+EventTypeID,EventTypeName,Description
+1,Harsh Braking,Deceleration below −0.40 g.
+2,Rapid Acceleration,Acceleration above +0.35 g.
+3,Overspeed,Above the zone speed limit.
+4,Prolonged Idle,Engine idling > 5 min stationary.
+5,Sharp Cornering,Lateral g above 0.45 in a turn.
+6,Geofence Exit,Left the assigned operating zone.
+7,DTC Raised,Diagnostic trouble code stored.
+8,Low Fuel,Fuel level below 15%.
+9,Low Battery,Battery voltage below 11.8 V.
+10,Trip Interrupted,Trip ended early (breakdown/weather).

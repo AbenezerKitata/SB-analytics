@@ -1,0 +1,41 @@
+table dim_event_type
+	lineageTag: 5d7394ef-5967-4c83-9bb7-bd24e3a15cee
+
+	column EventTypeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 162f8484-0eae-4bf5-8cd5-9e911ff92be5
+		summarizeBy: count
+		sourceColumn: EventTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventTypeName
+		dataType: string
+		lineageTag: 24c00b98-24d3-40ed-8eba-06f4d253c2e1
+		summarizeBy: none
+		sourceColumn: EventTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 384460d5-2306-4ad1-a7e0-6ae1f474ac30
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_event_type = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\dim_event_type.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"EventTypeID", Int64.Type}, {"EventTypeName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

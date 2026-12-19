@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  580,
+                     "z":  1,
+                     "x":  40,
+                     "tabOrder":  1,
+                     "height":  420
+                 },
+    "name":  "v02Visual9a54ef2c3bd01876",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_supplier"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "SupplierName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "SupplierName",
+                                                                                             "queryRef":  "dim_supplier.SupplierName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_po_lines"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Avg Lead Time Days"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Avg Lead Time Days",
+                                                                                      "queryRef":  "fact_po_lines.Avg Lead Time Days"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

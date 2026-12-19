@@ -1,0 +1,73 @@
+table dim_location
+	lineageTag: 6edae444-a26f-4534-89df-f4e7d369e5e0
+
+	column LocationID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 31b3fcd3-e65f-4c8e-8a99-d8c37e66257d
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationCode
+		dataType: string
+		lineageTag: 8ac23584-56b1-441a-8bce-f6e39e917d6a
+		summarizeBy: none
+		sourceColumn: LocationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationName
+		dataType: string
+		lineageTag: 00678967-e17f-4309-a7e1-7027e5ea376c
+		summarizeBy: none
+		sourceColumn: LocationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 84e1f3ae-5fb3-40e6-b69d-ce788097968e
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: ad3f0220-636b-4cfa-99f4-652918023649
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationType
+		dataType: string
+		lineageTag: 03365945-937b-49cc-a05e-c0cc9a4454ff
+		summarizeBy: none
+		sourceColumn: LocationType
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperatingSeason
+		dataType: string
+		lineageTag: fe3ec999-b060-4e9e-84f9-c3fba455e690
+		summarizeBy: none
+		sourceColumn: OperatingSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_location.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"LocationID", Int64.Type}, {"LocationCode", type text}, {"LocationName", type text}, {"City", type text}, {"State", type text}, {"LocationType", type text}, {"OperatingSeason", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

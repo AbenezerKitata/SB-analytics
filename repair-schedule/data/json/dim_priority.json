@@ -1,0 +1,26 @@
+[
+  {
+    "PriorityID": 1,
+    "PriorityName": "Critical",
+    "PriorityRank": 1,
+    "TargetResponseHours": 2
+  },
+  {
+    "PriorityID": 2,
+    "PriorityName": "High",
+    "PriorityRank": 2,
+    "TargetResponseHours": 8
+  },
+  {
+    "PriorityID": 3,
+    "PriorityName": "Medium",
+    "PriorityRank": 3,
+    "TargetResponseHours": 24
+  },
+  {
+    "PriorityID": 4,
+    "PriorityName": "Low",
+    "PriorityRank": 4,
+    "TargetResponseHours": 72
+  }
+]

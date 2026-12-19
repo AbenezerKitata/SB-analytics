@@ -1,0 +1,27 @@
+[
+  {
+    "StatusID": 1,
+    "StatusName": "Completed",
+    "Description": "Job finished, vehicle returned to service."
+  },
+  {
+    "StatusID": 2,
+    "StatusName": "Closed — No Fault Found",
+    "Description": "Inspected; no fault present."
+  },
+  {
+    "StatusID": 3,
+    "StatusName": "Cancelled",
+    "Description": "Job cancelled before work started."
+  },
+  {
+    "StatusID": 4,
+    "StatusName": "Deferred",
+    "Description": "Postponed by decision (non-urgent)."
+  },
+  {
+    "StatusID": 5,
+    "StatusName": "Parts Pending",
+    "Description": "Open — awaiting parts (see Parts topic)."
+  }
+]

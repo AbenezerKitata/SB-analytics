@@ -1,0 +1,164 @@
+table fact_events
+	lineageTag: 9f2f5a60-e849-448f-887a-ab72fefe8251
+
+	measure 'Safety Events' = COUNTROWS(fact_events)
+		formatString: #,##0
+		lineageTag: 3984b393-6722-4259-9c90-ac316846fdb6
+
+	column EventID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 3b28b55b-d636-4e64-8e0f-c6c3616365b4
+		summarizeBy: count
+		sourceColumn: EventID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c22647d-41fd-456e-a25b-e0719a524e7a
+		summarizeBy: count
+		sourceColumn: TripID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleID
+		dataType: int64
+		formatString: 0
+		lineageTag: 675915d5-63f6-435f-bfcf-82c80643fe8e
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: dcd02ed8-fe2f-488b-9fb8-7b9b53da6287
+		summarizeBy: count
+		sourceColumn: DriverEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: d9416f0d-89a0-42e2-9fff-fcb1b39500d0
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeofenceZoneID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d12b5bd-bf4d-4b80-a04b-f2947bfed30c
+		summarizeBy: count
+		sourceColumn: GeofenceZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4532e0d0-27fc-4b00-a814-b9e2056c57bd
+		summarizeBy: count
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4f6e2a97-153a-4e43-98ab-e244ea3d0c3c
+		summarizeBy: none
+		sourceColumn: EventDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 817f7522-174f-4b36-987b-e6dbba232d45
+		summarizeBy: count
+		sourceColumn: EventTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeverityName
+		dataType: string
+		lineageTag: 64ca55a4-0dfb-43d6-90e6-cd71f8f0639d
+		summarizeBy: none
+		sourceColumn: SeverityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpeedKph
+		dataType: double
+		lineageTag: 0a3aea52-e7f2-4df9-bf35-4ad2571bd947
+		summarizeBy: sum
+		sourceColumn: SpeedKph
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: db3f3d1d-2ad6-44a8-9816-c7e2a551dc40
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 89a65b25-c425-47ec-bb96-d7eee708e3b8
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Description
+		dataType: string
+		lineageTag: 7ca1acc6-395a-4507-9e1e-a6e913ed8359
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelatedWorkOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f3c68c1-4102-4d14-9ed8-59764dc42144
+		summarizeBy: count
+		sourceColumn: RelatedWorkOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelatedWorkOrderNumber
+		dataType: string
+		lineageTag: 802e7714-91a9-4688-833d-aa17ea080af8
+		summarizeBy: none
+		sourceColumn: RelatedWorkOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_events = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\fact_events.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"EventID", Int64.Type}, {"TripID", Int64.Type}, {"VehicleID", Int64.Type}, {"DriverEmployeeID", Int64.Type}, {"LocationID", Int64.Type}, {"GeofenceZoneID", Int64.Type}, {"DateID", Int64.Type}, {"EventDateTime", type datetime}, {"EventTypeID", Int64.Type}, {"SeverityName", type text}, {"SpeedKph", type number}, {"Latitude", type number}, {"Longitude", type number}, {"Description", type text}, {"RelatedWorkOrderID", Int64.Type}, {"RelatedWorkOrderNumber", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

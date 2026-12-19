@@ -1,0 +1,8 @@
+StatusID,StatusName,IsWorkedFlag,Description
+1,Worked,1,Shift worked as scheduled (hours may vary).
+2,Training,1,"New-starter training shift (paid, off-roster)."
+3,Sent Home Early,1,Released early on a slow day (partial hours).
+4,Absent — Sick,0,Called in sick; no hours worked.
+5,Absent — No-Show,0,Did not show and did not call.
+6,PTO / Approved Leave,0,Pre-approved paid time off; no hours worked in this fact (PTO hours = scheduled).
+7,Cancelled — Low Demand,0,Shift cancelled by management before the day (slow day).

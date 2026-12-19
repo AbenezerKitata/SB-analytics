@@ -1,0 +1,17 @@
+[
+  {
+    "ShiftID": 1,
+    "ShiftName": "Morning (06:00–14:00)",
+    "IsOvernightFlag": 0
+  },
+  {
+    "ShiftID": 2,
+    "ShiftName": "Swing (14:00–22:00)",
+    "IsOvernightFlag": 0
+  },
+  {
+    "ShiftID": 3,
+    "ShiftName": "Night / On-call",
+    "IsOvernightFlag": 1
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 280,
+    "y": 40,
+    "z": 2,
+    "x": 640,
+    "tabOrder": 2,
+    "height": 170
+  },
+  "name": "v03Visual9e7602afdc485b31",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_work_orders"
+                    }
+                  },
+                  "Property": "MTTR Hours"
+                }
+              },
+              "nativeQueryRef": "MTTR Hours",
+              "queryRef": "fact_work_orders.MTTR Hours"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

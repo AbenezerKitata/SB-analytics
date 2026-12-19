@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  280,
+                     "y":  40,
+                     "z":  1,
+                     "x":  340,
+                     "tabOrder":  1,
+                     "height":  170
+                 },
+    "name":  "v02Visuald8f9075c3ba6214e",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Data":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Measure":  {
+                                                                                                                       "Expression":  {
+                                                                                                                                          "SourceRef":  {
+                                                                                                                                                            "Entity":  "fact_trips"
+                                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                       "Property":  "Total Distance Km"
+                                                                                                                   }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "Total Distance Km",
+                                                                                         "queryRef":  "fact_trips.Total Distance Km"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "cardVisual",
+                   "drillFilterOtherVisuals":  true
+               }
+}

@@ -1,0 +1,14 @@
+FailureCodeID,FailureCode,FailureDescription,TypicalRepairCategoryID
+1,ENG-OVH,Engine overheating,1
+2,ENG-SND,Sand ingestion / intake clogged,1
+3,CVT-BLT,Drive belt slipped / shredded,2
+4,CVT-NOI,CVT noise / clutch judder,2
+5,SUS-DMG,Shock absorber damaged / bent,3
+6,STR-PLY,Steering play / tie-rod wear,3
+7,BRK-WRN,Brake pads worn / pedal soft,4
+8,ELC-BAT,Battery dead / charging fault,5
+9,TRP-PNC,Tire puncture / bead leak,6
+10,COL-RAD,Radiator clogged / fan failure,7
+11,FUL-STR,Fuel starvation / intermittent cut-out,8
+12,BDY-DMG,Body panel / mount damage,9
+13,N/A-SCH,N/A — scheduled work,11

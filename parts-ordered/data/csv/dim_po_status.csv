@@ -1,0 +1,5 @@
+StatusID,StatusName,Description
+1,Ordered,Placed; nothing received yet.
+2,Partially Received,Some (but not all) lines/units received.
+3,Received,All lines fully received.
+4,Cancelled,All lines cancelled.

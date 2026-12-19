@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  650,
+                     "z":  8,
+                     "x":  980,
+                     "tabOrder":  8,
+                     "height":  380
+                 },
+    "name":  "v09Visual158a2e34d7bf096c",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_weather_condition"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "WeatherConditionName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "WeatherConditionName",
+                                                                                             "queryRef":  "dim_weather_condition.WeatherConditionName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_trips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Avg Safety Score"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Avg Safety Score",
+                                                                                      "queryRef":  "fact_trips.Avg Safety Score"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

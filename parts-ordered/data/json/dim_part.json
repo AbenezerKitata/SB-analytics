@@ -1,0 +1,492 @@
+[
+  {
+    "PartID": 1,
+    "PartNumber": "ENG-AIRF-UNI",
+    "PartName": "Air Filter (Universal)",
+    "CategoryID": 1,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 18,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 2,
+    "PartNumber": "ENG-AIRF-SB2",
+    "PartName": "Air Filter — 2-Seat Buggy",
+    "CategoryID": 1,
+    "CompatibleVehicleClass": "2-Seat Dune Buggy",
+    "StandardUnitCostUSD": 24,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 3,
+    "PartNumber": "ENG-INTK-BT",
+    "PartName": "Intake Boot",
+    "CategoryID": 1,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 32,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 4,
+    "PartNumber": "ENG-GSKT-H",
+    "PartName": "Head Gasket Set",
+    "CategoryID": 1,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 65,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "set"
+  },
+  {
+    "PartID": 5,
+    "PartNumber": "ENG-PLUG-IR",
+    "PartName": "Spark Plug (Iridium)",
+    "CategoryID": 1,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 14,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 6,
+    "PartNumber": "ENG-EXH-GSK",
+    "PartName": "Exhaust Gasket",
+    "CategoryID": 1,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 22,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 7,
+    "PartNumber": "CVT-BELT-SB1",
+    "PartName": "Drive Belt — Mini Buggy",
+    "CategoryID": 2,
+    "CompatibleVehicleClass": "Mini Buggy (1-Seat)",
+    "StandardUnitCostUSD": 68,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 8,
+    "PartNumber": "CVT-BELT-SB2",
+    "PartName": "Drive Belt — 2-Seat Buggy",
+    "CategoryID": 2,
+    "CompatibleVehicleClass": "2-Seat Dune Buggy",
+    "StandardUnitCostUSD": 84,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 9,
+    "PartNumber": "CVT-BELT-UTV",
+    "PartName": "Drive Belt — UTV",
+    "CategoryID": 2,
+    "CompatibleVehicleClass": "UTV / Side-by-Side",
+    "StandardUnitCostUSD": 110,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 10,
+    "PartNumber": "CVT-CLUTCH-P",
+    "PartName": "Primary Clutch Assembly",
+    "CategoryID": 2,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 380,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 11,
+    "PartNumber": "CVT-ROLLER-S",
+    "PartName": "Clutch Roller Set",
+    "CategoryID": 2,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 45,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "set"
+  },
+  {
+    "PartID": 12,
+    "PartNumber": "CVT-VENT-H",
+    "PartName": "CVT Vent Hose",
+    "CategoryID": 2,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 16,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 13,
+    "PartNumber": "SUS-SHOCK-F",
+    "PartName": "Front Shock Absorber",
+    "CategoryID": 3,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 145,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 14,
+    "PartNumber": "SUS-SHOCK-R",
+    "PartName": "Rear Shock Absorber",
+    "CategoryID": 3,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 165,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 15,
+    "PartNumber": "SUS-TIEROD-E",
+    "PartName": "Tie-Rod End",
+    "CategoryID": 3,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 38,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 16,
+    "PartNumber": "SUS-AARM-B",
+    "PartName": "A-Arm Bushing Kit",
+    "CategoryID": 3,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 55,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "set"
+  },
+  {
+    "PartID": 17,
+    "PartNumber": "SUS-BALLJNT",
+    "PartName": "Ball Joint",
+    "CategoryID": 3,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 42,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 18,
+    "PartNumber": "BRK-PADS-S",
+    "PartName": "Brake Pad Set",
+    "CategoryID": 4,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 48,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "set"
+  },
+  {
+    "PartID": 19,
+    "PartNumber": "BRK-ROTOR",
+    "PartName": "Brake Rotor",
+    "CategoryID": 4,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 72,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 20,
+    "PartNumber": "BRK-FLUID-D",
+    "PartName": "Brake Fluid DOT4 (1 qt)",
+    "CategoryID": 4,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 11,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "qt"
+  },
+  {
+    "PartID": 21,
+    "PartNumber": "ELC-BAT-12",
+    "PartName": "Battery 12V AGM",
+    "CategoryID": 5,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 95,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 22,
+    "PartNumber": "ELC-STARTER",
+    "PartName": "Starter Motor",
+    "CategoryID": 5,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 130,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 23,
+    "PartNumber": "ELC-IGN-SW",
+    "PartName": "Ignition Switch",
+    "CategoryID": 5,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 34,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 24,
+    "PartNumber": "ELC-HARN-W",
+    "PartName": "Wiring Harness (Main)",
+    "CategoryID": 5,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 150,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 25,
+    "PartNumber": "ELC-HEADLMP",
+    "PartName": "Headlight Bulb H11",
+    "CategoryID": 5,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 18,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 26,
+    "PartNumber": "TIR-25X10-12",
+    "PartName": "Tire 25x10-12 Rear",
+    "CategoryID": 6,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 88,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 27,
+    "PartNumber": "TIR-22X7-10",
+    "PartName": "Tire 22x7-10 Front",
+    "CategoryID": 6,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 64,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 28,
+    "PartNumber": "TIR-VALVE",
+    "PartName": "Valve Stem (Metal)",
+    "CategoryID": 6,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 4,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 29,
+    "PartNumber": "WHL-RIM-12",
+    "PartName": "Wheel Rim 12in",
+    "CategoryID": 6,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 75,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 30,
+    "PartNumber": "COL-RAD",
+    "PartName": "Radiator",
+    "CategoryID": 7,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 190,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 31,
+    "PartNumber": "COL-FAN",
+    "PartName": "Cooling Fan Motor",
+    "CategoryID": 7,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 85,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 32,
+    "PartNumber": "COL-HOSE-U",
+    "PartName": "Radiator Hose (Upper)",
+    "CategoryID": 7,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 28,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 33,
+    "PartNumber": "COL-THERM",
+    "PartName": "Thermostat",
+    "CategoryID": 7,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 31,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 34,
+    "PartNumber": "FUL-PUMP",
+    "PartName": "Fuel Pump",
+    "CategoryID": 8,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 78,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 35,
+    "PartNumber": "FUL-FILT",
+    "PartName": "Fuel Filter",
+    "CategoryID": 8,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 16,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 36,
+    "PartNumber": "FUL-LINE",
+    "PartName": "Fuel Line (per ft)",
+    "CategoryID": 8,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 3,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ft"
+  },
+  {
+    "PartID": 37,
+    "PartNumber": "FUL-CAP",
+    "PartName": "Fuel Cap",
+    "CategoryID": 8,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 12,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 38,
+    "PartNumber": "BDY-PAN-F",
+    "PartName": "Front Body Panel",
+    "CategoryID": 9,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 120,
+    "IsStockedFlag": 0,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 39,
+    "PartNumber": "BDY-SKID",
+    "PartName": "Skid Plate",
+    "CategoryID": 9,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 95,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 40,
+    "PartNumber": "BDY-CAGE-P",
+    "PartName": "Roll Cage Padding",
+    "CategoryID": 9,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 40,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "set"
+  },
+  {
+    "PartID": 41,
+    "PartNumber": "BDY-MNT-K",
+    "PartName": "Mounting Bracket Kit",
+    "CategoryID": 9,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 26,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "set"
+  },
+  {
+    "PartID": 42,
+    "PartNumber": "FLD-OIL-10W",
+    "PartName": "Engine Oil 10W-40 (gal)",
+    "CategoryID": 10,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 28,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "gal"
+  },
+  {
+    "PartID": 43,
+    "PartNumber": "FLD-GEAR-75",
+    "PartName": "Gear Oil 75W-90 (qt)",
+    "CategoryID": 10,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 14,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "qt"
+  },
+  {
+    "PartID": 44,
+    "PartNumber": "FLD-COOL-G",
+    "PartName": "Coolant (gal)",
+    "CategoryID": 10,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 19,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "gal"
+  },
+  {
+    "PartID": 45,
+    "PartNumber": "FLD-OILFLT",
+    "PartName": "Oil Filter",
+    "CategoryID": 10,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 9,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 46,
+    "PartNumber": "CON-BRAKECL",
+    "PartName": "Brake Cleaner (can)",
+    "CategoryID": 11,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 6,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 47,
+    "PartNumber": "CON-SHOPTOW",
+    "PartName": "Shop Towels (roll)",
+    "CategoryID": 11,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 12,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "roll"
+  },
+  {
+    "PartID": 48,
+    "PartNumber": "CON-GREASE",
+    "PartName": "Multi-Purpose Grease (tub)",
+    "CategoryID": 11,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 15,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "ea"
+  },
+  {
+    "PartID": 49,
+    "PartNumber": "CON-ZIPTIE",
+    "PartName": "Zip Ties (100 pc)",
+    "CategoryID": 11,
+    "CompatibleVehicleClass": "All",
+    "StandardUnitCostUSD": 8,
+    "IsStockedFlag": 1,
+    "UnitOfMeasure": "set"
+  }
+]

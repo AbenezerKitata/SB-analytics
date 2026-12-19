@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  580,
+                     "z":  2,
+                     "x":  980,
+                     "tabOrder":  2,
+                     "height":  420
+                 },
+    "name":  "v03Visual5f208a9bcd316e74",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_terrain"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "TerrainName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "TerrainName",
+                                                                                             "queryRef":  "dim_terrain.TerrainName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_trips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Trips"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Trips",
+                                                                                      "queryRef":  "fact_trips.Trips"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

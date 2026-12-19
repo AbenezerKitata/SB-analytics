@@ -1,0 +1,39 @@
+EmployeeID,EmployeeCode,FullName,Gender,RoleID,HomeLocationID,HireDate,TerminationDate,EmploymentType,TipEligibleFlag,HourlyWageUSD
+1,EMP-001,Valentine Miller,Gender nonconforming,6,2,2021-09-02,,Full-Time,0,40.52
+2,EMP-002,Carley Streich,Cisgender man,6,2,2021-04-06,,Full-Time,0,37.27
+3,EMP-003,Melissa Wisozk,Multigender,6,1,2021-12-07,,Full-Time,0,40.65
+4,EMP-004,Coy Deckow,Transsexual man,1,1,2021-10-23,,Full-Time,1,29.29
+5,EMP-005,Judson Greenfelder,Female to male transgender man,1,2,2021-11-25,,Full-Time,1,25.18
+6,EMP-006,Brody Hilll,Neither,1,1,2023-07-16,,Full-Time,1,27.66
+7,EMP-007,Ozella Larkin,Intersex man,1,1,2024-04-24,,Full-Time,1,29.02
+8,EMP-008,Alyce D'Amore,Multigender,2,1,2022-03-08,,Full-Time,1,19.19
+9,EMP-009,Uriel Schowalter-Haag,Cis female,2,1,2021-02-15,,Full-Time,1,20.11
+10,EMP-010,Marlee Cartwright,Cis woman,2,2,2022-01-22,2024-05-31,Full-Time,1,19.16
+11,EMP-011,Alexzander Gerlach,Intersex,2,1,2022-09-07,2025-02-28,Full-Time,1,21.93
+12,EMP-012,Elvie Lockman,Other,2,2,2023-03-09,,Full-Time,1,21.7
+13,EMP-013,Wade Weimann,Demi-boy,2,1,2023-01-23,2024-11-30,Part-Time,1,22.34
+14,EMP-014,Laverne Bogisich,Transgender person,2,1,2023-05-14,,Seasonal,1,22.87
+15,EMP-015,Alvera Howell,Demi-boy,2,1,2023-06-01,,Seasonal,1,23.43
+16,EMP-016,Rhoda Goyette,F2M,2,3,2024-05-25,,Full-Time,1,20.23
+17,EMP-017,Brooks Blanda,Male to female transgender woman,2,1,2024-03-30,,Part-Time,1,19.45
+18,EMP-018,Olin Abshire,Xenogender,2,2,2024-09-24,2025-06-30,Seasonal,1,23.16
+19,EMP-019,Melany Russel,Transsexual female,2,3,2025-01-29,,Full-Time,1,24.66
+20,EMP-020,Florida Stracke,Cis male,2,1,2025-09-15,,Seasonal,1,19.82
+21,EMP-021,Erwin Hahn,Neutrois,2,1,2023-05-03,2023-12-31,Seasonal,1,21.16
+22,EMP-022,Monty Torphy,Female to male transsexual man,2,1,2024-08-21,,Seasonal,1,24.4
+23,EMP-023,Blake Rowe,Intersex person,3,1,2022-06-09,,Full-Time,1,20.74
+24,EMP-024,Ole Ledner,Male to female transsexual woman,3,1,2022-05-31,2024-03-31,Full-Time,1,17.72
+25,EMP-025,Alda Bartell,Genderqueer,3,1,2023-09-12,,Full-Time,1,17.48
+26,EMP-026,Emelia Upton,Non-binary,3,3,2024-07-24,,Part-Time,1,20.66
+27,EMP-027,Hallie Fay,Demiflux,3,1,2025-05-21,,Part-Time,1,18.35
+28,EMP-028,Edythe Ward,Cis male,3,1,2023-08-28,2024-12-31,Seasonal,1,19.92
+29,EMP-029,Lorena Schneider,Transsexual female,4,1,2021-11-24,,Full-Time,1,21.37
+30,EMP-030,Sincere Schoen,Demi-boy,4,2,2023-06-26,,Full-Time,1,21.56
+31,EMP-031,Emilie Farrell,Transgender person,4,1,2023-08-28,,Part-Time,1,19.18
+32,EMP-032,Rebecca Adams,Genderqueer,4,1,2024-09-29,,Full-Time,1,19.25
+33,EMP-033,Haylie Carter,M2F,4,2,2025-09-07,2025-10-31,Seasonal,1,18.37
+34,EMP-034,Twila Leannon,Female to male,5,1,2022-08-23,,Full-Time,0,25.04
+35,EMP-035,Franco Windler-Fritsch,T* man,5,3,2021-05-11,,Full-Time,0,29.68
+36,EMP-036,Elise Bashirian,Intersex,5,2,2023-03-23,,Full-Time,0,27.3
+37,EMP-037,Jo Gottlieb,Neither,5,1,2024-08-17,2025-04-30,Full-Time,0,26.69
+38,EMP-038,Dawn Kuhn,Transmasculine,5,1,2025-04-24,,Full-Time,0,31.1

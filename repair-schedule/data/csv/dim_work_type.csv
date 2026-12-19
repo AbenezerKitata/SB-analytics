@@ -1,0 +1,7 @@
+WorkTypeID,WorkTypeName,IsPlannedFlag,Description
+1,Corrective Repair,0,Unplanned breakdown fix.
+2,Preventive Maintenance,1,"Scheduled service (oil, filters, belt, fluids)."
+3,Inspection,1,Daily/weekly safety and condition checks.
+4,Cleaning & Detailing,1,"Wash, sand removal, interior detail."
+5,Post-Incident Repair,0,Repair after a guest incident/accident.
+6,Campaign / Project,1,Fleet-wide retrofit or manufacturer campaign.

@@ -1,0 +1,123 @@
+table dim_employee_shift_pattern
+	lineageTag: 75c4f4ed-68ab-48e4-9cb0-03218e51a493
+
+	column PatternID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: b5844ff0-2aeb-47f2-a58d-7b6cbda86ff4
+		summarizeBy: count
+		sourceColumn: PatternID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: ffe4fd86-daf3-4b12-8188-bb5678d3942d
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MondayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0474213b-0e9a-4726-b1ae-6237e154565e
+		summarizeBy: sum
+		sourceColumn: MondayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column TuesdayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 848f2e0c-d075-4b79-8629-25e0660393aa
+		summarizeBy: sum
+		sourceColumn: TuesdayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column WednesdayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 7347e6d9-8fff-4a16-afeb-3045332f2700
+		summarizeBy: sum
+		sourceColumn: WednesdayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThursdayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d6fca14-a6f4-44a1-95a6-e6b822892799
+		summarizeBy: sum
+		sourceColumn: ThursdayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column FridayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 21d115ec-ab91-45ea-8e6b-e30fee46e32a
+		summarizeBy: sum
+		sourceColumn: FridayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaturdayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: cd916b9c-99f5-485e-96e5-4314e8841ba8
+		summarizeBy: sum
+		sourceColumn: SaturdayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SundayFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d3ea942-c5f8-469a-9062-91bed5d3e471
+		summarizeBy: sum
+		sourceColumn: SundayFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column UsualShiftTypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: fb03090c-225e-46dd-aa3e-614aa1857e4d
+		summarizeBy: count
+		sourceColumn: UsualShiftTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetHoursPerWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f5b7231-b842-4ffb-9964-2463c9ea7010
+		summarizeBy: sum
+		sourceColumn: TargetHoursPerWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatternNote
+		dataType: string
+		lineageTag: 49ebd751-a625-4c27-851a-7d1eb5b4ac88
+		summarizeBy: none
+		sourceColumn: PatternNote
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_employee_shift_pattern = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-scheduling\data\csv\dim_employee_shift_pattern.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PatternID", Int64.Type}, {"EmployeeID", Int64.Type}, {"MondayFlag", Int64.Type}, {"TuesdayFlag", Int64.Type}, {"WednesdayFlag", Int64.Type}, {"ThursdayFlag", Int64.Type}, {"FridayFlag", Int64.Type}, {"SaturdayFlag", Int64.Type}, {"SundayFlag", Int64.Type}, {"UsualShiftTypeID", Int64.Type}, {"TargetHoursPerWeek", Int64.Type}, {"PatternNote", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+TourID,TourCode,TourName,TourCategory,DurationMinutes,BasePriceUSD,DefaultVehicleClass,AvailableLocations
+1,MINI-BAJA,Mini Baja Chase,Adventure,60,119,2-Seat Dune Buggy,Nellis Dunes; Jean Dry Lake
+2,EXPLORER,Nellis Dunes Explorer,Guided Tour,120,189,2-Seat Dune Buggy,Nellis Dunes; Jean Dry Lake; Apex
+3,SUNSET,Sunset Dune Tour,Scenic,90,159,4-Seat Buggy,Nellis Dunes; Jean Dry Lake
+4,PRIVATE,Private Buggy Rental (Unguided),Rental,180,249,2-Seat Dune Buggy,Nellis Dunes; Jean Dry Lake
+5,FAMILY,Family Mini Buggy Combo,Family,60,89,Mini Buggy (1-Seat),Nellis Dunes; Apex
+6,CORPORATE,Corporate Group Adventure,Group,120,199,UTV / Side-by-Side,Nellis Dunes
+7,EXTREME,Extreme Ride-Along with Pro Driver,Thrill,30,129,4-Seat Buggy,Nellis Dunes; Apex

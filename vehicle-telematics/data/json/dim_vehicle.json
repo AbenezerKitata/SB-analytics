@@ -1,0 +1,302 @@
+[
+  {
+    "VehicleID": 1,
+    "VehicleCode": "SB-001",
+    "VehicleClass": "Mini Buggy (1-Seat)",
+    "CapacitySeats": 1,
+    "LocationID": 1,
+    "ModelYear": 2024,
+    "Nickname": "Desert Fox",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 2,
+    "VehicleCode": "SB-002",
+    "VehicleClass": "Mini Buggy (1-Seat)",
+    "CapacitySeats": 1,
+    "LocationID": 1,
+    "ModelYear": 2019,
+    "Nickname": "Sand Viper",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 3,
+    "VehicleCode": "SB-003",
+    "VehicleClass": "Mini Buggy (1-Seat)",
+    "CapacitySeats": 1,
+    "LocationID": 3,
+    "ModelYear": 2021,
+    "Nickname": "Lucky Seven",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 4,
+    "VehicleCode": "SB-004",
+    "VehicleClass": "Mini Buggy (1-Seat)",
+    "CapacitySeats": 1,
+    "LocationID": 1,
+    "ModelYear": 2024,
+    "Nickname": "Dune Dawg",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 5,
+    "VehicleCode": "SB-005",
+    "VehicleClass": "Mini Buggy (1-Seat)",
+    "CapacitySeats": 1,
+    "LocationID": 2,
+    "ModelYear": 2025,
+    "Nickname": "Roadrunner",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 6,
+    "VehicleCode": "SB-006",
+    "VehicleClass": "Mini Buggy (1-Seat)",
+    "CapacitySeats": 1,
+    "LocationID": 3,
+    "ModelYear": 2020,
+    "Nickname": "Heatwave",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 7,
+    "VehicleCode": "SB-007",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 2,
+    "ModelYear": 2022,
+    "Nickname": "Wildcat",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 8,
+    "VehicleCode": "SB-008",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2019,
+    "Nickname": "Cactus Jack",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 9,
+    "VehicleCode": "SB-009",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 2,
+    "ModelYear": 2023,
+    "Nickname": "Mojave",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 10,
+    "VehicleCode": "SB-010",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2020,
+    "Nickname": "Tumbleweed",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 11,
+    "VehicleCode": "SB-011",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2019,
+    "Nickname": "Scorpion",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 12,
+    "VehicleCode": "SB-012",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2025,
+    "Nickname": "Coyote",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 13,
+    "VehicleCode": "SB-013",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2025,
+    "Nickname": "Sunset Chaser",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 14,
+    "VehicleCode": "SB-014",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2020,
+    "Nickname": "Big Air",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 15,
+    "VehicleCode": "SB-015",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2021,
+    "Nickname": "Sahara",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 16,
+    "VehicleCode": "SB-016",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2022,
+    "Nickname": "Rattler",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 17,
+    "VehicleCode": "SB-017",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2023,
+    "Nickname": "Drifter",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 18,
+    "VehicleCode": "SB-018",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2021,
+    "Nickname": "Houdini",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 19,
+    "VehicleCode": "SB-019",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 3,
+    "ModelYear": 2021,
+    "Nickname": "Blaze",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 20,
+    "VehicleCode": "SB-020",
+    "VehicleClass": "2-Seat Dune Buggy",
+    "CapacitySeats": 2,
+    "LocationID": 1,
+    "ModelYear": 2023,
+    "Nickname": "Javelina",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 21,
+    "VehicleCode": "SB-021",
+    "VehicleClass": "4-Seat Buggy",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2023,
+    "Nickname": "Dust Devil",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 22,
+    "VehicleCode": "SB-022",
+    "VehicleClass": "4-Seat Buggy",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2021,
+    "Nickname": "Outlaw",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 23,
+    "VehicleCode": "SB-023",
+    "VehicleClass": "4-Seat Buggy",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2021,
+    "Nickname": "Pioneer",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 24,
+    "VehicleCode": "SB-024",
+    "VehicleClass": "4-Seat Buggy",
+    "CapacitySeats": 4,
+    "LocationID": 2,
+    "ModelYear": 2020,
+    "Nickname": "Bandit",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 25,
+    "VehicleCode": "SB-025",
+    "VehicleClass": "4-Seat Buggy",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2023,
+    "Nickname": "Comet",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 26,
+    "VehicleCode": "SB-026",
+    "VehicleClass": "4-Seat Buggy",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2019,
+    "Nickname": "Vegas Heat",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 27,
+    "VehicleCode": "SB-027",
+    "VehicleClass": "UTV / Side-by-Side",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2019,
+    "Nickname": "Nomad",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 28,
+    "VehicleCode": "SB-028",
+    "VehicleClass": "UTV / Side-by-Side",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2020,
+    "Nickname": "Sasquatch",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 29,
+    "VehicleCode": "SB-029",
+    "VehicleClass": "UTV / Side-by-Side",
+    "CapacitySeats": 4,
+    "LocationID": 1,
+    "ModelYear": 2021,
+    "Nickname": "Tiny",
+    "OperationalStatus": "Active"
+  },
+  {
+    "VehicleID": 30,
+    "VehicleCode": "SB-030",
+    "VehicleClass": "UTV / Side-by-Side",
+    "CapacitySeats": 4,
+    "LocationID": 2,
+    "ModelYear": 2025,
+    "Nickname": "Maverick",
+    "OperationalStatus": "Active"
+  }
+]

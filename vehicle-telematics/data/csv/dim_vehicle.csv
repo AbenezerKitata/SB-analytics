@@ -1,0 +1,31 @@
+VehicleID,VehicleCode,VehicleClass,CapacitySeats,LocationID,ModelYear,Nickname,OperationalStatus
+1,SB-001,Mini Buggy (1-Seat),1,1,2024,Desert Fox,Active
+2,SB-002,Mini Buggy (1-Seat),1,1,2019,Sand Viper,Active
+3,SB-003,Mini Buggy (1-Seat),1,3,2021,Lucky Seven,Active
+4,SB-004,Mini Buggy (1-Seat),1,1,2024,Dune Dawg,Active
+5,SB-005,Mini Buggy (1-Seat),1,2,2025,Roadrunner,Active
+6,SB-006,Mini Buggy (1-Seat),1,3,2020,Heatwave,Active
+7,SB-007,2-Seat Dune Buggy,2,2,2022,Wildcat,Active
+8,SB-008,2-Seat Dune Buggy,2,1,2019,Cactus Jack,Active
+9,SB-009,2-Seat Dune Buggy,2,2,2023,Mojave,Active
+10,SB-010,2-Seat Dune Buggy,2,1,2020,Tumbleweed,Active
+11,SB-011,2-Seat Dune Buggy,2,1,2019,Scorpion,Active
+12,SB-012,2-Seat Dune Buggy,2,1,2025,Coyote,Active
+13,SB-013,2-Seat Dune Buggy,2,1,2025,Sunset Chaser,Active
+14,SB-014,2-Seat Dune Buggy,2,1,2020,Big Air,Active
+15,SB-015,2-Seat Dune Buggy,2,1,2021,Sahara,Active
+16,SB-016,2-Seat Dune Buggy,2,1,2022,Rattler,Active
+17,SB-017,2-Seat Dune Buggy,2,1,2023,Drifter,Active
+18,SB-018,2-Seat Dune Buggy,2,1,2021,Houdini,Active
+19,SB-019,2-Seat Dune Buggy,2,3,2021,Blaze,Active
+20,SB-020,2-Seat Dune Buggy,2,1,2023,Javelina,Active
+21,SB-021,4-Seat Buggy,4,1,2023,Dust Devil,Active
+22,SB-022,4-Seat Buggy,4,1,2021,Outlaw,Active
+23,SB-023,4-Seat Buggy,4,1,2021,Pioneer,Active
+24,SB-024,4-Seat Buggy,4,2,2020,Bandit,Active
+25,SB-025,4-Seat Buggy,4,1,2023,Comet,Active
+26,SB-026,4-Seat Buggy,4,1,2019,Vegas Heat,Active
+27,SB-027,UTV / Side-by-Side,4,1,2019,Nomad,Active
+28,SB-028,UTV / Side-by-Side,4,1,2020,Sasquatch,Active
+29,SB-029,UTV / Side-by-Side,4,1,2021,Tiny,Active
+30,SB-030,UTV / Side-by-Side,4,2,2025,Maverick,Active

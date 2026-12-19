@@ -1,0 +1,6 @@
+TipSourceID,TipSourceName,IsPooledFlag,Description
+1,On-Tour Cash,0,Handed to the guide during/at end of tour.
+2,Post-Tour Card Gratuity,0,Added to the guest card after the tour.
+3,Group / Charter Gratuity,0,Larger parties and corporate groups (usually card).
+4,Pooled Tips,1,Pool share credited to front-desk / shuttle staff.
+5,Post-Rental Tip,0,Tip left after an unguided private rental.

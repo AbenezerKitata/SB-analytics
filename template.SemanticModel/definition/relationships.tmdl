@@ -1,0 +1,5 @@
+relationship 391ccc7d-5fac-4063-b36b-39dd3bac0a7d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_tips.TipDateTime
+	toColumn: LocalDateTable_269bee63-d23a-432c-ba87-c94ba093e763.Date
+

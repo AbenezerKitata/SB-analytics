@@ -1,0 +1,12 @@
+CategoryID,CategoryName,Description
+1,Engine Parts,"Filters, gaskets, intake/exhaust (Repair: Engine)."
+2,CVT / Drivetrain,"Belts, clutches, rollers (Repair: CVT / Drivetrain)."
+3,Suspension & Steering,"Shocks, arms, tie rods (Repair: Suspension & Steering)."
+4,Brakes,"Pads, rotors, fluid (Repair: Brakes)."
+5,Electrical,"Batteries, starters, wiring (Repair: Electrical)."
+6,Tires & Wheels,"Tires, tubes, valves (Repair: Tires & Wheels)."
+7,Cooling,"Radiators, fans, hoses (Repair: Cooling)."
+8,Fuel System,"Pumps, filters, lines (Repair: Fuel System)."
+9,Body & Frame,"Panels, cage parts, skid plates (Repair: Body & Frame)."
+10,Fluids & Filters,"Oils, coolant, filters (Repair: Fluids & Filters)."
+11,Consumables,Shop consumables (no direct repair category).

@@ -1,0 +1,22 @@
+[
+  {
+    "StatusID": 1,
+    "StatusName": "Ordered",
+    "Description": "Placed; nothing received yet."
+  },
+  {
+    "StatusID": 2,
+    "StatusName": "Partially Received",
+    "Description": "Some (but not all) lines/units received."
+  },
+  {
+    "StatusID": 3,
+    "StatusName": "Received",
+    "Description": "All lines fully received."
+  },
+  {
+    "StatusID": 4,
+    "StatusName": "Cancelled",
+    "Description": "All lines cancelled."
+  }
+]

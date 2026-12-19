@@ -1,0 +1,50 @@
+PartID,PartNumber,PartName,CategoryID,CompatibleVehicleClass,StandardUnitCostUSD,IsStockedFlag,UnitOfMeasure
+1,ENG-AIRF-UNI,Air Filter (Universal),1,All,18,1,ea
+2,ENG-AIRF-SB2,Air Filter — 2-Seat Buggy,1,2-Seat Dune Buggy,24,1,ea
+3,ENG-INTK-BT,Intake Boot,1,All,32,1,ea
+4,ENG-GSKT-H,Head Gasket Set,1,All,65,0,set
+5,ENG-PLUG-IR,Spark Plug (Iridium),1,All,14,1,ea
+6,ENG-EXH-GSK,Exhaust Gasket,1,All,22,1,ea
+7,CVT-BELT-SB1,Drive Belt — Mini Buggy,2,Mini Buggy (1-Seat),68,1,ea
+8,CVT-BELT-SB2,Drive Belt — 2-Seat Buggy,2,2-Seat Dune Buggy,84,1,ea
+9,CVT-BELT-UTV,Drive Belt — UTV,2,UTV / Side-by-Side,110,1,ea
+10,CVT-CLUTCH-P,Primary Clutch Assembly,2,All,380,0,ea
+11,CVT-ROLLER-S,Clutch Roller Set,2,All,45,1,set
+12,CVT-VENT-H,CVT Vent Hose,2,All,16,1,ea
+13,SUS-SHOCK-F,Front Shock Absorber,3,All,145,1,ea
+14,SUS-SHOCK-R,Rear Shock Absorber,3,All,165,1,ea
+15,SUS-TIEROD-E,Tie-Rod End,3,All,38,1,ea
+16,SUS-AARM-B,A-Arm Bushing Kit,3,All,55,1,set
+17,SUS-BALLJNT,Ball Joint,3,All,42,1,ea
+18,BRK-PADS-S,Brake Pad Set,4,All,48,1,set
+19,BRK-ROTOR,Brake Rotor,4,All,72,1,ea
+20,BRK-FLUID-D,Brake Fluid DOT4 (1 qt),4,All,11,1,qt
+21,ELC-BAT-12,Battery 12V AGM,5,All,95,1,ea
+22,ELC-STARTER,Starter Motor,5,All,130,0,ea
+23,ELC-IGN-SW,Ignition Switch,5,All,34,1,ea
+24,ELC-HARN-W,Wiring Harness (Main),5,All,150,0,ea
+25,ELC-HEADLMP,Headlight Bulb H11,5,All,18,1,ea
+26,TIR-25X10-12,Tire 25x10-12 Rear,6,All,88,1,ea
+27,TIR-22X7-10,Tire 22x7-10 Front,6,All,64,1,ea
+28,TIR-VALVE,Valve Stem (Metal),6,All,4,1,ea
+29,WHL-RIM-12,Wheel Rim 12in,6,All,75,0,ea
+30,COL-RAD,Radiator,7,All,190,0,ea
+31,COL-FAN,Cooling Fan Motor,7,All,85,1,ea
+32,COL-HOSE-U,Radiator Hose (Upper),7,All,28,1,ea
+33,COL-THERM,Thermostat,7,All,31,1,ea
+34,FUL-PUMP,Fuel Pump,8,All,78,1,ea
+35,FUL-FILT,Fuel Filter,8,All,16,1,ea
+36,FUL-LINE,Fuel Line (per ft),8,All,3,1,ft
+37,FUL-CAP,Fuel Cap,8,All,12,1,ea
+38,BDY-PAN-F,Front Body Panel,9,All,120,0,ea
+39,BDY-SKID,Skid Plate,9,All,95,1,ea
+40,BDY-CAGE-P,Roll Cage Padding,9,All,40,1,set
+41,BDY-MNT-K,Mounting Bracket Kit,9,All,26,1,set
+42,FLD-OIL-10W,Engine Oil 10W-40 (gal),10,All,28,1,gal
+43,FLD-GEAR-75,Gear Oil 75W-90 (qt),10,All,14,1,qt
+44,FLD-COOL-G,Coolant (gal),10,All,19,1,gal
+45,FLD-OILFLT,Oil Filter,10,All,9,1,ea
+46,CON-BRAKECL,Brake Cleaner (can),11,All,6,1,ea
+47,CON-SHOPTOW,Shop Towels (roll),11,All,12,1,roll
+48,CON-GREASE,Multi-Purpose Grease (tub),11,All,15,1,ea
+49,CON-ZIPTIE,Zip Ties (100 pc),11,All,8,1,set

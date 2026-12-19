@@ -1,0 +1,7 @@
+RoleID,RoleCode,RoleName,RoleCategory,TipEligibleFlag,Notes
+1,LEAD,Lead Guide,Guest-Facing,1,"Runs the tour, safety brief, group on-time start."
+2,GUIDE,Tour Guide,Guest-Facing,1,Drives guests on guided tours; primary tip earner.
+3,FRONTDESK,Front Desk Agent,Guest-Facing,1,Check-in and booking support; typically pooled tips.
+4,SHUTTLE,Shuttle Driver,Guest-Facing,1,Hotel pickup/drop-off runs; typically pooled tips.
+5,TECH,Technician / Mechanic,Operations,0,Vehicle maintenance and repairs; not tip-eligible.
+6,MANAGER,Location Manager,Support,0,Site operations; not tip-eligible.

@@ -1,0 +1,37 @@
+[
+  {
+    "WeatherConditionID": 1,
+    "WeatherConditionName": "Clear & Hot",
+    "TempBiasC": 7,
+    "Visibility": "Excellent",
+    "WindImpact": "None"
+  },
+  {
+    "WeatherConditionID": 2,
+    "WeatherConditionName": "Clear & Mild",
+    "TempBiasC": 0,
+    "Visibility": "Excellent",
+    "WindImpact": "None"
+  },
+  {
+    "WeatherConditionID": 3,
+    "WeatherConditionName": "Windy",
+    "TempBiasC": -2,
+    "Visibility": "Good",
+    "WindImpact": "Moderate — sand drift"
+  },
+  {
+    "WeatherConditionID": 4,
+    "WeatherConditionName": "Overcast",
+    "TempBiasC": -4,
+    "Visibility": "Good",
+    "WindImpact": "None"
+  },
+  {
+    "WeatherConditionID": 5,
+    "WeatherConditionName": "Dust Storm / Monsoon Rain",
+    "TempBiasC": -3,
+    "Visibility": "Poor",
+    "WindImpact": "High — trip disruptions possible"
+  }
+]

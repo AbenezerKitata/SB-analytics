@@ -1,0 +1,77 @@
+table dim_geofence_zone
+	lineageTag: 8cd7fa11-4f51-4318-982b-eb063981a7a9
+
+	column ZoneID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 78561d74-ea70-431a-aebf-70cce041b1ef
+		summarizeBy: count
+		sourceColumn: ZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZoneName
+		dataType: string
+		lineageTag: 5af2a06d-c5f6-4677-8cc0-5463435cbdac
+		summarizeBy: none
+		sourceColumn: ZoneName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d2d17f6-a290-42c5-bf97-aec5f10b3d22
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZoneType
+		dataType: string
+		lineageTag: 1382200b-e108-42ba-9311-3250048a2570
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpeedLimitKph
+		dataType: double
+		lineageTag: bd1c3c2f-e2e3-476c-bc95-7d1c0dbf40c0
+		summarizeBy: sum
+		sourceColumn: SpeedLimitKph
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TerrainID
+		dataType: int64
+		formatString: 0
+		lineageTag: 963bb7ad-b969-47ee-b260-31dd37beacf4
+		summarizeBy: count
+		sourceColumn: TerrainID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 3eb6da36-9c11-469e-a138-eea839f75724
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geofence_zone = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\dim_geofence_zone.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ZoneID", Int64.Type}, {"ZoneName", type text}, {"LocationID", Int64.Type}, {"ZoneType", type text}, {"SpeedLimitKph", type number}, {"TerrainID", Int64.Type}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

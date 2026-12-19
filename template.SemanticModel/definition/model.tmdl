@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_tips"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_tips
+ref table DateTableTemplate_01de9903-7637-486f-8517-0e38a4230624
+ref table LocalDateTable_269bee63-d23a-432c-ba87-c94ba093e763
+
+ref cultureInfo en-US
+

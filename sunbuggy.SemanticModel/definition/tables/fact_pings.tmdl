@@ -1,0 +1,208 @@
+table fact_pings
+	lineageTag: ab0235ec-1ec5-4ff3-9d2d-af9b5ea3c332
+
+	measure 'Telematics Pings' = COUNTROWS(fact_pings)
+		formatString: #,##0
+		lineageTag: 4ef538c5-6123-4fcc-b1cf-1a709f473cca
+
+	column PingID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 2fdcabe3-e9ed-488b-a5c5-1ed0323092ac
+		summarizeBy: count
+		sourceColumn: PingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PingDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9203cf3f-b69d-4524-bb6c-83ad37f8ab9e
+		summarizeBy: none
+		sourceColumn: PingDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateID
+		dataType: int64
+		formatString: 0
+		lineageTag: f8a28bdf-93b1-4f15-904c-6f351fdde15c
+		summarizeBy: count
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripID
+		dataType: int64
+		formatString: 0
+		lineageTag: f7a6bc1e-b029-441b-9c79-d4175485cdee
+		summarizeBy: count
+		sourceColumn: TripID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleID
+		dataType: int64
+		formatString: 0
+		lineageTag: e519e227-afaa-4fb5-b1ea-d178931f5a71
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 959815f7-b799-41fe-b412-f9f1b16900a3
+		summarizeBy: count
+		sourceColumn: DriverEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: d91b01d3-4505-4f6a-9234-d9a63227de77
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeofenceZoneID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e0bfd76-8c0e-4ab6-b6ee-d652f03866e2
+		summarizeBy: count
+		sourceColumn: GeofenceZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerrainID
+		dataType: int64
+		formatString: 0
+		lineageTag: ba22869c-597c-4817-87b5-937fadf01f7f
+		summarizeBy: count
+		sourceColumn: TerrainID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 3394e561-8885-4f6b-95b2-c8c66aedc209
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 5ebd9435-abc2-40b9-948e-8eaabd3e4c85
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AltitudeM
+		dataType: double
+		lineageTag: f74703c8-a729-4d90-8c26-3b23b50d8be9
+		summarizeBy: sum
+		sourceColumn: AltitudeM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SpeedKph
+		dataType: double
+		lineageTag: be8e1de9-23fd-40c1-80fa-39c32c0fe10b
+		summarizeBy: sum
+		sourceColumn: SpeedKph
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HeadingDegrees
+		dataType: int64
+		formatString: 0
+		lineageTag: 16e01c8f-0286-4e2d-b67b-65b7ca55a12e
+		summarizeBy: sum
+		sourceColumn: HeadingDegrees
+
+		annotation SummarizationSetBy = Automatic
+
+	column EngineRPM
+		dataType: int64
+		formatString: 0
+		lineageTag: d20b4e5f-0675-44e6-a0e6-4b567482d695
+		summarizeBy: sum
+		sourceColumn: EngineRPM
+
+		annotation SummarizationSetBy = Automatic
+
+	column EngineTempC
+		dataType: double
+		lineageTag: 06f79f69-0f77-4484-81b4-3d2c84d87c7e
+		summarizeBy: sum
+		sourceColumn: EngineTempC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BatteryVoltage
+		dataType: double
+		lineageTag: cc4d78f7-92f5-41fb-a5eb-4613821d1f5a
+		summarizeBy: sum
+		sourceColumn: BatteryVoltage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FuelLevelPct
+		dataType: double
+		lineageTag: 07652497-5892-4705-a784-33895f657696
+		summarizeBy: sum
+		sourceColumn: FuelLevelPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OdometerKm
+		dataType: double
+		lineageTag: 806dae1c-b006-419f-8969-c6358125c584
+		summarizeBy: sum
+		sourceColumn: OdometerKm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsMovingFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: f3b7ed7f-3b38-4ccf-86ee-dc0e031ae30c
+		summarizeBy: sum
+		sourceColumn: IsMovingFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\fact_pings.csv"),[Delimiter=",", Columns=20, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PingID", Int64.Type}, {"PingDateTime", type datetime}, {"DateID", Int64.Type}, {"TripID", Int64.Type}, {"VehicleID", Int64.Type}, {"DriverEmployeeID", Int64.Type}, {"LocationID", Int64.Type}, {"GeofenceZoneID", Int64.Type}, {"TerrainID", Int64.Type}, {"Latitude", type number}, {"Longitude", type number}, {"AltitudeM", type number}, {"SpeedKph", type number}, {"HeadingDegrees", Int64.Type}, {"EngineRPM", Int64.Type}, {"EngineTempC", type number}, {"BatteryVoltage", type number}, {"FuelLevelPct", type number}, {"OdometerKm", type number}, {"IsMovingFlag", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

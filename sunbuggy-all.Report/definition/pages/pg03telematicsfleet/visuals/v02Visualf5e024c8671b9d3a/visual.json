@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "v02Visualf5e024c8671b9d3a",
+  "position": {
+    "x": 40,
+    "y": 580,
+    "z": 1,
+    "height": 420,
+    "width": 900,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_vehicle"
+                    }
+                  },
+                  "Property": "VehicleClass"
+                }
+              },
+              "queryRef": "dim_vehicle.VehicleClass",
+              "nativeQueryRef": "VehicleClass",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_trips"
+                    }
+                  },
+                  "Property": "Fuel per Trip L"
+                }
+              },
+              "queryRef": "fact_trips.Fuel per Trip L",
+              "nativeQueryRef": "Fuel per Trip L"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "RoleID": 1,
+    "RoleCode": "LEAD",
+    "RoleName": "Lead Guide",
+    "RoleCategory": "Guest-Facing",
+    "TipEligibleFlag": 1,
+    "Notes": "Runs the tour, safety brief, group on-time start."
+  },
+  {
+    "RoleID": 2,
+    "RoleCode": "GUIDE",
+    "RoleName": "Tour Guide",
+    "RoleCategory": "Guest-Facing",
+    "TipEligibleFlag": 1,
+    "Notes": "Drives guests on guided tours; primary tip earner."
+  },
+  {
+    "RoleID": 3,
+    "RoleCode": "FRONTDESK",
+    "RoleName": "Front Desk Agent",
+    "RoleCategory": "Guest-Facing",
+    "TipEligibleFlag": 1,
+    "Notes": "Check-in and booking support; typically pooled tips."
+  },
+  {
+    "RoleID": 4,
+    "RoleCode": "SHUTTLE",
+    "RoleName": "Shuttle Driver",
+    "RoleCategory": "Guest-Facing",
+    "TipEligibleFlag": 1,
+    "Notes": "Hotel pickup/drop-off runs; typically pooled tips."
+  },
+  {
+    "RoleID": 5,
+    "RoleCode": "TECH",
+    "RoleName": "Technician / Mechanic",
+    "RoleCategory": "Operations",
+    "TipEligibleFlag": 0,
+    "Notes": "Vehicle maintenance and repairs; not tip-eligible."
+  },
+  {
+    "RoleID": 6,
+    "RoleCode": "MANAGER",
+    "RoleName": "Location Manager",
+    "RoleCategory": "Support",
+    "TipEligibleFlag": 0,
+    "Notes": "Site operations; not tip-eligible."
+  }
+]

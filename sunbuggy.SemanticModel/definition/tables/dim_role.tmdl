@@ -1,0 +1,66 @@
+table dim_role
+	lineageTag: ac03d064-7606-411d-a400-fa6ff3e8c453
+
+	column RoleID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: b2725ad4-e616-48e9-8e5e-b894c32a6a26
+		summarizeBy: count
+		sourceColumn: RoleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleCode
+		dataType: string
+		lineageTag: f7ba1acb-2447-4e70-9f09-7926ba3a7ed5
+		summarizeBy: none
+		sourceColumn: RoleCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleName
+		dataType: string
+		lineageTag: f3e75900-3bd9-449a-83c8-c3115949dc82
+		summarizeBy: none
+		sourceColumn: RoleName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleCategory
+		dataType: string
+		lineageTag: 1424e643-0c56-448d-ab94-bc01307cee4e
+		summarizeBy: none
+		sourceColumn: RoleCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipEligibleFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ca3c16a7-3457-4c1c-b8c6-87f2c5a4cd8b
+		summarizeBy: sum
+		sourceColumn: TipEligibleFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: ea4c611f-9358-405a-b361-079ba96aa5d8
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_role = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_role.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"RoleID", Int64.Type}, {"RoleCode", type text}, {"RoleName", type text}, {"RoleCategory", type text}, {"TipEligibleFlag", Int64.Type}, {"Notes", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

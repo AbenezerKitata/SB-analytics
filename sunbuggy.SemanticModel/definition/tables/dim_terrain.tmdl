@@ -1,0 +1,41 @@
+table dim_terrain
+	lineageTag: 6b700fe3-1863-48b4-8454-5218bcfd7045
+
+	column TerrainID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 68252f66-8aef-4f44-9053-015d71f4165b
+		summarizeBy: count
+		sourceColumn: TerrainID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerrainName
+		dataType: string
+		lineageTag: 684ea732-0ff2-42ca-add1-b38d0ed392c8
+		summarizeBy: none
+		sourceColumn: TerrainName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 0ec62a2a-49d5-4299-a98f-d38de5b43dfa
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_terrain = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\dim_terrain.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TerrainID", Int64.Type}, {"TerrainName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

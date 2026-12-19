@@ -1,0 +1,25 @@
+DriverEmployeeID,EmployeeCode,FullName,RoleID,HomeLocationID,HireDate,TerminationDate,EmploymentType,HourlyWageUSD,SkillTier
+4,EMP-004,Coy Deckow,1,1,2021-10-23,,Full-Time,29.29,A
+5,EMP-005,Judson Greenfelder,1,2,2021-11-25,,Full-Time,25.18,A
+6,EMP-006,Brody Hilll,1,1,2023-07-16,,Full-Time,27.66,A
+7,EMP-007,Ozella Larkin,1,1,2024-04-24,,Full-Time,29.02,A
+8,EMP-008,Alyce D'Amore,2,1,2022-03-08,,Full-Time,19.19,A
+9,EMP-009,Uriel Schowalter-Haag,2,1,2021-02-15,,Full-Time,20.11,A
+10,EMP-010,Marlee Cartwright,2,2,2022-01-22,2024-05-31,Full-Time,19.16,B
+11,EMP-011,Alexzander Gerlach,2,1,2022-09-07,2025-02-28,Full-Time,21.93,C
+12,EMP-012,Elvie Lockman,2,2,2023-03-09,,Full-Time,21.7,C
+13,EMP-013,Wade Weimann,2,1,2023-01-23,2024-11-30,Part-Time,22.34,A
+14,EMP-014,Laverne Bogisich,2,1,2023-05-14,,Seasonal,22.87,A
+15,EMP-015,Alvera Howell,2,1,2023-06-01,,Seasonal,23.43,B
+16,EMP-016,Rhoda Goyette,2,3,2024-05-25,,Full-Time,20.23,B
+17,EMP-017,Brooks Blanda,2,1,2024-03-30,,Part-Time,19.45,C
+18,EMP-018,Olin Abshire,2,2,2024-09-24,2025-06-30,Seasonal,23.16,A
+19,EMP-019,Melany Russel,2,3,2025-01-29,,Full-Time,24.66,A
+20,EMP-020,Florida Stracke,2,1,2025-09-15,,Seasonal,19.82,B
+21,EMP-021,Erwin Hahn,2,1,2023-05-03,2023-12-31,Seasonal,21.16,B
+22,EMP-022,Monty Torphy,2,1,2024-08-21,,Seasonal,24.4,C
+29,EMP-029,Lorena Schneider,4,1,2021-11-24,,Full-Time,21.37,C
+30,EMP-030,Sincere Schoen,4,2,2023-06-26,,Full-Time,21.56,C
+31,EMP-031,Emilie Farrell,4,1,2023-08-28,,Part-Time,19.18,A
+32,EMP-032,Rebecca Adams,4,1,2024-09-29,,Full-Time,19.25,A
+33,EMP-033,Haylie Carter,4,2,2025-09-07,2025-10-31,Seasonal,18.37,B

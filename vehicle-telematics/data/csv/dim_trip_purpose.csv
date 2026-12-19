@@ -1,0 +1,6 @@
+TripPurposeID,TripPurposeName,Description
+1,Guest Tour,Guided guest tour in a company vehicle.
+2,Private Rental,Unguided rental driven by the guest.
+3,Staff Repositioning,Shuttle/staff movement between sites.
+4,Maintenance Test,Post-repair/PM road test by a technician-escorted guide.
+5,Driver Training,New-staff training run with an experienced guide.

@@ -1,0 +1,50 @@
+table dim_tip_source
+	lineageTag: 90733d0e-74c9-43ee-8d56-2b5707276f96
+
+	column TipSourceID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 975f7b25-8f7d-4f0e-a961-3e4b3e60cdf5
+		summarizeBy: count
+		sourceColumn: TipSourceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipSourceName
+		dataType: string
+		lineageTag: c62444ce-83c8-4892-99b1-e9575f75e0ef
+		summarizeBy: none
+		sourceColumn: TipSourceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPooledFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: cc820260-d51c-43b4-9d48-c9aa54649fc5
+		summarizeBy: sum
+		sourceColumn: IsPooledFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 62e185b9-201b-4ee1-9b9c-d95a557caf80
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tip_source = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_tip_source.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TipSourceID", Int64.Type}, {"TipSourceName", type text}, {"IsPooledFlag", Int64.Type}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,50 @@
+table dim_failure_code
+	lineageTag: 522d8428-bcf8-413c-aa07-52f0311e94f8
+
+	column FailureCodeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 2f45e0f4-4061-4a63-af6d-d2052ac21b67
+		summarizeBy: count
+		sourceColumn: FailureCodeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FailureCode
+		dataType: string
+		lineageTag: 84fb4921-38d4-45ae-8404-8aaad6f874a4
+		summarizeBy: none
+		sourceColumn: FailureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column FailureDescription
+		dataType: string
+		lineageTag: b9f3d071-7f11-48f0-aaab-9f3aba001823
+		summarizeBy: none
+		sourceColumn: FailureDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column TypicalRepairCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 14cb4b2d-c86d-414e-9a09-a145b70dfd68
+		summarizeBy: count
+		sourceColumn: TypicalRepairCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_failure_code = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\dim_failure_code.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"FailureCodeID", Int64.Type}, {"FailureCode", type text}, {"FailureDescription", type text}, {"TypicalRepairCategoryID", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

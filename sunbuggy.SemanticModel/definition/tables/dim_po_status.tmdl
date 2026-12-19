@@ -1,0 +1,41 @@
+table dim_po_status
+	lineageTag: a32e8625-8315-40de-8dac-f41c79fb8671
+
+	column StatusID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 5a9f1a3b-5e21-499b-a490-448ee5d56aed
+		summarizeBy: count
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusName
+		dataType: string
+		lineageTag: 7018ded9-47b2-4f69-ad57-9d0dc3d40f4d
+		summarizeBy: none
+		sourceColumn: StatusName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 836ee8d8-82c7-4de2-9301-df891c07bcf9
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_po_status = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\parts-ordered\data\csv\dim_po_status.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"StatusID", Int64.Type}, {"StatusName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

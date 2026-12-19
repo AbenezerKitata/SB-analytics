@@ -1,0 +1,41 @@
+table dim_trip_purpose
+	lineageTag: 5205eca1-0842-48e7-af45-f51160af333a
+
+	column TripPurposeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: e8201f30-7280-4499-81fb-c75fc8b40259
+		summarizeBy: count
+		sourceColumn: TripPurposeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripPurposeName
+		dataType: string
+		lineageTag: 6fa3ff72-7a8d-4a55-b782-8f223814e241
+		summarizeBy: none
+		sourceColumn: TripPurposeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 9f9fa019-5c8a-4a61-9135-8dd11553412e
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_trip_purpose = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\dim_trip_purpose.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TripPurposeID", Int64.Type}, {"TripPurposeName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,529 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 20,
+            "y": 20
+          },
+          "nodeIndex": "fact_tips",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 20
+          },
+          "nodeIndex": "dim_payment_method",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 20
+          },
+          "nodeIndex": "dim_tip_policy",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 20
+          },
+          "nodeIndex": "dim_tip_source",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 20
+          },
+          "nodeIndex": "fact_work_orders",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 360
+          },
+          "nodeIndex": "dim_failure_code",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 360
+          },
+          "nodeIndex": "dim_priority",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 360
+          },
+          "nodeIndex": "dim_repair_category",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 360
+          },
+          "nodeIndex": "dim_repair_shift",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 360
+          },
+          "nodeIndex": "dim_technician",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 700
+          },
+          "nodeIndex": "dim_work_order_status",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 700
+          },
+          "nodeIndex": "dim_work_type",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 700
+          },
+          "nodeIndex": "fact_po_lines",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 700
+          },
+          "nodeIndex": "dim_part",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 700
+          },
+          "nodeIndex": "dim_part_category",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 1040
+          },
+          "nodeIndex": "dim_po_status",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 1040
+          },
+          "nodeIndex": "dim_purchase_order",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 1040
+          },
+          "nodeIndex": "dim_supplier",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 1040
+          },
+          "nodeIndex": "fact_trips",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 1040
+          },
+          "nodeIndex": "fact_pings",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 1380
+          },
+          "nodeIndex": "fact_events",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 1380
+          },
+          "nodeIndex": "fact_daily_vehicle_summary",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 1380
+          },
+          "nodeIndex": "dim_driver",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 1380
+          },
+          "nodeIndex": "dim_event_type",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 1380
+          },
+          "nodeIndex": "dim_geofence_zone",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 1720
+          },
+          "nodeIndex": "dim_terrain",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 1720
+          },
+          "nodeIndex": "dim_trip_purpose",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 1720
+          },
+          "nodeIndex": "dim_weather_condition",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 1720
+          },
+          "nodeIndex": "fact_shifts",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 1720
+          },
+          "nodeIndex": "fact_daily_labor_summary",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 29
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 2060
+          },
+          "nodeIndex": "dim_employee_shift_pattern",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 2060
+          },
+          "nodeIndex": "dim_shift_status",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 31
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 2060
+          },
+          "nodeIndex": "dim_shift_type",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 32
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 2060
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 33
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 2060
+          },
+          "nodeIndex": "dim_employee",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 34
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 2400
+          },
+          "nodeIndex": "dim_location",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 35
+        },
+        {
+          "location": {
+            "x": 290,
+            "y": 2400
+          },
+          "nodeIndex": "dim_role",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 36
+        },
+        {
+          "location": {
+            "x": 560,
+            "y": 2400
+          },
+          "nodeIndex": "dim_tour",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 37
+        },
+        {
+          "location": {
+            "x": 830,
+            "y": 2400
+          },
+          "nodeIndex": "dim_vehicle",
+          "nodeLineageTag": null,
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 38
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

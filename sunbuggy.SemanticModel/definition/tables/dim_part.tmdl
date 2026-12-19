@@ -1,0 +1,85 @@
+table dim_part
+	lineageTag: 7f21aa32-ae8f-48d2-a26b-2bf168e3d4d4
+
+	column PartID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 55dfb039-8dc1-49eb-8bb3-9fa6cd6cd9d6
+		summarizeBy: count
+		sourceColumn: PartID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartNumber
+		dataType: string
+		lineageTag: 626fb8db-9270-4fe2-92ed-d7449557a8a6
+		summarizeBy: none
+		sourceColumn: PartNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartName
+		dataType: string
+		lineageTag: c7722111-c3f8-45d7-8dea-72a33b64024d
+		summarizeBy: none
+		sourceColumn: PartName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 45efefae-b9a0-4c9f-8b2f-b9a499935af2
+		summarizeBy: count
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompatibleVehicleClass
+		dataType: string
+		lineageTag: c44f998d-4b88-4043-84dc-71c2b2819fab
+		summarizeBy: none
+		sourceColumn: CompatibleVehicleClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardUnitCostUSD
+		dataType: double
+		lineageTag: 3a901b55-74c9-4cd3-8bb4-4dd9fecb5598
+		summarizeBy: sum
+		sourceColumn: StandardUnitCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsStockedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 9557263b-5c5c-440b-bd46-9c37c5028c21
+		summarizeBy: sum
+		sourceColumn: IsStockedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitOfMeasure
+		dataType: string
+		lineageTag: 7b824f3c-3b94-4ecb-b152-ae3f9d6770be
+		summarizeBy: none
+		sourceColumn: UnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_part = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\parts-ordered\data\csv\dim_part.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PartID", Int64.Type}, {"PartNumber", type text}, {"PartName", type text}, {"CategoryID", Int64.Type}, {"CompatibleVehicleClass", type text}, {"StandardUnitCostUSD", type number}, {"IsStockedFlag", Int64.Type}, {"UnitOfMeasure", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

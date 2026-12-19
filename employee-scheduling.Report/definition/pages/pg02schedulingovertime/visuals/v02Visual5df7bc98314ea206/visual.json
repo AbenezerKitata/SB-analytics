@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  40,
+                     "z":  1,
+                     "x":  980,
+                     "tabOrder":  1,
+                     "height":  460
+                 },
+    "name":  "v02Visual5df7bc98314ea206",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_role"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "RoleName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "RoleName",
+                                                                                             "queryRef":  "dim_role.RoleName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_shifts"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Blended Wage USD/hr"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Blended Wage USD/hr",
+                                                                                      "queryRef":  "fact_shifts.Blended Wage USD/hr"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

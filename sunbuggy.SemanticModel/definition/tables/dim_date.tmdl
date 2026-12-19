@@ -1,0 +1,128 @@
+table dim_date
+	lineageTag: 3a0e7bb5-e609-41e6-9ada-85d2e437a7c3
+
+	column DateID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 19ffa2c0-bb98-4038-9c9f-f351bb0ae97c
+		summarizeBy: count
+		sourceColumn: DateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e8d8480b-4e69-427d-922e-e64d2a64c333
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eee3e0e-d15c-4b04-9a07-96d41026fdd4
+		summarizeBy: count
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 58470910-2971-4058-a52d-453f1f1dfb71
+		summarizeBy: count
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f145f5e-4a34-4059-b0e2-7b6d5908134e
+		summarizeBy: count
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: e471c0ef-1ebb-4677-a301-5fe46cbd7e9d
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 075dbcb0-406d-4e6e-bc14-0e0f30edf450
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayName
+		dataType: string
+		lineageTag: 0c387869-ecd6-425f-a9dd-141ce7058616
+		summarizeBy: none
+		sourceColumn: WeekdayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f16c479-9b5b-4705-a557-12c288907f6e
+		summarizeBy: sum
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 65ff4be6-a81e-49fb-9b5e-0a2d912d2f78
+		summarizeBy: sum
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 62924880-0b35-47df-affb-5604133c28d7
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayName
+		dataType: string
+		lineageTag: 1a39d0a2-b3eb-4c8d-8b70-f63d1ae102d6
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOperatingDay
+		dataType: int64
+		formatString: 0
+		lineageTag: 7febca02-92b0-4206-afeb-6cfef912c677
+		summarizeBy: sum
+		sourceColumn: IsOperatingDay
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-tips\data\csv\dim_date.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateID", Int64.Type}, {"Date", type datetime}, {"Year", Int64.Type}, {"Quarter", Int64.Type}, {"Month", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"WeekdayName", type text}, {"DayOfWeek", Int64.Type}, {"IsWeekend", Int64.Type}, {"Season", type text}, {"HolidayName", type text}, {"IsOperatingDay", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

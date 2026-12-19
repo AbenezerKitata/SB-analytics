@@ -1,0 +1,16 @@
+{
+  "name": "sunbuggy-repair-schedule-mock-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seeded mock-data generator for the SunBuggy Repair Schedule Power BI topic (Faker.js, MIT). Shares fleet range 2023-2025 with the Employee Tips topic.",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

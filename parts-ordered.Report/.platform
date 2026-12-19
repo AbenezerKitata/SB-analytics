@@ -1,0 +1,11 @@
+{
+    "config":  {
+                   "version":  "2.0",
+                   "logicalId":  "ace7eea7-8b59-4c35-8b51-75971868e626"
+               },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata":  {
+                     "displayName":  "parts-ordered",
+                     "type":  "Report"
+                 }
+}

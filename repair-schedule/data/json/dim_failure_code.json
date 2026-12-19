@@ -1,0 +1,80 @@
+[
+  {
+    "FailureCodeID": 1,
+    "FailureCode": "ENG-OVH",
+    "FailureDescription": "Engine overheating",
+    "TypicalRepairCategoryID": 1
+  },
+  {
+    "FailureCodeID": 2,
+    "FailureCode": "ENG-SND",
+    "FailureDescription": "Sand ingestion / intake clogged",
+    "TypicalRepairCategoryID": 1
+  },
+  {
+    "FailureCodeID": 3,
+    "FailureCode": "CVT-BLT",
+    "FailureDescription": "Drive belt slipped / shredded",
+    "TypicalRepairCategoryID": 2
+  },
+  {
+    "FailureCodeID": 4,
+    "FailureCode": "CVT-NOI",
+    "FailureDescription": "CVT noise / clutch judder",
+    "TypicalRepairCategoryID": 2
+  },
+  {
+    "FailureCodeID": 5,
+    "FailureCode": "SUS-DMG",
+    "FailureDescription": "Shock absorber damaged / bent",
+    "TypicalRepairCategoryID": 3
+  },
+  {
+    "FailureCodeID": 6,
+    "FailureCode": "STR-PLY",
+    "FailureDescription": "Steering play / tie-rod wear",
+    "TypicalRepairCategoryID": 3
+  },
+  {
+    "FailureCodeID": 7,
+    "FailureCode": "BRK-WRN",
+    "FailureDescription": "Brake pads worn / pedal soft",
+    "TypicalRepairCategoryID": 4
+  },
+  {
+    "FailureCodeID": 8,
+    "FailureCode": "ELC-BAT",
+    "FailureDescription": "Battery dead / charging fault",
+    "TypicalRepairCategoryID": 5
+  },
+  {
+    "FailureCodeID": 9,
+    "FailureCode": "TRP-PNC",
+    "FailureDescription": "Tire puncture / bead leak",
+    "TypicalRepairCategoryID": 6
+  },
+  {
+    "FailureCodeID": 10,
+    "FailureCode": "COL-RAD",
+    "FailureDescription": "Radiator clogged / fan failure",
+    "TypicalRepairCategoryID": 7
+  },
+  {
+    "FailureCodeID": 11,
+    "FailureCode": "FUL-STR",
+    "FailureDescription": "Fuel starvation / intermittent cut-out",
+    "TypicalRepairCategoryID": 8
+  },
+  {
+    "FailureCodeID": 12,
+    "FailureCode": "BDY-DMG",
+    "FailureDescription": "Body panel / mount damage",
+    "TypicalRepairCategoryID": 9
+  },
+  {
+    "FailureCodeID": 13,
+    "FailureCode": "N/A-SCH",
+    "FailureDescription": "N/A — scheduled work",
+    "TypicalRepairCategoryID": 11
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "CategoryID": 1,
+    "CategoryName": "Engine Parts",
+    "Description": "Filters, gaskets, intake/exhaust (Repair: Engine)."
+  },
+  {
+    "CategoryID": 2,
+    "CategoryName": "CVT / Drivetrain",
+    "Description": "Belts, clutches, rollers (Repair: CVT / Drivetrain)."
+  },
+  {
+    "CategoryID": 3,
+    "CategoryName": "Suspension & Steering",
+    "Description": "Shocks, arms, tie rods (Repair: Suspension & Steering)."
+  },
+  {
+    "CategoryID": 4,
+    "CategoryName": "Brakes",
+    "Description": "Pads, rotors, fluid (Repair: Brakes)."
+  },
+  {
+    "CategoryID": 5,
+    "CategoryName": "Electrical",
+    "Description": "Batteries, starters, wiring (Repair: Electrical)."
+  },
+  {
+    "CategoryID": 6,
+    "CategoryName": "Tires & Wheels",
+    "Description": "Tires, tubes, valves (Repair: Tires & Wheels)."
+  },
+  {
+    "CategoryID": 7,
+    "CategoryName": "Cooling",
+    "Description": "Radiators, fans, hoses (Repair: Cooling)."
+  },
+  {
+    "CategoryID": 8,
+    "CategoryName": "Fuel System",
+    "Description": "Pumps, filters, lines (Repair: Fuel System)."
+  },
+  {
+    "CategoryID": 9,
+    "CategoryName": "Body & Frame",
+    "Description": "Panels, cage parts, skid plates (Repair: Body & Frame)."
+  },
+  {
+    "CategoryID": 10,
+    "CategoryName": "Fluids & Filters",
+    "Description": "Oils, coolant, filters (Repair: Fluids & Filters)."
+  },
+  {
+    "CategoryID": 11,
+    "CategoryName": "Consumables",
+    "Description": "Shop consumables (no direct repair category)."
+  }
+]

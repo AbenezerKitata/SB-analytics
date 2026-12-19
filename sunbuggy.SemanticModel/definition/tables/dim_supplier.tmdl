@@ -1,0 +1,91 @@
+table dim_supplier
+	lineageTag: e13c5c48-0bdb-4cb5-a2b7-6d73eba9377a
+
+	column SupplierID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: ed8e6bce-c148-44ee-9ff1-423b6eef33c9
+		summarizeBy: count
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierCode
+		dataType: string
+		lineageTag: 3b0772ea-0a05-44cc-a881-ed74f131e03e
+		summarizeBy: none
+		sourceColumn: SupplierCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 44d72fd4-8286-433a-86c0-f0be41f616fb
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 3f9358c0-8e13-474b-b14c-34e5aa777f1f
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 98c5a233-9586-4765-b4f6-34296ec72167
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierSpecialty
+		dataType: string
+		lineageTag: 9e5628e7-393f-4c47-95ea-13a20d8f83b4
+		summarizeBy: none
+		sourceColumn: SupplierSpecialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseLeadDays
+		dataType: int64
+		formatString: 0
+		lineageTag: e1c93de0-b6eb-41de-aa7c-77e0c1af9cdd
+		summarizeBy: sum
+		sourceColumn: BaseLeadDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTerms
+		dataType: string
+		lineageTag: 915b0c17-ccee-4b80-be33-26f6df1426ee
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLocalFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ff74b93-8fa7-4905-bc63-dd3ff8f9cf14
+		summarizeBy: sum
+		sourceColumn: IsLocalFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\parts-ordered\data\csv\dim_supplier.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SupplierID", Int64.Type}, {"SupplierCode", type text}, {"SupplierName", type text}, {"City", type text}, {"State", type text}, {"SupplierSpecialty", type text}, {"BaseLeadDays", Int64.Type}, {"PaymentTerms", type text}, {"IsLocalFlag", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

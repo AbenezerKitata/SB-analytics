@@ -1,0 +1,16 @@
+{
+  "name": "sunbuggy-employee-tips-mock-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seeded mock-data generator for the SunBuggy Employee Tips Power BI topic (Faker.js, MIT). Outputs CSV + JSON for a star-schema tip dataset, 2023-2025.",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

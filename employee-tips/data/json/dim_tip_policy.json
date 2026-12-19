@@ -1,0 +1,65 @@
+[
+  {
+    "PolicyID": 1,
+    "LocationID": 1,
+    "EffectiveYear": 2023,
+    "PoolContributionPct": 0.15,
+    "Notes": "Nellis Dunes (2023): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 2,
+    "LocationID": 1,
+    "EffectiveYear": 2024,
+    "PoolContributionPct": 0.15,
+    "Notes": "Nellis Dunes (2024): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 3,
+    "LocationID": 1,
+    "EffectiveYear": 2025,
+    "PoolContributionPct": 0.15,
+    "Notes": "Nellis Dunes (2025): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 4,
+    "LocationID": 2,
+    "EffectiveYear": 2023,
+    "PoolContributionPct": 0.15,
+    "Notes": "Jean Dry Lake (2023): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 5,
+    "LocationID": 2,
+    "EffectiveYear": 2024,
+    "PoolContributionPct": 0.15,
+    "Notes": "Jean Dry Lake (2024): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 6,
+    "LocationID": 2,
+    "EffectiveYear": 2025,
+    "PoolContributionPct": 0.15,
+    "Notes": "Jean Dry Lake (2025): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 7,
+    "LocationID": 3,
+    "EffectiveYear": 2023,
+    "PoolContributionPct": 0.15,
+    "Notes": "Apex — Valley of Fire Corridor (2023): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 8,
+    "LocationID": 3,
+    "EffectiveYear": 2024,
+    "PoolContributionPct": 0.15,
+    "Notes": "Apex — Valley of Fire Corridor (2024): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  },
+  {
+    "PolicyID": 9,
+    "LocationID": 3,
+    "EffectiveYear": 2025,
+    "PoolContributionPct": 0.15,
+    "Notes": "Apex — Valley of Fire Corridor (2025): 15% of direct guide tips notionally contributed to front-desk/shuttle pools."
+  }
+]

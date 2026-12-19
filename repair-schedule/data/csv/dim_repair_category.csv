@@ -1,0 +1,12 @@
+RepairCategoryID,RepairCategoryName,Description
+1,Engine,"Motor, overheating, intake/exhaust."
+2,CVT / Drivetrain,"Belt, clutch, gearbox, chain drive."
+3,Suspension & Steering,"Shocks, A-arms, tie rods, alignment."
+4,Brakes,"Pads, rotors, lines, fluid."
+5,Electrical,"Battery, starter, wiring, lighting, ECU."
+6,Tires & Wheels,"Punctures, beadlocks, rims."
+7,Cooling,"Radiator, fan, hoses, coolant."
+8,Fuel System,"Tank, pump, lines, carburettor/injection."
+9,Body & Frame,"Panels, roll cage, mounts, skid plates."
+10,Fluids & Filters,Scheduled fluids/filters (PM category).
+11,N/A — Scheduled,Inspections/cleans/projects with no fault category.

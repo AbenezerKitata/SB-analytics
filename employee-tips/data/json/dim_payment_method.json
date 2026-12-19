@@ -1,0 +1,22 @@
+[
+  {
+    "PaymentMethodID": 1,
+    "PaymentMethodName": "Cash",
+    "ProcessingNote": "Collected on site; no processing fee."
+  },
+  {
+    "PaymentMethodID": 2,
+    "PaymentMethodName": "Card",
+    "ProcessingNote": "Added to card after tour; processing fee applies."
+  },
+  {
+    "PaymentMethodID": 3,
+    "PaymentMethodName": "Mobile Pay",
+    "ProcessingNote": "Phone wallet (Apple Pay / Google Pay)."
+  },
+  {
+    "PaymentMethodID": 4,
+    "PaymentMethodName": "Corporate Account",
+    "ProcessingNote": "Billed to corporate group account."
+  }
+]

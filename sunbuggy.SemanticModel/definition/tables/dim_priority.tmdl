@@ -1,0 +1,51 @@
+table dim_priority
+	lineageTag: 815dced1-0533-4fa2-ac0f-8f041e4785d3
+
+	column PriorityID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: c55204b6-6a5b-43e8-bb03-6c5d2186978e
+		summarizeBy: count
+		sourceColumn: PriorityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorityName
+		dataType: string
+		lineageTag: 0829ac2c-e062-4c62-b582-28b10fb08dcd
+		summarizeBy: none
+		sourceColumn: PriorityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorityRank
+		dataType: int64
+		formatString: 0
+		lineageTag: 442732bc-52b0-40d0-a929-9ddaca6b160c
+		summarizeBy: sum
+		sourceColumn: PriorityRank
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetResponseHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 3345ec34-969f-4632-b9cb-9dae3d0198ba
+		summarizeBy: sum
+		sourceColumn: TargetResponseHours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_priority = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\dim_priority.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PriorityID", Int64.Type}, {"PriorityName", type text}, {"PriorityRank", Int64.Type}, {"TargetResponseHours", Int64.Type}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

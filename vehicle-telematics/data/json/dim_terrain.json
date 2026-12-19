@@ -1,0 +1,27 @@
+[
+  {
+    "TerrainID": 1,
+    "TerrainName": "Sand Dunes",
+    "Description": "Soft sand bowls and ridges."
+  },
+  {
+    "TerrainID": 2,
+    "TerrainName": "Dry Lakebed",
+    "Description": "Hard-packed playa."
+  },
+  {
+    "TerrainID": 3,
+    "TerrainName": "Wash / Gravel",
+    "Description": "Rocky washes and gravel roads."
+  },
+  {
+    "TerrainID": 4,
+    "TerrainName": "Paved Access Road",
+    "Description": "Short paved transit legs."
+  },
+  {
+    "TerrainID": 5,
+    "TerrainName": "Staging Hardpack",
+    "Description": "Dirt staging/pit areas."
+  }
+]

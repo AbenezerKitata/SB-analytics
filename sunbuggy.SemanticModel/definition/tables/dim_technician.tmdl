@@ -1,0 +1,86 @@
+table dim_technician
+	lineageTag: 44ca4e84-c205-45fc-9dd5-fbe358eec7d2
+
+	column TechnicianID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 3992f701-29b1-4bf1-820c-1c5017139fd2
+		summarizeBy: count
+		sourceColumn: TechnicianID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCode
+		dataType: string
+		lineageTag: 033b9e77-9e14-47d7-a8ec-1d9cbf0a8ca4
+		summarizeBy: none
+		sourceColumn: EmployeeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: e5dc77fe-dcad-4dc3-9ddb-1a8cf6cc32c8
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: e1a9e99f-a01d-45d4-9daf-77c447d148ee
+		summarizeBy: count
+		sourceColumn: HomeLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dc1f62e0-e973-4b2f-b73e-be09d64e53b6
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerminationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c975593-7872-49bc-a408-4c2d12abdf69
+		summarizeBy: none
+		sourceColumn: TerminationDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyWageUSD
+		dataType: double
+		lineageTag: bd20a4d8-de83-4afe-8b72-52169f713cc0
+		summarizeBy: sum
+		sourceColumn: HourlyWageUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CertificationLevel
+		dataType: string
+		lineageTag: 5bb4c439-3c80-4957-af42-c1f7958bb19d
+		summarizeBy: none
+		sourceColumn: CertificationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_technician = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\dim_technician.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TechnicianID", Int64.Type}, {"EmployeeCode", type text}, {"FullName", type text}, {"HomeLocationID", Int64.Type}, {"HireDate", type datetime}, {"TerminationDate", type datetime}, {"HourlyWageUSD", type number}, {"CertificationLevel", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

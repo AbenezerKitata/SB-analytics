@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "v05Visual371c8bf9ad60e524",
+  "position": {
+    "x": 40,
+    "y": 240,
+    "z": 4,
+    "height": 760,
+    "width": 900,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_work_type"
+                    }
+                  },
+                  "Property": "WorkTypeName"
+                }
+              },
+              "queryRef": "dim_work_type.WorkTypeName",
+              "nativeQueryRef": "WorkTypeName",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_technician"
+                    }
+                  },
+                  "Property": "FullName"
+                }
+              },
+              "queryRef": "dim_technician.FullName",
+              "nativeQueryRef": "FullName",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_work_orders"
+                    }
+                  },
+                  "Property": "Work Orders"
+                }
+              },
+              "queryRef": "fact_work_orders.Work Orders",
+              "nativeQueryRef": "Work Orders"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

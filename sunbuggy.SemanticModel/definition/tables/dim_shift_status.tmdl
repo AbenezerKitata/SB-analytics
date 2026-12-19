@@ -1,0 +1,50 @@
+table dim_shift_status
+	lineageTag: 95c0c6ae-80ff-45ab-87ba-d5e79cf0e601
+
+	column StatusID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 6a89cdfe-049f-4870-9a8e-9b9556871328
+		summarizeBy: count
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusName
+		dataType: string
+		lineageTag: f088f0f8-0adc-4fc0-975e-c8dccab042b9
+		summarizeBy: none
+		sourceColumn: StatusName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f580eed-60e4-44b7-bd3e-2bde83353790
+		summarizeBy: sum
+		sourceColumn: IsWorkedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: bd519614-f05d-4f7c-ab63-1f4fb5b3ab79
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shift_status = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\employee-scheduling\data\csv\dim_shift_status.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"StatusID", Int64.Type}, {"StatusName", type text}, {"IsWorkedFlag", Int64.Type}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

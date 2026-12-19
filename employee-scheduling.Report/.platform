@@ -1,0 +1,11 @@
+{
+    "config":  {
+                   "version":  "2.0",
+                   "logicalId":  "7b09ba48-0e5c-4aac-bdaa-a62d60996db2"
+               },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata":  {
+                     "displayName":  "employee-scheduling",
+                     "type":  "Report"
+                 }
+}

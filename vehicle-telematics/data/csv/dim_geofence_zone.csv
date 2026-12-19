@@ -1,0 +1,13 @@
+ZoneID,ZoneName,LocationID,ZoneType,SpeedLimitKph,TerrainID,Description
+1,Nellis Main Bowl,1,Operating,50,1,Primary guest operating area at Nellis.
+2,Nellis North Dunes,1,Operating,55,1,"Northern dune field, steeper bowls."
+3,Nellis South Practice Loop,1,Training,35,1,Training and warm-up loop.
+4,Nellis Staging & Pits,1,Staging,15,5,"Check-in, fueling and pits."
+5,Nellis Access Road,1,Transit,70,4,Paved access/egress road.
+6,Jean Dry Lake Bed,2,Operating,65,2,"Fast, flat lakebed runs."
+7,Jean Wash Trail,2,Operating,45,3,Rocky wash singletrack.
+8,Jean Staging & Parking,2,Staging,15,5,Parking and check-in area.
+9,Apex Corridor Dunes,3,Operating,50,1,Valley of Fire corridor dunes.
+10,Apex Valley View Ridge,3,Scenic,40,3,Scenic ridge overlook route.
+11,Apex Staging,3,Staging,15,5,Seasonal satellite staging.
+12,Maintenance Yard — Nellis,1,Maintenance,20,5,Workshop yard for test runs.

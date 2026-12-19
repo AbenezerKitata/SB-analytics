@@ -1,0 +1,72 @@
+[
+  {
+    "TourID": 1,
+    "TourCode": "MINI-BAJA",
+    "TourName": "Mini Baja Chase",
+    "TourCategory": "Adventure",
+    "DurationMinutes": 60,
+    "BasePriceUSD": 119,
+    "DefaultVehicleClass": "2-Seat Dune Buggy",
+    "AvailableLocations": "Nellis Dunes; Jean Dry Lake"
+  },
+  {
+    "TourID": 2,
+    "TourCode": "EXPLORER",
+    "TourName": "Nellis Dunes Explorer",
+    "TourCategory": "Guided Tour",
+    "DurationMinutes": 120,
+    "BasePriceUSD": 189,
+    "DefaultVehicleClass": "2-Seat Dune Buggy",
+    "AvailableLocations": "Nellis Dunes; Jean Dry Lake; Apex"
+  },
+  {
+    "TourID": 3,
+    "TourCode": "SUNSET",
+    "TourName": "Sunset Dune Tour",
+    "TourCategory": "Scenic",
+    "DurationMinutes": 90,
+    "BasePriceUSD": 159,
+    "DefaultVehicleClass": "4-Seat Buggy",
+    "AvailableLocations": "Nellis Dunes; Jean Dry Lake"
+  },
+  {
+    "TourID": 4,
+    "TourCode": "PRIVATE",
+    "TourName": "Private Buggy Rental (Unguided)",
+    "TourCategory": "Rental",
+    "DurationMinutes": 180,
+    "BasePriceUSD": 249,
+    "DefaultVehicleClass": "2-Seat Dune Buggy",
+    "AvailableLocations": "Nellis Dunes; Jean Dry Lake"
+  },
+  {
+    "TourID": 5,
+    "TourCode": "FAMILY",
+    "TourName": "Family Mini Buggy Combo",
+    "TourCategory": "Family",
+    "DurationMinutes": 60,
+    "BasePriceUSD": 89,
+    "DefaultVehicleClass": "Mini Buggy (1-Seat)",
+    "AvailableLocations": "Nellis Dunes; Apex"
+  },
+  {
+    "TourID": 6,
+    "TourCode": "CORPORATE",
+    "TourName": "Corporate Group Adventure",
+    "TourCategory": "Group",
+    "DurationMinutes": 120,
+    "BasePriceUSD": 199,
+    "DefaultVehicleClass": "UTV / Side-by-Side",
+    "AvailableLocations": "Nellis Dunes"
+  },
+  {
+    "TourID": 7,
+    "TourCode": "EXTREME",
+    "TourName": "Extreme Ride-Along with Pro Driver",
+    "TourCategory": "Thrill",
+    "DurationMinutes": 30,
+    "BasePriceUSD": 129,
+    "DefaultVehicleClass": "4-Seat Buggy",
+    "AvailableLocations": "Nellis Dunes; Apex"
+  }
+]

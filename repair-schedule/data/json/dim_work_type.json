@@ -1,0 +1,38 @@
+[
+  {
+    "WorkTypeID": 1,
+    "WorkTypeName": "Corrective Repair",
+    "IsPlannedFlag": 0,
+    "Description": "Unplanned breakdown fix."
+  },
+  {
+    "WorkTypeID": 2,
+    "WorkTypeName": "Preventive Maintenance",
+    "IsPlannedFlag": 1,
+    "Description": "Scheduled service (oil, filters, belt, fluids)."
+  },
+  {
+    "WorkTypeID": 3,
+    "WorkTypeName": "Inspection",
+    "IsPlannedFlag": 1,
+    "Description": "Daily/weekly safety and condition checks."
+  },
+  {
+    "WorkTypeID": 4,
+    "WorkTypeName": "Cleaning & Detailing",
+    "IsPlannedFlag": 1,
+    "Description": "Wash, sand removal, interior detail."
+  },
+  {
+    "WorkTypeID": 5,
+    "WorkTypeName": "Post-Incident Repair",
+    "IsPlannedFlag": 0,
+    "Description": "Repair after a guest incident/accident."
+  },
+  {
+    "WorkTypeID": 6,
+    "WorkTypeName": "Campaign / Project",
+    "IsPlannedFlag": 1,
+    "Description": "Fleet-wide retrofit or manufacturer campaign."
+  }
+]

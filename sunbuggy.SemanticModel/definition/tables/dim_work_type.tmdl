@@ -1,0 +1,50 @@
+table dim_work_type
+	lineageTag: 20c46f32-e83f-46f2-a09d-aca71926408a
+
+	column WorkTypeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 3b3d5129-7100-47dd-a37c-56afbfb9f14b
+		summarizeBy: count
+		sourceColumn: WorkTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkTypeName
+		dataType: string
+		lineageTag: a0fe93ef-5642-4270-a3da-bea9ca355e84
+		summarizeBy: none
+		sourceColumn: WorkTypeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPlannedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4094581e-701a-479b-b5d5-1426206ad76a
+		summarizeBy: sum
+		sourceColumn: IsPlannedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 2713166a-672c-4dc2-a3ba-c6427116d643
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_work_type = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\repair-schedule\data\csv\dim_work_type.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"WorkTypeID", Int64.Type}, {"WorkTypeName", type text}, {"IsPlannedFlag", Int64.Type}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

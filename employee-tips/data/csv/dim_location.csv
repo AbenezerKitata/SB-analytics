@@ -1,0 +1,4 @@
+LocationID,LocationCode,LocationName,City,State,LocationType,OperatingSeason
+1,LV-NELLIS,Nellis Dunes,Las Vegas,NV,Flagship,Open year-round
+2,LV-JEAN,Jean Dry Lake,Jean,NV,Satellite,Open year-round
+3,LV-APEX,Apex — Valley of Fire Corridor,Moapa,NV,Seasonal Satellite,Mar–May & Sep–Oct (weather permitting)

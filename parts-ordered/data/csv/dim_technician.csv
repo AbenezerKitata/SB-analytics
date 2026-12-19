@@ -1,0 +1,6 @@
+TechnicianID,EmployeeCode,FullName,HomeLocationID,HireDate,TerminationDate,HourlyWageUSD,CertificationLevel
+34,EMP-034,Twila Leannon,1,2022-08-23,,25.04,ASE Master
+35,EMP-035,Franco Windler-Fritsch,3,2021-05-11,,29.68,ASE Master
+36,EMP-036,Elise Bashirian,2,2023-03-23,,27.3,ASE Certified
+37,EMP-037,Jo Gottlieb,1,2024-08-17,2025-04-30,26.69,Factory-Trained
+38,EMP-038,Dawn Kuhn,1,2025-04-24,,31.1,ASE Certified

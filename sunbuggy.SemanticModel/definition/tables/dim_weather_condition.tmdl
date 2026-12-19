@@ -1,0 +1,59 @@
+table dim_weather_condition
+	lineageTag: 81949975-1d0e-4ea4-96c0-00cbfb8ba9a1
+
+	column WeatherConditionID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 09386c39-cf4a-43a2-a497-e3e7d30492c6
+		summarizeBy: count
+		sourceColumn: WeatherConditionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeatherConditionName
+		dataType: string
+		lineageTag: c9820626-4859-4606-ae02-c5f579fe3b1c
+		summarizeBy: none
+		sourceColumn: WeatherConditionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempBiasC
+		dataType: double
+		lineageTag: 8b1fba05-ddec-4184-8140-a9ee7c26c6e5
+		summarizeBy: sum
+		sourceColumn: TempBiasC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Visibility
+		dataType: string
+		lineageTag: 3027d965-7f5c-4849-8617-bfe56ab35059
+		summarizeBy: none
+		sourceColumn: Visibility
+
+		annotation SummarizationSetBy = Automatic
+
+	column WindImpact
+		dataType: string
+		lineageTag: a58ab47f-c597-4702-b29d-0588d5a17b5c
+		summarizeBy: none
+		sourceColumn: WindImpact
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_weather_condition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\dim_weather_condition.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"WeatherConditionID", Int64.Type}, {"WeatherConditionName", type text}, {"TempBiasC", type number}, {"Visibility", type text}, {"WindImpact", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

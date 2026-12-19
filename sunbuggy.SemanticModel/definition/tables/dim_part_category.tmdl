@@ -1,0 +1,41 @@
+table dim_part_category
+	lineageTag: 4120edb0-6b7d-4e2d-8af3-d4f9d79c2e8f
+
+	column CategoryID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: bda9a37d-b33d-4557-ba11-79ad6740def8
+		summarizeBy: count
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: 97016d25-d460-4b15-886a-a4b19a4626b9
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 8b1a3141-bd2d-4816-b241-dbf52e8cef13
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_part_category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\parts-ordered\data\csv\dim_part_category.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CategoryID", Int64.Type}, {"CategoryName", type text}, {"Description", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

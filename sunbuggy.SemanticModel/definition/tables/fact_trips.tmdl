@@ -1,0 +1,413 @@
+table fact_trips
+	lineageTag: b0c9ff5b-5e7d-4124-8183-2bb67d5b8b56
+
+	measure Trips = COUNTROWS(fact_trips)
+		formatString: #,##0
+		lineageTag: 37fa62d4-e710-4171-bdbb-e21a0137e87c
+
+	measure 'Guest Trips' = CALCULATE(COUNTROWS(fact_trips), fact_trips[TripPurposeID] = 1)
+		formatString: #,##0
+		lineageTag: ae37cf99-3f87-43ec-99b0-8f4c0ccbb8b7
+
+	measure 'Total Distance Km' = SUM(fact_trips[DistanceKm])
+		formatString: #,##0
+		lineageTag: e4c4be28-b1e6-4700-850f-c3f087e34bde
+
+	measure 'Avg Safety Score' = AVERAGE(fact_trips[SafetyScore])
+		formatString: 0.0
+		lineageTag: f12304ec-13da-4aec-bad8-47ec15eec846
+
+	measure 'Harsh Events' = SUM(fact_trips[HarshBrakingCount]) + SUM(fact_trips[RapidAccelerationCount]) + SUM(fact_trips[SharpCorneringCount])
+		formatString: #,##0
+		lineageTag: e92bf9bf-dc05-4f87-ba8d-a804d6a40856
+
+	measure 'Harsh Events per 100 km' = DIVIDE([Harsh Events], [Total Distance Km]) * 100
+		formatString: 0.00
+		lineageTag: 16b16558-7d52-4351-a594-36736cbba9f8
+
+	measure 'Fuel per Trip L' = DIVIDE(SUM(fact_trips[FuelUsedLiters]), [Trips])
+		formatString: 0.0
+		lineageTag: 06f3532e-07ab-4e50-81ba-13a71140f957
+
+	measure 'DTCs Raised' = SUM(fact_trips[DTCCount])
+		formatString: #,##0
+		lineageTag: ac976b77-9dd0-4202-885f-2b5b6fe1475d
+
+	column TripID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: cac47f44-e822-4354-ae23-3d5a7d303893
+		summarizeBy: count
+		sourceColumn: TripID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripNumber
+		dataType: string
+		lineageTag: 904e1316-07fd-4eb4-a24b-d1a0084170ac
+		summarizeBy: none
+		sourceColumn: TripNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ed10280-a356-4b52-a185-a03cd90823d8
+		summarizeBy: count
+		sourceColumn: VehicleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverEmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b0824f4-cecd-4501-853b-06f1bcffd7fa
+		summarizeBy: count
+		sourceColumn: DriverEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: e877a742-e26e-481d-bcc9-9f885680dcf2
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TourID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a319e14-6874-4a2a-a13d-d29591d50d82
+		summarizeBy: count
+		sourceColumn: TourID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripPurposeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cda22e9-12a4-495f-9748-14f06d5b4c0d
+		summarizeBy: count
+		sourceColumn: TripPurposeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryGeofenceZoneID
+		dataType: int64
+		formatString: 0
+		lineageTag: afc8f7e7-269a-42d6-bc29-70d2ff42b7bd
+		summarizeBy: count
+		sourceColumn: PrimaryGeofenceZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerrainID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f4edc4c-bcb7-4d76-9569-5e80e399a182
+		summarizeBy: count
+		sourceColumn: TerrainID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeatherConditionID
+		dataType: int64
+		formatString: 0
+		lineageTag: d0eff68b-6234-4a7b-bc6a-44f111c6c963
+		summarizeBy: count
+		sourceColumn: WeatherConditionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 46cae0ab-1690-484c-8f01-5110f9a5bfd2
+		summarizeBy: count
+		sourceColumn: StartDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDateID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e4ea3bd-11e8-44e0-b47d-7b34dd0b2090
+		summarizeBy: count
+		sourceColumn: EndDateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d981d7b1-84e8-46c0-8bda-ec78159eb900
+		summarizeBy: none
+		sourceColumn: StartDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f24522c6-42de-4220-942e-92df52fb961a
+		summarizeBy: none
+		sourceColumn: EndDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: b8e67623-48a5-47b2-b02e-b95269032692
+		summarizeBy: sum
+		sourceColumn: DurationMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceKm
+		dataType: double
+		lineageTag: 54771111-b13b-4e35-80af-b65697dfdef1
+		summarizeBy: sum
+		sourceColumn: DistanceKm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgSpeedKph
+		dataType: double
+		lineageTag: baf78b57-29d4-4b07-b769-3bf67922072d
+		summarizeBy: sum
+		sourceColumn: AvgSpeedKph
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MaxSpeedKph
+		dataType: double
+		lineageTag: 19b106d0-ab0b-4089-8e40-49ea926ae9f7
+		summarizeBy: sum
+		sourceColumn: MaxSpeedKph
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SpeedLimitKph
+		dataType: double
+		lineageTag: 50748dd9-c1df-4baf-a082-72835295085c
+		summarizeBy: sum
+		sourceColumn: SpeedLimitKph
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EngineHours
+		dataType: double
+		lineageTag: 195d88a4-c5c9-41ad-a09b-9612313752d3
+		summarizeBy: sum
+		sourceColumn: EngineHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IdleMinutes
+		dataType: double
+		lineageTag: 4f6a5622-66e8-4e5e-8209-6265ab6b5c15
+		summarizeBy: sum
+		sourceColumn: IdleMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FuelUsedLiters
+		dataType: double
+		lineageTag: 76dd1ad6-e44c-4038-b78c-97d64f2d5f73
+		summarizeBy: sum
+		sourceColumn: FuelUsedLiters
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FuelLevelStartPct
+		dataType: double
+		lineageTag: f2858e59-67d4-43e1-9af1-877814d37290
+		summarizeBy: sum
+		sourceColumn: FuelLevelStartPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FuelLevelEndPct
+		dataType: double
+		lineageTag: 299936ff-5cf4-4a19-acce-ddfb2649f66e
+		summarizeBy: sum
+		sourceColumn: FuelLevelEndPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BatteryVoltageStart
+		dataType: double
+		lineageTag: 83f21e27-ccda-4ffd-a6df-f029a47e121c
+		summarizeBy: sum
+		sourceColumn: BatteryVoltageStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BatteryVoltageEnd
+		dataType: double
+		lineageTag: 71a72c70-135b-4a2f-9b6a-13089f87e885
+		summarizeBy: sum
+		sourceColumn: BatteryVoltageEnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AmbientTempC
+		dataType: double
+		lineageTag: d3323868-7f7a-4894-89b8-3d1e37da30c5
+		summarizeBy: sum
+		sourceColumn: AmbientTempC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MaxEngineTempC
+		dataType: double
+		lineageTag: 9c6469a0-895d-40d7-bb8f-cb16c82dd41c
+		summarizeBy: sum
+		sourceColumn: MaxEngineTempC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HarshBrakingCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 4affc3ed-eeff-4248-9d9d-bc62abdda84d
+		summarizeBy: sum
+		sourceColumn: HarshBrakingCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column RapidAccelerationCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 471bfa03-4d56-4c82-8069-61234d6163a3
+		summarizeBy: sum
+		sourceColumn: RapidAccelerationCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SharpCorneringCount
+		dataType: int64
+		formatString: 0
+		lineageTag: b809b5dd-f32f-4a8c-ab56-518338982d57
+		summarizeBy: sum
+		sourceColumn: SharpCorneringCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverspeedMinutes
+		dataType: double
+		lineageTag: 5fdf261e-798c-4b6f-a4a5-0432b65895f4
+		summarizeBy: sum
+		sourceColumn: OverspeedMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GeofenceBreachCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f241401-cd83-4549-84a6-41cc662acd83
+		summarizeBy: sum
+		sourceColumn: GeofenceBreachCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTCCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e1aa2d0-76cd-4a7e-b0f7-326803d91c18
+		summarizeBy: sum
+		sourceColumn: DTCCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SafetyScore
+		dataType: int64
+		formatString: 0
+		lineageTag: a441d595-faf9-408e-946a-62529253b5e9
+		summarizeBy: sum
+		sourceColumn: SafetyScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column GuestCount
+		dataType: int64
+		formatString: 0
+		lineageTag: ef6b5331-47ca-4573-bdbc-bd2752a023c5
+		summarizeBy: sum
+		sourceColumn: GuestCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TripStatus
+		dataType: string
+		lineageTag: eba2c261-0fb3-478c-9d42-3c11d3bec7be
+		summarizeBy: none
+		sourceColumn: TripStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column OdometerKmAtStart
+		dataType: double
+		lineageTag: c0a0b15f-2de3-4962-97c8-c2adbeb3c5fe
+		summarizeBy: sum
+		sourceColumn: OdometerKmAtStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OdometerKmAtEnd
+		dataType: double
+		lineageTag: 462cd6cb-9078-423d-902e-75268370f6f3
+		summarizeBy: sum
+		sourceColumn: OdometerKmAtEnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_trips = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\fact_trips.csv"),[Delimiter=",", Columns=39, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TripID", Int64.Type}, {"TripNumber", type text}, {"VehicleID", Int64.Type}, {"DriverEmployeeID", Int64.Type}, {"LocationID", Int64.Type}, {"TourID", Int64.Type}, {"TripPurposeID", Int64.Type}, {"PrimaryGeofenceZoneID", Int64.Type}, {"TerrainID", Int64.Type}, {"WeatherConditionID", Int64.Type}, {"StartDateID", Int64.Type}, {"EndDateID", Int64.Type}, {"StartDateTime", type datetime}, {"EndDateTime", type datetime}, {"DurationMinutes", Int64.Type}, {"DistanceKm", type number}, {"AvgSpeedKph", type number}, {"MaxSpeedKph", type number}, {"SpeedLimitKph", type number}, {"EngineHours", type number}, {"IdleMinutes", type number}, {"FuelUsedLiters", type number}, {"FuelLevelStartPct", type number}, {"FuelLevelEndPct", type number}, {"BatteryVoltageStart", type number}, {"BatteryVoltageEnd", type number}, {"AmbientTempC", type number}, {"MaxEngineTempC", type number}, {"HarshBrakingCount", Int64.Type}, {"RapidAccelerationCount", Int64.Type}, {"SharpCorneringCount", Int64.Type}, {"OverspeedMinutes", type number}, {"GeofenceBreachCount", Int64.Type}, {"DTCCount", Int64.Type}, {"SafetyScore", Int64.Type}, {"GuestCount", Int64.Type}, {"TripStatus", type text}, {"OdometerKmAtStart", type number}, {"OdometerKmAtEnd", type number}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

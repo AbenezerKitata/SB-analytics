@@ -1,0 +1,57 @@
+[
+  {
+    "RepairCategoryID": 1,
+    "RepairCategoryName": "Engine",
+    "Description": "Motor, overheating, intake/exhaust."
+  },
+  {
+    "RepairCategoryID": 2,
+    "RepairCategoryName": "CVT / Drivetrain",
+    "Description": "Belt, clutch, gearbox, chain drive."
+  },
+  {
+    "RepairCategoryID": 3,
+    "RepairCategoryName": "Suspension & Steering",
+    "Description": "Shocks, A-arms, tie rods, alignment."
+  },
+  {
+    "RepairCategoryID": 4,
+    "RepairCategoryName": "Brakes",
+    "Description": "Pads, rotors, lines, fluid."
+  },
+  {
+    "RepairCategoryID": 5,
+    "RepairCategoryName": "Electrical",
+    "Description": "Battery, starter, wiring, lighting, ECU."
+  },
+  {
+    "RepairCategoryID": 6,
+    "RepairCategoryName": "Tires & Wheels",
+    "Description": "Punctures, beadlocks, rims."
+  },
+  {
+    "RepairCategoryID": 7,
+    "RepairCategoryName": "Cooling",
+    "Description": "Radiator, fan, hoses, coolant."
+  },
+  {
+    "RepairCategoryID": 8,
+    "RepairCategoryName": "Fuel System",
+    "Description": "Tank, pump, lines, carburettor/injection."
+  },
+  {
+    "RepairCategoryID": 9,
+    "RepairCategoryName": "Body & Frame",
+    "Description": "Panels, roll cage, mounts, skid plates."
+  },
+  {
+    "RepairCategoryID": 10,
+    "RepairCategoryName": "Fluids & Filters",
+    "Description": "Scheduled fluids/filters (PM category)."
+  },
+  {
+    "RepairCategoryID": 11,
+    "RepairCategoryName": "N/A — Scheduled",
+    "Description": "Inspections/cleans/projects with no fault category."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "sunbuggy-parts-ordered-mock-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seeded mock-data generator for the SunBuggy Parts Ordered Power BI topic (Faker.js, MIT). Links allocated lines to Repair Schedule work orders when that data exists.",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

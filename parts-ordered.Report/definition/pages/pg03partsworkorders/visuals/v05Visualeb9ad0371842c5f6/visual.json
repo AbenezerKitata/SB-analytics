@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  240,
+                     "z":  4,
+                     "x":  980,
+                     "tabOrder":  4,
+                     "height":  380
+                 },
+    "name":  "v05Visualeb9ad0371842c5f6",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_po_lines"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Total Ordered Value USD"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Total Ordered Value USD",
+                                                                                           "queryRef":  "fact_po_lines.Total Ordered Value USD"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_supplier"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "SupplierName"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "SupplierName",
+                                                                                            "queryRef":  "dim_supplier.SupplierName"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_part_category"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "CategoryName"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "CategoryName",
+                                                                                         "queryRef":  "dim_part_category.CategoryName"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

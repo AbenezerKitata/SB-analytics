@@ -1,0 +1,4 @@
+ShiftTypeID,ShiftName,StartTime,EndTime,IsOvernightFlag
+1,Morning (06:00–14:00),06:00,14:00,0
+2,Swing (14:00–22:00),14:00,22:00,0
+3,Night / On-call,22:00,06:00,1

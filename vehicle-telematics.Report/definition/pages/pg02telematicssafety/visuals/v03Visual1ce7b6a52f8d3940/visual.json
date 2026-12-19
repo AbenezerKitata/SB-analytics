@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  1240,
+                     "y":  40,
+                     "z":  2,
+                     "x":  640,
+                     "tabOrder":  2,
+                     "height":  170
+                 },
+    "name":  "v03Visual1ce7b6a52f8d3940",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_driver"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "SkillTier"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "SkillTier",
+                                                                                             "queryRef":  "dim_driver.SkillTier"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_trips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Avg Safety Score"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Avg Safety Score",
+                                                                                      "queryRef":  "fact_trips.Avg Safety Score"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

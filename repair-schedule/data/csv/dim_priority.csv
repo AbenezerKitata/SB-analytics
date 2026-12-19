@@ -1,0 +1,5 @@
+PriorityID,PriorityName,PriorityRank,TargetResponseHours
+1,Critical,1,2
+2,High,2,8
+3,Medium,3,24
+4,Low,4,72

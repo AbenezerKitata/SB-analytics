@@ -1,0 +1,27 @@
+[
+  {
+    "TripPurposeID": 1,
+    "TripPurposeName": "Guest Tour",
+    "Description": "Guided guest tour in a company vehicle."
+  },
+  {
+    "TripPurposeID": 2,
+    "TripPurposeName": "Private Rental",
+    "Description": "Unguided rental driven by the guest."
+  },
+  {
+    "TripPurposeID": 3,
+    "TripPurposeName": "Staff Repositioning",
+    "Description": "Shuttle/staff movement between sites."
+  },
+  {
+    "TripPurposeID": 4,
+    "TripPurposeName": "Maintenance Test",
+    "Description": "Post-repair/PM road test by a technician-escorted guide."
+  },
+  {
+    "TripPurposeID": 5,
+    "TripPurposeName": "Driver Training",
+    "Description": "New-staff training run with an experienced guide."
+  }
+]

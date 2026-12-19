@@ -1,0 +1,103 @@
+table dim_driver
+	lineageTag: 8191d610-ebe0-4450-bd0b-74ecbf73b771
+
+	column DriverEmployeeID
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: f6c69a99-13cd-4e39-ba55-cf7eb808ef1d
+		summarizeBy: count
+		sourceColumn: DriverEmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCode
+		dataType: string
+		lineageTag: 3b5ecde5-a81c-44c0-b62c-2af2b3020d63
+		summarizeBy: none
+		sourceColumn: EmployeeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: b2c030c0-4d21-4993-932b-304cc0b8c97c
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleID
+		dataType: int64
+		formatString: 0
+		lineageTag: d4197530-9ab1-428c-80e7-10aba602be7b
+		summarizeBy: count
+		sourceColumn: RoleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: e42d843c-8f9d-4f27-bfe6-65486014666b
+		summarizeBy: count
+		sourceColumn: HomeLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 72951870-b635-44db-b4d4-ac7c18ba799f
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerminationDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 082cf848-f033-4885-bea8-d1fa0f58166b
+		summarizeBy: none
+		sourceColumn: TerminationDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmploymentType
+		dataType: string
+		lineageTag: 8c1078c9-dbcf-4099-be2f-9b586224cd09
+		summarizeBy: none
+		sourceColumn: EmploymentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyWageUSD
+		dataType: double
+		lineageTag: 8e55c171-0565-40e9-8652-f8798b65582f
+		summarizeBy: sum
+		sourceColumn: HourlyWageUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SkillTier
+		dataType: string
+		lineageTag: 9b4aaecb-742c-4e95-aaf5-b1cf6b6d6301
+		summarizeBy: none
+		sourceColumn: SkillTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_driver = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Donkey\projects\powerbi\vehicle-telematics\data\csv\dim_driver.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DriverEmployeeID", Int64.Type}, {"EmployeeCode", type text}, {"FullName", type text}, {"RoleID", Int64.Type}, {"HomeLocationID", Int64.Type}, {"HireDate", type datetime}, {"TerminationDate", type datetime}, {"EmploymentType", type text}, {"HourlyWageUSD", type number}, {"SkillTier", type text}})
+					in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
