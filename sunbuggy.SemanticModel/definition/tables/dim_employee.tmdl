@@ -1,11 +1,11 @@
 table dim_employee
-	lineageTag: fea80a20-2afe-4826-adb1-ee9e9cb1fe14
+	lineageTag: 6cb16059-98bb-49ce-9c6d-4b4a2088758d
 
 	column EmployeeID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 03538d3a-3f6d-4951-8d12-19b3cc3bc62e
+		lineageTag: 6f70b7fe-b7a5-4ad7-b17e-333a92405a81
 		summarizeBy: count
 		sourceColumn: EmployeeID
 
@@ -13,7 +13,7 @@ table dim_employee
 
 	column EmployeeCode
 		dataType: string
-		lineageTag: 204a9ba5-d253-472a-98cd-7b777e63df1b
+		lineageTag: 19e6b53b-27d7-42c4-9c54-b9e1951cfb2a
 		summarizeBy: none
 		sourceColumn: EmployeeCode
 
@@ -21,7 +21,7 @@ table dim_employee
 
 	column FullName
 		dataType: string
-		lineageTag: 1ee9de1c-7306-4d0b-9f3e-71873a7068b9
+		lineageTag: ec6a5001-bd4c-463c-a007-5e6e3e18b51d
 		summarizeBy: none
 		sourceColumn: FullName
 
@@ -29,7 +29,7 @@ table dim_employee
 
 	column Gender
 		dataType: string
-		lineageTag: 86be5182-6f9a-47d2-ac9a-acd08e46ef9e
+		lineageTag: 423c63a6-b81e-437f-9356-2cd3cc1b2231
 		summarizeBy: none
 		sourceColumn: Gender
 
@@ -38,7 +38,7 @@ table dim_employee
 	column RoleID
 		dataType: int64
 		formatString: 0
-		lineageTag: 5e289e0b-67fe-4905-8a23-aa2851855c00
+		lineageTag: a72e486a-aaf3-4c2a-8aa0-b276a484c712
 		summarizeBy: count
 		sourceColumn: RoleID
 
@@ -47,7 +47,7 @@ table dim_employee
 	column HomeLocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 2c3ea1ab-1129-4496-b92a-d24162591b4c
+		lineageTag: fe32b537-1a9f-4ff7-9592-e82ee86ce5e9
 		summarizeBy: count
 		sourceColumn: HomeLocationID
 
@@ -56,7 +56,7 @@ table dim_employee
 	column HireDate
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 504ae849-f7e2-4298-8f0f-d513c67115db
+		lineageTag: f851b355-d8c9-4fe0-8dcd-f78ffb5a86e2
 		summarizeBy: none
 		sourceColumn: HireDate
 
@@ -65,7 +65,7 @@ table dim_employee
 	column TerminationDate
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: acd1d14b-e47e-44f3-8705-fb0f6b4e78d0
+		lineageTag: 41d53962-3141-4ba0-8d76-ff83ef97dd62
 		summarizeBy: none
 		sourceColumn: TerminationDate
 
@@ -73,7 +73,7 @@ table dim_employee
 
 	column EmploymentType
 		dataType: string
-		lineageTag: fb4fc556-0d31-45b4-8279-5df53dbd8591
+		lineageTag: 206ceba9-ad37-4ad2-9662-be8b885d51bb
 		summarizeBy: none
 		sourceColumn: EmploymentType
 
@@ -82,7 +82,7 @@ table dim_employee
 	column TipEligibleFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 9d2b5aec-df60-4d32-aa37-f0921bac4b28
+		lineageTag: 9fee2f66-e72a-444d-8641-493b515f24a0
 		summarizeBy: sum
 		sourceColumn: TipEligibleFlag
 
@@ -90,7 +90,7 @@ table dim_employee
 
 	column HourlyWageUSD
 		dataType: double
-		lineageTag: 4bf1d356-7c58-4b28-bc15-fb8aa7a038e9
+		lineageTag: b9a91f30-d0a9-4b0f-afcd-68bc31ad1056
 		summarizeBy: sum
 		sourceColumn: HourlyWageUSD
 

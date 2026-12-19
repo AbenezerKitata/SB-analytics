@@ -1,0 +1,84 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  616.5,
+                     "z":  2,
+                     "x":  980,
+                     "tabOrder":  2,
+                     "height":  387.8
+                 },
+    "name":  "v03Visual0a9c56bd4fe12378",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_shift_type"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "ShiftName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "ShiftName",
+                                                                                             "queryRef":  "dim_shift_type.ShiftName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_shifts"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Actual Hours"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Actual Hours",
+                                                                                      "queryRef":  "fact_shifts.Actual Hours"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "objects":  {
+                                   "dataPoint":  [
+                                                     {
+                                                         "selector":  {
+                                                                          "data":  [
+                                                                                       {
+                                                                                           "dataViewWildcard":  {
+                                                                                                                    "matchingOption":  0
+                                                                                                                }
+                                                                                       }
+                                                                                   ]
+                                                                      },
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Literal":  {
+                                                                                                                                                  "Value":  "\u0027#B79CFF\u0027"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        }
+                                                     }
+                                                 ]
+                               },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

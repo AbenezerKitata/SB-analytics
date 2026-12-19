@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  1840,
+                     "y":  118,
+                     "z":  0,
+                     "x":  40,
+                     "tabOrder":  0,
+                     "height":  461.6
+                 },
+    "name":  "v01Visualcb7e804169d2f5a3",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_shifts"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Schedule Utilisation %"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Schedule Utilisation %",
+                                                                                           "queryRef":  "fact_shifts.Schedule Utilisation %"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_shift_status"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "StatusName"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "StatusName",
+                                                                                            "queryRef":  "dim_shift_status.StatusName"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_employee"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "FullName"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "FullName",
+                                                                                         "queryRef":  "dim_employee.FullName"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

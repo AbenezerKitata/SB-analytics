@@ -1,11 +1,11 @@
 table dim_work_type
-	lineageTag: 20c46f32-e83f-46f2-a09d-aca71926408a
+	lineageTag: d5442354-f315-4ef2-9744-21211a41cdee
 
 	column WorkTypeID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 3b3d5129-7100-47dd-a37c-56afbfb9f14b
+		lineageTag: 17e4c867-b6de-43dc-ae95-c9b7109f3271
 		summarizeBy: count
 		sourceColumn: WorkTypeID
 
@@ -13,7 +13,7 @@ table dim_work_type
 
 	column WorkTypeName
 		dataType: string
-		lineageTag: a0fe93ef-5642-4270-a3da-bea9ca355e84
+		lineageTag: bd11afdf-aa16-42c6-8c45-c51f7bb4e1d7
 		summarizeBy: none
 		sourceColumn: WorkTypeName
 
@@ -22,7 +22,7 @@ table dim_work_type
 	column IsPlannedFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 4094581e-701a-479b-b5d5-1426206ad76a
+		lineageTag: b1f20baa-8912-4b99-8eae-1b60a44293ab
 		summarizeBy: sum
 		sourceColumn: IsPlannedFlag
 
@@ -30,7 +30,7 @@ table dim_work_type
 
 	column Description
 		dataType: string
-		lineageTag: 2713166a-672c-4dc2-a3ba-c6427116d643
+		lineageTag: d5ba9dcf-c8ea-4580-b717-fea83e767b09
 		summarizeBy: none
 		sourceColumn: Description
 

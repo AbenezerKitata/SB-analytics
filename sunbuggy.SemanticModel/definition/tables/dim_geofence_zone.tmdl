@@ -1,11 +1,11 @@
 table dim_geofence_zone
-	lineageTag: 8cd7fa11-4f51-4318-982b-eb063981a7a9
+	lineageTag: f34b9bd6-f62f-4f1b-be31-d82aa3f17e1e
 
 	column ZoneID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 78561d74-ea70-431a-aebf-70cce041b1ef
+		lineageTag: dd8b9481-ea70-4898-aca4-f7909a80f35c
 		summarizeBy: count
 		sourceColumn: ZoneID
 
@@ -13,7 +13,7 @@ table dim_geofence_zone
 
 	column ZoneName
 		dataType: string
-		lineageTag: 5af2a06d-c5f6-4677-8cc0-5463435cbdac
+		lineageTag: f05d2b0c-1c36-4bee-ac58-27c9fa392910
 		summarizeBy: none
 		sourceColumn: ZoneName
 
@@ -22,7 +22,7 @@ table dim_geofence_zone
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 9d2d17f6-a290-42c5-bf97-aec5f10b3d22
+		lineageTag: f56ff305-7fbe-447e-8634-b840430ea4df
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -30,7 +30,7 @@ table dim_geofence_zone
 
 	column ZoneType
 		dataType: string
-		lineageTag: 1382200b-e108-42ba-9311-3250048a2570
+		lineageTag: f6bcca10-938d-4a7d-8234-231f250e7187
 		summarizeBy: none
 		sourceColumn: ZoneType
 
@@ -38,7 +38,7 @@ table dim_geofence_zone
 
 	column SpeedLimitKph
 		dataType: double
-		lineageTag: bd1c3c2f-e2e3-476c-bc95-7d1c0dbf40c0
+		lineageTag: 80802ab7-5f3c-4ebd-b340-417e8b7b7a75
 		summarizeBy: sum
 		sourceColumn: SpeedLimitKph
 
@@ -49,7 +49,7 @@ table dim_geofence_zone
 	column TerrainID
 		dataType: int64
 		formatString: 0
-		lineageTag: 963bb7ad-b969-47ee-b260-31dd37beacf4
+		lineageTag: 4cf1a54a-23ac-4f18-b62a-3468c0cb8702
 		summarizeBy: count
 		sourceColumn: TerrainID
 
@@ -57,7 +57,7 @@ table dim_geofence_zone
 
 	column Description
 		dataType: string
-		lineageTag: 3eb6da36-9c11-469e-a138-eea839f75724
+		lineageTag: b266600c-37de-4aeb-8e4f-098cccd7bea3
 		summarizeBy: none
 		sourceColumn: Description
 

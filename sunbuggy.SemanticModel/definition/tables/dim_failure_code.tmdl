@@ -1,11 +1,11 @@
 table dim_failure_code
-	lineageTag: 522d8428-bcf8-413c-aa07-52f0311e94f8
+	lineageTag: 37d84cd8-8ebe-480d-bc04-892e02b20390
 
 	column FailureCodeID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 2f45e0f4-4061-4a63-af6d-d2052ac21b67
+		lineageTag: 097fa3cb-4e01-4606-a8b3-2cc2a8146cde
 		summarizeBy: count
 		sourceColumn: FailureCodeID
 
@@ -13,7 +13,7 @@ table dim_failure_code
 
 	column FailureCode
 		dataType: string
-		lineageTag: 84fb4921-38d4-45ae-8404-8aaad6f874a4
+		lineageTag: 2b51229a-faf2-49e2-a037-6d157faa37b5
 		summarizeBy: none
 		sourceColumn: FailureCode
 
@@ -21,7 +21,7 @@ table dim_failure_code
 
 	column FailureDescription
 		dataType: string
-		lineageTag: b9f3d071-7f11-48f0-aaab-9f3aba001823
+		lineageTag: 5b9b61bf-c4f0-410e-9862-0d6bac86e394
 		summarizeBy: none
 		sourceColumn: FailureDescription
 
@@ -30,7 +30,7 @@ table dim_failure_code
 	column TypicalRepairCategoryID
 		dataType: int64
 		formatString: 0
-		lineageTag: 14cb4b2d-c86d-414e-9a09-a145b70dfd68
+		lineageTag: eed03fe6-3f7c-4fe2-b595-db900f152f4a
 		summarizeBy: count
 		sourceColumn: TypicalRepairCategoryID
 

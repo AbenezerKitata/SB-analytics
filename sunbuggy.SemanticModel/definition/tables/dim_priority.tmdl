@@ -1,11 +1,11 @@
 table dim_priority
-	lineageTag: 815dced1-0533-4fa2-ac0f-8f041e4785d3
+	lineageTag: 73da0f7d-abbf-4041-9648-b081b70c2fd3
 
 	column PriorityID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: c55204b6-6a5b-43e8-bb03-6c5d2186978e
+		lineageTag: 18bf3f40-72b7-40b3-b8b9-c2bb57458446
 		summarizeBy: count
 		sourceColumn: PriorityID
 
@@ -13,7 +13,7 @@ table dim_priority
 
 	column PriorityName
 		dataType: string
-		lineageTag: 0829ac2c-e062-4c62-b582-28b10fb08dcd
+		lineageTag: b71f78b6-e851-4c9c-b0e8-8ae813a0a4d2
 		summarizeBy: none
 		sourceColumn: PriorityName
 
@@ -22,7 +22,7 @@ table dim_priority
 	column PriorityRank
 		dataType: int64
 		formatString: 0
-		lineageTag: 442732bc-52b0-40d0-a929-9ddaca6b160c
+		lineageTag: 781f8acf-c1b7-46bd-8938-3eddc6d05780
 		summarizeBy: sum
 		sourceColumn: PriorityRank
 
@@ -31,7 +31,7 @@ table dim_priority
 	column TargetResponseHours
 		dataType: int64
 		formatString: 0
-		lineageTag: 3345ec34-969f-4632-b9cb-9dae3d0198ba
+		lineageTag: 470cc23a-2be4-4f6a-a7fc-f732895f2e48
 		summarizeBy: sum
 		sourceColumn: TargetResponseHours
 

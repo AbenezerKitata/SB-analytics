@@ -1,0 +1,84 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  118,
+                     "z":  0,
+                     "x":  40,
+                     "tabOrder":  0,
+                     "height":  424.7
+                 },
+    "name":  "v01Visualead1c569308f247b",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_employee"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "FullName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "FullName",
+                                                                                             "queryRef":  "dim_employee.FullName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_shifts"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Overtime Hours"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Overtime Hours",
+                                                                                      "queryRef":  "fact_shifts.Overtime Hours"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "objects":  {
+                                   "dataPoint":  [
+                                                     {
+                                                         "selector":  {
+                                                                          "data":  [
+                                                                                       {
+                                                                                           "dataViewWildcard":  {
+                                                                                                                    "matchingOption":  0
+                                                                                                                }
+                                                                                       }
+                                                                                   ]
+                                                                      },
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Literal":  {
+                                                                                                                                                  "Value":  "\u0027#B79CFF\u0027"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        }
+                                                     }
+                                                 ]
+                               },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

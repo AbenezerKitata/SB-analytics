@@ -1,0 +1,84 @@
+{
+    "position":  {
+                     "width":  1240,
+                     "y":  118,
+                     "z":  2,
+                     "x":  640,
+                     "tabOrder":  2,
+                     "height":  156.9
+                 },
+    "name":  "v03Visual8541cfe607a9b2d3",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_part_category"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "CategoryName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "CategoryName",
+                                                                                             "queryRef":  "dim_part_category.CategoryName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_po_lines"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Allocated PO Lines"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Allocated PO Lines",
+                                                                                      "queryRef":  "fact_po_lines.Allocated PO Lines"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "objects":  {
+                                   "dataPoint":  [
+                                                     {
+                                                         "selector":  {
+                                                                          "data":  [
+                                                                                       {
+                                                                                           "dataViewWildcard":  {
+                                                                                                                    "matchingOption":  0
+                                                                                                                }
+                                                                                       }
+                                                                                   ]
+                                                                      },
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Literal":  {
+                                                                                                                                                  "Value":  "\u0027#2EC4B6\u0027"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        }
+                                                     }
+                                                 ]
+                               },
+                   "visualType":  "clusteredBarChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

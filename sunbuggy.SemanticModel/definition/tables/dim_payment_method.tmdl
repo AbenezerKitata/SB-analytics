@@ -1,11 +1,11 @@
 table dim_payment_method
-	lineageTag: 52f2045c-80ec-4395-b9ef-f7f3f1f42795
+	lineageTag: 2cf077c8-a62d-4176-9200-b368341bd919
 
 	column PaymentMethodID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 4cbf4acd-917f-4953-9349-fd87f0915d69
+		lineageTag: 0f3c0dfd-5e3b-4eab-8453-6bc953332689
 		summarizeBy: count
 		sourceColumn: PaymentMethodID
 
@@ -13,7 +13,7 @@ table dim_payment_method
 
 	column PaymentMethodName
 		dataType: string
-		lineageTag: 20b25f9b-1842-425e-90ee-eb7065c7b85b
+		lineageTag: ba456a09-1983-42ea-a4e4-058d547ddf44
 		summarizeBy: none
 		sourceColumn: PaymentMethodName
 
@@ -21,7 +21,7 @@ table dim_payment_method
 
 	column ProcessingNote
 		dataType: string
-		lineageTag: 63d0a504-1c72-45b2-a603-52a202b11805
+		lineageTag: 6fe67eb1-0ef5-4f50-8b8a-82e120b98895
 		summarizeBy: none
 		sourceColumn: ProcessingNote
 

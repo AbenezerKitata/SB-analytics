@@ -2,6 +2,48 @@
   "name": "pg02schedulingovertime",
   "displayOption": "FitToPage",
   "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "ItemName": "bg-pg02schedulingovertime.png",
+                    "PackageType": 1,
+                    "PackageName": "RegisteredResources"
+                  }
+                }
+              },
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg-pg02schedulingovertime.png'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "height": 1080,
   "displayName": "Scheduling · Overtime & Cost",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json"

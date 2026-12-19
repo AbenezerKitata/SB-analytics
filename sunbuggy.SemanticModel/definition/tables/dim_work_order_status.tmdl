@@ -1,11 +1,11 @@
 table dim_work_order_status
-	lineageTag: 26c1dea0-287e-423d-b5d2-2981dd7e465c
+	lineageTag: 416fd320-04ae-4943-80d3-9bbefc6c08b8
 
 	column StatusID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: d026287d-b12d-41c5-b262-a6cf2569f4fd
+		lineageTag: 7af91bf6-0765-4efd-b48d-267a86ad5e5f
 		summarizeBy: count
 		sourceColumn: StatusID
 
@@ -13,7 +13,7 @@ table dim_work_order_status
 
 	column StatusName
 		dataType: string
-		lineageTag: e89f3281-4a1c-40eb-b676-b1e53f4f3222
+		lineageTag: 593c359f-f40c-4df8-a926-89a8e2711a4a
 		summarizeBy: none
 		sourceColumn: StatusName
 
@@ -21,7 +21,7 @@ table dim_work_order_status
 
 	column Description
 		dataType: string
-		lineageTag: 6ba77664-7bfe-471a-a8d1-8a2c55683114
+		lineageTag: 6e62e870-c1ac-462f-b40b-32ebb46b0ea6
 		summarizeBy: none
 		sourceColumn: Description
 

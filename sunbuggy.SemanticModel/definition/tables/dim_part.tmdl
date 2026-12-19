@@ -1,11 +1,11 @@
 table dim_part
-	lineageTag: 7f21aa32-ae8f-48d2-a26b-2bf168e3d4d4
+	lineageTag: d314e616-1939-4143-aa8e-0def9bbfde75
 
 	column PartID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 55dfb039-8dc1-49eb-8bb3-9fa6cd6cd9d6
+		lineageTag: c91a234c-32b4-48cd-8b2c-887e7adf089f
 		summarizeBy: count
 		sourceColumn: PartID
 
@@ -13,7 +13,7 @@ table dim_part
 
 	column PartNumber
 		dataType: string
-		lineageTag: 626fb8db-9270-4fe2-92ed-d7449557a8a6
+		lineageTag: ac3b0e56-bc8b-4d15-9ef9-494cf1e231dc
 		summarizeBy: none
 		sourceColumn: PartNumber
 
@@ -21,7 +21,7 @@ table dim_part
 
 	column PartName
 		dataType: string
-		lineageTag: c7722111-c3f8-45d7-8dea-72a33b64024d
+		lineageTag: ede57246-e589-4e51-9663-2b4306e454a2
 		summarizeBy: none
 		sourceColumn: PartName
 
@@ -30,7 +30,7 @@ table dim_part
 	column CategoryID
 		dataType: int64
 		formatString: 0
-		lineageTag: 45efefae-b9a0-4c9f-8b2f-b9a499935af2
+		lineageTag: 8ceef8b5-efa8-43e4-858a-91c4258b8a7a
 		summarizeBy: count
 		sourceColumn: CategoryID
 
@@ -38,7 +38,7 @@ table dim_part
 
 	column CompatibleVehicleClass
 		dataType: string
-		lineageTag: c44f998d-4b88-4043-84dc-71c2b2819fab
+		lineageTag: 5f35469e-6357-403d-9e78-6d992e610470
 		summarizeBy: none
 		sourceColumn: CompatibleVehicleClass
 
@@ -46,7 +46,7 @@ table dim_part
 
 	column StandardUnitCostUSD
 		dataType: double
-		lineageTag: 3a901b55-74c9-4cd3-8bb4-4dd9fecb5598
+		lineageTag: e47c88b0-7eca-4246-ad57-e7edf6f6cfc9
 		summarizeBy: sum
 		sourceColumn: StandardUnitCostUSD
 
@@ -57,7 +57,7 @@ table dim_part
 	column IsStockedFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 9557263b-5c5c-440b-bd46-9c37c5028c21
+		lineageTag: c8abf64f-cc3f-4e68-a528-98472fdf3d09
 		summarizeBy: sum
 		sourceColumn: IsStockedFlag
 
@@ -65,7 +65,7 @@ table dim_part
 
 	column UnitOfMeasure
 		dataType: string
-		lineageTag: 7b824f3c-3b94-4ecb-b152-ae3f9d6770be
+		lineageTag: ddfaec08-b034-4e90-9501-47caefdefcc5
 		summarizeBy: none
 		sourceColumn: UnitOfMeasure
 

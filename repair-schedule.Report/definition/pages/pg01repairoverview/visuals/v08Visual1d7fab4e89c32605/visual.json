@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  681.2,
+                     "z":  7,
+                     "x":  40,
+                     "tabOrder":  7,
+                     "height":  350.8
+                 },
+    "name":  "v08Visual1d7fab4e89c32605",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_work_order_status"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "StatusName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "StatusName",
+                                                                                             "queryRef":  "dim_work_order_status.StatusName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_work_orders"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Work Orders"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Work Orders",
+                                                                                      "queryRef":  "fact_work_orders.Work Orders"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "donutChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

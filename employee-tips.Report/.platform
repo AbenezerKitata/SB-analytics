@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
-  "metadata": {
-    "type": "Report",
-    "displayName": "employee-tips"
-  },
-  "config": {
-    "version": "2.0",
-    "logicalId": "2594fc24-9f2b-46fd-826a-d97a8a2f410d"
-  }
+    "config":  {
+                   "version":  "2.0",
+                   "logicalId":  "fc6ef2c1-55ac-482b-a26c-aedb1dc6e18a"
+               },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+    "metadata":  {
+                     "displayName":  "employee-tips",
+                     "type":  "Report"
+                 }
 }

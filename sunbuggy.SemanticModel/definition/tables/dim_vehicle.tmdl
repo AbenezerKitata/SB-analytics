@@ -1,11 +1,11 @@
 table dim_vehicle
-	lineageTag: 65708a93-539d-4ea7-9db9-b3f8acde2b0a
+	lineageTag: 75dd78e7-7f1e-46e5-9baf-6d65368f8b7f
 
 	column VehicleID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: e8e76193-797e-4878-a708-02f564181c39
+		lineageTag: ed4c4b0b-f992-4348-a6bd-f6ba4fc8c9cf
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -13,7 +13,7 @@ table dim_vehicle
 
 	column VehicleCode
 		dataType: string
-		lineageTag: f4657aea-6c93-4975-bd94-4bf5e3e2577e
+		lineageTag: 6429c530-d8c7-42c8-a489-bf0caf0a2e21
 		summarizeBy: none
 		sourceColumn: VehicleCode
 
@@ -21,7 +21,7 @@ table dim_vehicle
 
 	column VehicleClass
 		dataType: string
-		lineageTag: 8a528b68-610b-44f9-aae8-8320104428df
+		lineageTag: 57c9a34b-89d4-4e97-bc01-78e43084c5f7
 		summarizeBy: none
 		sourceColumn: VehicleClass
 
@@ -30,7 +30,7 @@ table dim_vehicle
 	column CapacitySeats
 		dataType: int64
 		formatString: 0
-		lineageTag: c3392793-b3e9-473b-9adb-f7a04ceae4c5
+		lineageTag: 51bd3c82-03f6-4eb4-a385-1df9785ab68b
 		summarizeBy: sum
 		sourceColumn: CapacitySeats
 
@@ -39,7 +39,7 @@ table dim_vehicle
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 412c4d52-968a-40eb-a543-8d4b0119d891
+		lineageTag: ae41cf32-f450-4249-ab25-2c631a237b09
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -48,7 +48,7 @@ table dim_vehicle
 	column ModelYear
 		dataType: int64
 		formatString: 0
-		lineageTag: 99deb072-d0b1-432f-ab89-754409ab21fe
+		lineageTag: 52fbfed8-8edc-41a3-9e8b-3ac532ec711c
 		summarizeBy: sum
 		sourceColumn: ModelYear
 
@@ -56,7 +56,7 @@ table dim_vehicle
 
 	column Nickname
 		dataType: string
-		lineageTag: 47f09d90-f889-4986-98fd-e6de20503bec
+		lineageTag: 53db9eb8-a4ff-4d6f-91f5-754be52f1df7
 		summarizeBy: none
 		sourceColumn: Nickname
 
@@ -64,7 +64,7 @@ table dim_vehicle
 
 	column OperationalStatus
 		dataType: string
-		lineageTag: f8c57cc5-c3e2-403a-8229-d66ed01da3ca
+		lineageTag: c0795b57-6fee-4c25-9eb0-df20f09efe96
 		summarizeBy: none
 		sourceColumn: OperationalStatus
 

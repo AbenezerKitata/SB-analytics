@@ -1,0 +1,84 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  579.6,
+                     "z":  4,
+                     "x":  980,
+                     "tabOrder":  4,
+                     "height":  424.7
+                 },
+    "name":  "v05Visual7a0bf1e94c63285d",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_date"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "YearMonth"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "YearMonth",
+                                                                                             "queryRef":  "dim_date.YearMonth"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_tips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Direct Tips USD"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Direct Tips USD",
+                                                                                      "queryRef":  "fact_tips.Direct Tips USD"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "objects":  {
+                                   "dataPoint":  [
+                                                     {
+                                                         "selector":  {
+                                                                          "data":  [
+                                                                                       {
+                                                                                           "dataViewWildcard":  {
+                                                                                                                    "matchingOption":  0
+                                                                                                                }
+                                                                                       }
+                                                                                   ]
+                                                                      },
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Literal":  {
+                                                                                                                                                  "Value":  "\u0027#FFD21F\u0027"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        }
+                                                     }
+                                                 ]
+                               },
+                   "visualType":  "lineChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

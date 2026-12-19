@@ -1,11 +1,11 @@
 table dim_tour
-	lineageTag: a2fc30ee-6b0e-4316-bb06-e6d3a71aca7c
+	lineageTag: 515a2443-661f-47d1-942a-029d80de63cc
 
 	column TourID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 487d0312-f0c9-4140-a443-d557f0af829a
+		lineageTag: f17961a1-63f2-4e62-b998-08aeff46be8b
 		summarizeBy: count
 		sourceColumn: TourID
 
@@ -13,7 +13,7 @@ table dim_tour
 
 	column TourCode
 		dataType: string
-		lineageTag: 1eedc7b7-8fef-4415-9db8-5c5f03ee1e66
+		lineageTag: 114d92be-8ece-4a36-83bb-e3b55ec16ea5
 		summarizeBy: none
 		sourceColumn: TourCode
 
@@ -21,7 +21,7 @@ table dim_tour
 
 	column TourName
 		dataType: string
-		lineageTag: 5b32267b-6713-416b-9617-8d7d5621e0f6
+		lineageTag: ca935e40-e7d8-4e10-8507-3c484afa98dc
 		summarizeBy: none
 		sourceColumn: TourName
 
@@ -29,7 +29,7 @@ table dim_tour
 
 	column TourCategory
 		dataType: string
-		lineageTag: 91cfddb9-4e33-45fb-a0c8-d6b6f8472db4
+		lineageTag: 24bc99cd-0acb-468f-80b8-558eb889448a
 		summarizeBy: none
 		sourceColumn: TourCategory
 
@@ -38,7 +38,7 @@ table dim_tour
 	column DurationMinutes
 		dataType: int64
 		formatString: 0
-		lineageTag: 8e0075e9-cea9-4899-a7af-371a5ec49b89
+		lineageTag: 3d1b48b4-eed4-4905-a231-8d80c7bca2ab
 		summarizeBy: sum
 		sourceColumn: DurationMinutes
 
@@ -46,7 +46,7 @@ table dim_tour
 
 	column BasePriceUSD
 		dataType: double
-		lineageTag: 149b12e4-1187-46b5-a148-6789c71f14d1
+		lineageTag: b74df820-6e11-4237-8d5c-fd34b0419f26
 		summarizeBy: sum
 		sourceColumn: BasePriceUSD
 
@@ -56,7 +56,7 @@ table dim_tour
 
 	column DefaultVehicleClass
 		dataType: string
-		lineageTag: 24e9d1d7-995e-4467-8ade-e7be2c771058
+		lineageTag: 9b3a8596-f4c2-440e-a8d2-e29804a2f8b1
 		summarizeBy: none
 		sourceColumn: DefaultVehicleClass
 
@@ -64,7 +64,7 @@ table dim_tour
 
 	column AvailableLocations
 		dataType: string
-		lineageTag: 183dc518-08e1-4003-a33f-265634136c8c
+		lineageTag: 332fa603-f82b-4f28-a1f4-9eb079051985
 		summarizeBy: none
 		sourceColumn: AvailableLocations
 

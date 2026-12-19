@@ -1,11 +1,11 @@
 table dim_trip_purpose
-	lineageTag: 5205eca1-0842-48e7-af45-f51160af333a
+	lineageTag: bf82e5b3-2dc0-4679-b09b-7c416f507cc8
 
 	column TripPurposeID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: e8201f30-7280-4499-81fb-c75fc8b40259
+		lineageTag: e1297806-99b7-4f54-8fd3-abf9b6d7c57f
 		summarizeBy: count
 		sourceColumn: TripPurposeID
 
@@ -13,7 +13,7 @@ table dim_trip_purpose
 
 	column TripPurposeName
 		dataType: string
-		lineageTag: 6fa3ff72-7a8d-4a55-b782-8f223814e241
+		lineageTag: ee4da6f8-5c4c-45dd-905c-b3f4755d2184
 		summarizeBy: none
 		sourceColumn: TripPurposeName
 
@@ -21,7 +21,7 @@ table dim_trip_purpose
 
 	column Description
 		dataType: string
-		lineageTag: 9f9fa019-5c8a-4a61-9135-8dd11553412e
+		lineageTag: 1d64f9d8-8201-4d34-ac70-b183a15f4fe4
 		summarizeBy: none
 		sourceColumn: Description
 

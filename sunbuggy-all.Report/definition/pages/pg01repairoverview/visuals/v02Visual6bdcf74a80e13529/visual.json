@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 280,
+    "y": 118,
+    "z": 1,
+    "x": 340,
+    "tabOrder": 1,
+    "height": 156.9
+  },
+  "name": "v02Visual6bdcf74a80e13529",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_work_orders"
+                    }
+                  },
+                  "Property": "Total Repair Cost USD"
+                }
+              },
+              "nativeQueryRef": "Total Repair Cost USD",
+              "queryRef": "fact_work_orders.Total Repair Cost USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

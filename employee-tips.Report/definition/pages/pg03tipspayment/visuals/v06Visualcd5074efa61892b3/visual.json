@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  320,
+                     "y":  118,
+                     "z":  5,
+                     "x":  1560,
+                     "tabOrder":  5,
+                     "height":  156.9
+                 },
+    "name":  "v06Visualcd5074efa61892b3",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "dim_date"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Year"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Year",
+                                                                                           "queryRef":  "dim_date.Year"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "visualType":  "slicer",
+                   "drillFilterOtherVisuals":  true
+               }
+}

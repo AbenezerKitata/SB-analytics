@@ -1,43 +1,43 @@
 table fact_tips
-	lineageTag: e7faf944-9732-4f80-849f-01b8dee99d3f
+	lineageTag: fc336178-85db-48c5-bb2a-c600f525bffa
 
 	measure 'Total Tips USD' = SUM(fact_tips[TipAmountUSD])
 		formatString: #,##0
-		lineageTag: 89272e70-7cc1-42ae-ad86-976dda08f09b
+		lineageTag: 35f7f11c-119d-414e-b1f5-082f55c84f44
 
 	measure 'Total Ticket Revenue USD' = SUM(fact_tips[TicketRevenueUSD])
 		formatString: #,##0
-		lineageTag: 93bb7471-e7c5-47ab-98c9-b8e353eb349b
+		lineageTag: 33e6644a-d4de-40f0-bc77-821e7e17ea68
 
 	measure 'Avg Tip USD' = AVERAGE(fact_tips[TipAmountUSD])
 		formatString: #,##0.00
-		lineageTag: 67f1ead3-e41c-4419-9f13-43e97af4fe3c
+		lineageTag: 31c7457d-9f4e-4743-bbb8-e6614b358d59
 
 	measure 'Tips per Booking' = DIVIDE([Total Tips USD], COUNTROWS(fact_tips))
 		formatString: 0.00
-		lineageTag: ca8d1a9a-a123-4040-8a96-3bf829a7be22
+		lineageTag: a1923be5-d00f-428b-82c8-e0c5c77410e2
 
 	measure 'Avg Tip % of Ticket' = DIVIDE([Total Tips USD], [Total Ticket Revenue USD])
 		formatString: 0.0%
-		lineageTag: 1e8306c8-c968-4ece-bff5-4a4fc06163a4
+		lineageTag: c8ff4577-f0bc-47a8-b654-968886415d42
 
 	measure 'Direct Tips USD' = CALCULATE([Total Tips USD], fact_tips[IsPooledTip] = 0)
 		formatString: #,##0
-		lineageTag: 1604d7aa-4304-4e3d-bd5c-1e50df85db01
+		lineageTag: f7d5a5ef-163a-4bc8-9178-f3ef7a8e6652
 
 	measure 'Pooled Tips USD' = CALCULATE([Total Tips USD], fact_tips[IsPooledTip] = 1)
 		formatString: #,##0
-		lineageTag: f9dca9ce-1662-4a4b-9a90-f49211c9284e
+		lineageTag: 24ad496d-455b-4c04-8ece-b150845be33a
 
 	measure 'Tip Count' = COUNTROWS(fact_tips)
 		formatString: #,##0
-		lineageTag: f1cef3b2-b75a-4a45-b85d-f09a29f1ef63
+		lineageTag: 71c77371-6c31-4c96-8482-86a58c8a3d6d
 
 	column TipID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: d56b3a67-6390-4ad8-bf71-0ae879278e5b
+		lineageTag: a48b3873-2b66-4802-8a41-82e8a6920d96
 		summarizeBy: count
 		sourceColumn: TipID
 
@@ -46,7 +46,7 @@ table fact_tips
 	column TipDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: f9f7c3d6-0306-4408-81e3-cd90c075bfcc
+		lineageTag: 1ff84179-bbea-44cc-aa00-78407be77ba9
 		summarizeBy: none
 		sourceColumn: TipDateTime
 
@@ -55,7 +55,7 @@ table fact_tips
 	column DateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 40e5f272-28bf-4a83-9d0c-d8a7d76d3662
+		lineageTag: a1b2d24e-ff99-4aad-ad42-cea6529a49f4
 		summarizeBy: count
 		sourceColumn: DateID
 
@@ -63,7 +63,7 @@ table fact_tips
 
 	column BookingRef
 		dataType: string
-		lineageTag: 914cc082-aa18-4865-9ab2-548d5c715be3
+		lineageTag: 118af401-531b-4858-9ce3-48811686a3de
 		summarizeBy: none
 		sourceColumn: BookingRef
 
@@ -72,7 +72,7 @@ table fact_tips
 	column PartySize
 		dataType: int64
 		formatString: 0
-		lineageTag: 30ef998f-bedc-4bd9-bbf5-33b29905a384
+		lineageTag: d03a8433-0e41-449d-98a4-04428ef79ee4
 		summarizeBy: sum
 		sourceColumn: PartySize
 
@@ -81,7 +81,7 @@ table fact_tips
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 1bc3e5b4-aed5-4685-8a57-dda1193f89b8
+		lineageTag: ef86dcb7-4109-4696-81ba-eada7be351e5
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -90,7 +90,7 @@ table fact_tips
 	column TourID
 		dataType: int64
 		formatString: 0
-		lineageTag: 0d99fcd5-2713-4383-ba50-fd07135dc43a
+		lineageTag: cba3decf-61ca-4dc2-979f-0619f4f0bfeb
 		summarizeBy: count
 		sourceColumn: TourID
 
@@ -99,7 +99,7 @@ table fact_tips
 	column VehicleID
 		dataType: int64
 		formatString: 0
-		lineageTag: ccad3d9c-428b-4096-8f7e-5aff14e082d3
+		lineageTag: 42228832-cad2-47b1-ae9d-b2e2b98a4c7b
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -108,7 +108,7 @@ table fact_tips
 	column EmployeeID
 		dataType: int64
 		formatString: 0
-		lineageTag: e835b801-8e35-4acc-9fc8-5aaea88945f7
+		lineageTag: 35d28ba2-1327-4acc-b6df-8debd0ffc637
 		summarizeBy: count
 		sourceColumn: EmployeeID
 
@@ -117,7 +117,7 @@ table fact_tips
 	column RoleID
 		dataType: int64
 		formatString: 0
-		lineageTag: d7453eaa-c893-4969-a234-f43918a2ffb0
+		lineageTag: 41def546-2365-4628-b8e5-dd9c719ccc90
 		summarizeBy: count
 		sourceColumn: RoleID
 
@@ -126,7 +126,7 @@ table fact_tips
 	column PaymentMethodID
 		dataType: int64
 		formatString: 0
-		lineageTag: 2ee56b87-6d73-4027-bee4-0aa5f0ead833
+		lineageTag: 9977a809-2336-4214-9b32-aa28b4172494
 		summarizeBy: count
 		sourceColumn: PaymentMethodID
 
@@ -135,7 +135,7 @@ table fact_tips
 	column TipSourceID
 		dataType: int64
 		formatString: 0
-		lineageTag: 70faa8c1-f809-44f8-a69f-51108d4444c8
+		lineageTag: 593337f7-b6fb-414b-810d-dca7b29bce84
 		summarizeBy: count
 		sourceColumn: TipSourceID
 
@@ -143,7 +143,7 @@ table fact_tips
 
 	column TicketRevenueUSD
 		dataType: double
-		lineageTag: a3b5f237-efd2-4a92-9334-46dcd9420011
+		lineageTag: 6392acfc-6576-4831-a60a-b2a49e9573bf
 		summarizeBy: sum
 		sourceColumn: TicketRevenueUSD
 
@@ -153,7 +153,7 @@ table fact_tips
 
 	column TipAmountUSD
 		dataType: double
-		lineageTag: 5c4f4580-6214-4af0-af3c-e3ccf144ae5c
+		lineageTag: 02d152a7-32a1-4505-b29f-e22a966fad82
 		summarizeBy: sum
 		sourceColumn: TipAmountUSD
 
@@ -163,7 +163,7 @@ table fact_tips
 
 	column TipPercentage
 		dataType: double
-		lineageTag: 511d8831-fd8a-4fa0-9897-51b693259656
+		lineageTag: 7dd92fae-620e-45ec-b0ec-c353d30cb395
 		summarizeBy: sum
 		sourceColumn: TipPercentage
 
@@ -174,7 +174,7 @@ table fact_tips
 	column IsPooledTip
 		dataType: int64
 		formatString: 0
-		lineageTag: 582d1533-31ae-4b7a-860a-43dc5196e0d2
+		lineageTag: 92b812fa-bd85-4801-affc-5f00b6ad740b
 		summarizeBy: sum
 		sourceColumn: IsPooledTip
 
@@ -182,7 +182,7 @@ table fact_tips
 
 	column PoolName
 		dataType: string
-		lineageTag: fe9979bd-d6a9-4545-b4fd-b653b3dd48d9
+		lineageTag: b70bf319-5cb7-4ccb-a1df-1707d05c9fce
 		summarizeBy: none
 		sourceColumn: PoolName
 
@@ -191,7 +191,7 @@ table fact_tips
 	column CustomerRating
 		dataType: int64
 		formatString: 0
-		lineageTag: f9861f7a-cbad-4cce-85e7-a0d0ecfa35d2
+		lineageTag: 8d3eda76-eece-44e0-abff-0cc1e2f75ec6
 		summarizeBy: sum
 		sourceColumn: CustomerRating
 

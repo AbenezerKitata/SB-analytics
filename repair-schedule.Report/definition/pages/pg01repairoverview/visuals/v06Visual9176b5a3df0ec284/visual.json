@@ -1,0 +1,84 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  302.6,
+                     "z":  5,
+                     "x":  40,
+                     "tabOrder":  5,
+                     "height":  350.8
+                 },
+    "name":  "v06Visual9176b5a3df0ec284",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_date"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "YearMonth"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "YearMonth",
+                                                                                             "queryRef":  "dim_date.YearMonth"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_work_orders"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Work Orders"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Work Orders",
+                                                                                      "queryRef":  "fact_work_orders.Work Orders"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "objects":  {
+                                   "dataPoint":  [
+                                                     {
+                                                         "selector":  {
+                                                                          "data":  [
+                                                                                       {
+                                                                                           "dataViewWildcard":  {
+                                                                                                                    "matchingOption":  0
+                                                                                                                }
+                                                                                       }
+                                                                                   ]
+                                                                      },
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Literal":  {
+                                                                                                                                                  "Value":  "\u0027#FF8A1F\u0027"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        }
+                                                     }
+                                                 ]
+                               },
+                   "visualType":  "clusteredColumnChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  280,
+                     "y":  118,
+                     "z":  0,
+                     "x":  40,
+                     "tabOrder":  0,
+                     "height":  156.9
+                 },
+    "name":  "v01Visual8c63be051df749a2",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Data":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Measure":  {
+                                                                                                                       "Expression":  {
+                                                                                                                                          "SourceRef":  {
+                                                                                                                                                            "Entity":  "fact_trips"
+                                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                       "Property":  "Trips"
+                                                                                                                   }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "Trips",
+                                                                                         "queryRef":  "fact_trips.Trips"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "cardVisual",
+                   "drillFilterOtherVisuals":  true
+               }
+}

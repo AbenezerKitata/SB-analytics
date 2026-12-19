@@ -1,15 +1,15 @@
 table fact_events
-	lineageTag: 9f2f5a60-e849-448f-887a-ab72fefe8251
+	lineageTag: 2c88e02c-bda3-4a79-9cd2-50477d3cb51f
 
 	measure 'Safety Events' = COUNTROWS(fact_events)
 		formatString: #,##0
-		lineageTag: 3984b393-6722-4259-9c90-ac316846fdb6
+		lineageTag: 7178892d-3b72-47f6-84fd-e4e474a158d7
 
 	column EventID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 3b28b55b-d636-4e64-8e0f-c6c3616365b4
+		lineageTag: 20e3944a-87b9-4c3c-b3bb-0b39302276c7
 		summarizeBy: count
 		sourceColumn: EventID
 
@@ -18,7 +18,7 @@ table fact_events
 	column TripID
 		dataType: int64
 		formatString: 0
-		lineageTag: 7c22647d-41fd-456e-a25b-e0719a524e7a
+		lineageTag: 9e95a7c0-17c2-4d0a-bac8-3b88daf06a31
 		summarizeBy: count
 		sourceColumn: TripID
 
@@ -27,7 +27,7 @@ table fact_events
 	column VehicleID
 		dataType: int64
 		formatString: 0
-		lineageTag: 675915d5-63f6-435f-bfcf-82c80643fe8e
+		lineageTag: 2ed299fa-a6c4-4a23-b40a-6b248616d516
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -36,7 +36,7 @@ table fact_events
 	column DriverEmployeeID
 		dataType: int64
 		formatString: 0
-		lineageTag: dcd02ed8-fe2f-488b-9fb8-7b9b53da6287
+		lineageTag: 95eac893-b9f5-437b-bf89-2a3e4bfd6b48
 		summarizeBy: count
 		sourceColumn: DriverEmployeeID
 
@@ -45,7 +45,7 @@ table fact_events
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: d9416f0d-89a0-42e2-9fff-fcb1b39500d0
+		lineageTag: 0c285297-6124-438e-b826-5969627ebd65
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -54,7 +54,7 @@ table fact_events
 	column GeofenceZoneID
 		dataType: int64
 		formatString: 0
-		lineageTag: 4d12b5bd-bf4d-4b80-a04b-f2947bfed30c
+		lineageTag: 630cdbfc-de56-4b3e-91e2-f4f6992297ef
 		summarizeBy: count
 		sourceColumn: GeofenceZoneID
 
@@ -63,7 +63,7 @@ table fact_events
 	column DateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 4532e0d0-27fc-4b00-a814-b9e2056c57bd
+		lineageTag: 48777545-b9e1-43e5-b1a6-ea2d177424ae
 		summarizeBy: count
 		sourceColumn: DateID
 
@@ -72,7 +72,7 @@ table fact_events
 	column EventDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 4f6e2a97-153a-4e43-98ab-e244ea3d0c3c
+		lineageTag: d5181ad7-63f7-4dbb-99fb-aee6d4d7c17e
 		summarizeBy: none
 		sourceColumn: EventDateTime
 
@@ -81,7 +81,7 @@ table fact_events
 	column EventTypeID
 		dataType: int64
 		formatString: 0
-		lineageTag: 817f7522-174f-4b36-987b-e6dbba232d45
+		lineageTag: 58e5ee0a-f788-4e7a-ab32-da77fee52542
 		summarizeBy: count
 		sourceColumn: EventTypeID
 
@@ -89,7 +89,7 @@ table fact_events
 
 	column SeverityName
 		dataType: string
-		lineageTag: 64ca55a4-0dfb-43d6-90e6-cd71f8f0639d
+		lineageTag: 0b9873e5-cef0-4e32-ad62-b775ef7fd59a
 		summarizeBy: none
 		sourceColumn: SeverityName
 
@@ -97,7 +97,7 @@ table fact_events
 
 	column SpeedKph
 		dataType: double
-		lineageTag: 0a3aea52-e7f2-4df9-bf35-4ad2571bd947
+		lineageTag: 4dfcdeae-48f0-493e-b1e4-2b1f4131f3b5
 		summarizeBy: sum
 		sourceColumn: SpeedKph
 
@@ -107,7 +107,7 @@ table fact_events
 
 	column Latitude
 		dataType: double
-		lineageTag: db3f3d1d-2ad6-44a8-9816-c7e2a551dc40
+		lineageTag: 0b09ca72-4f03-4a3a-84db-898585e74ac6
 		summarizeBy: sum
 		sourceColumn: Latitude
 
@@ -117,7 +117,7 @@ table fact_events
 
 	column Longitude
 		dataType: double
-		lineageTag: 89a65b25-c425-47ec-bb96-d7eee708e3b8
+		lineageTag: 933856cf-5a20-4cae-a358-f7fbbfba496b
 		summarizeBy: sum
 		sourceColumn: Longitude
 
@@ -127,7 +127,7 @@ table fact_events
 
 	column Description
 		dataType: string
-		lineageTag: 7ca1acc6-395a-4507-9e1e-a6e913ed8359
+		lineageTag: df7e01d0-8f91-4c4e-956c-5ffd5bea3ab1
 		summarizeBy: none
 		sourceColumn: Description
 
@@ -136,7 +136,7 @@ table fact_events
 	column RelatedWorkOrderID
 		dataType: int64
 		formatString: 0
-		lineageTag: 8f3c68c1-4102-4d14-9ed8-59764dc42144
+		lineageTag: 100ba9ef-ab35-498c-bfd5-479364746755
 		summarizeBy: count
 		sourceColumn: RelatedWorkOrderID
 
@@ -144,7 +144,7 @@ table fact_events
 
 	column RelatedWorkOrderNumber
 		dataType: string
-		lineageTag: 802e7714-91a9-4688-833d-aa17ea080af8
+		lineageTag: 5f7e09b9-9fd8-4a6f-8ee1-3a10d2526b9d
 		summarizeBy: none
 		sourceColumn: RelatedWorkOrderNumber
 

@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  280,
+                     "y":  118,
+                     "z":  4,
+                     "x":  1240,
+                     "tabOrder":  4,
+                     "height":  156.9
+                 },
+    "name":  "v05Visuala19426e783cb5d0f",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Data":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Measure":  {
+                                                                                                                       "Expression":  {
+                                                                                                                                          "SourceRef":  {
+                                                                                                                                                            "Entity":  "fact_po_lines"
+                                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                       "Property":  "Total Ordered Value USD"
+                                                                                                                   }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "Total Ordered Value USD",
+                                                                                         "queryRef":  "fact_po_lines.Total Ordered Value USD"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "cardVisual",
+                   "drillFilterOtherVisuals":  true
+               }
+}

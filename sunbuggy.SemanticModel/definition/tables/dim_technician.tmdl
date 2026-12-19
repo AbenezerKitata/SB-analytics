@@ -1,11 +1,11 @@
 table dim_technician
-	lineageTag: 44ca4e84-c205-45fc-9dd5-fbe358eec7d2
+	lineageTag: f704dbab-eb16-48c7-b386-66987411fb53
 
 	column TechnicianID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 3992f701-29b1-4bf1-820c-1c5017139fd2
+		lineageTag: ef5d3649-9bf7-411f-86cd-21d20feb0377
 		summarizeBy: count
 		sourceColumn: TechnicianID
 
@@ -13,7 +13,7 @@ table dim_technician
 
 	column EmployeeCode
 		dataType: string
-		lineageTag: 033b9e77-9e14-47d7-a8ec-1d9cbf0a8ca4
+		lineageTag: 433827f1-b59a-4d42-850d-31bd0b4b6213
 		summarizeBy: none
 		sourceColumn: EmployeeCode
 
@@ -21,7 +21,7 @@ table dim_technician
 
 	column FullName
 		dataType: string
-		lineageTag: e5dc77fe-dcad-4dc3-9ddb-1a8cf6cc32c8
+		lineageTag: 7699fd60-0838-4bed-8707-744ec86ac0da
 		summarizeBy: none
 		sourceColumn: FullName
 
@@ -30,7 +30,7 @@ table dim_technician
 	column HomeLocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: e1a9e99f-a01d-45d4-9daf-77c447d148ee
+		lineageTag: 2857d280-5e9c-4169-80d1-dcb876534ef2
 		summarizeBy: count
 		sourceColumn: HomeLocationID
 
@@ -39,7 +39,7 @@ table dim_technician
 	column HireDate
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: dc1f62e0-e973-4b2f-b73e-be09d64e53b6
+		lineageTag: 3b85859c-90ae-43f1-9412-d0794e0ea22f
 		summarizeBy: none
 		sourceColumn: HireDate
 
@@ -48,7 +48,7 @@ table dim_technician
 	column TerminationDate
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 3c975593-7872-49bc-a408-4c2d12abdf69
+		lineageTag: 12b5b107-e53e-4926-bb08-f3565acd008e
 		summarizeBy: none
 		sourceColumn: TerminationDate
 
@@ -56,7 +56,7 @@ table dim_technician
 
 	column HourlyWageUSD
 		dataType: double
-		lineageTag: bd20a4d8-de83-4afe-8b72-52169f713cc0
+		lineageTag: 0b555fff-9de9-483b-b9f7-d847c968ad46
 		summarizeBy: sum
 		sourceColumn: HourlyWageUSD
 
@@ -66,7 +66,7 @@ table dim_technician
 
 	column CertificationLevel
 		dataType: string
-		lineageTag: 5bb4c439-3c80-4957-af42-c1f7958bb19d
+		lineageTag: 0a490c78-a007-4056-986a-8584d5e417bf
 		summarizeBy: none
 		sourceColumn: CertificationLevel
 

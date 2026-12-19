@@ -257,7 +257,7 @@ $Measures = @(
 # Desktop rejects the model if ANY dimension pair has two active filter paths,
 # e.g. fact_tips->dim_location AND fact_tips->dim_vehicle->dim_location.
 # Therefore: facts link DIRECTLY to dimensions only. Dimension->dimension
-# ("snowflake") links are omitted even where columns exist — attributes remain
+# ("snowflake") links are omitted even where columns exist â€” attributes remain
 # available as plain columns on their own dimension tables.
 #
 # Exceptions kept (no alternate path exists):
@@ -491,7 +491,7 @@ foreach ($tableName in $tableOrder) {
     foreach ($m in ($Measures | Where-Object { $_.Table -eq $tableName })) {
         # Minimal Desktop dialect: lineageTag + formatString ONLY. Desktop 2.161
         # rejects description (/summarizeBy/isHidden unverified) with
-        # "UnknownKeyword — description is not a supported property" (line 169).
+        # "UnknownKeyword â€” description is not a supported property" (line 169).
         # Omit unsupported measure properties entirely; do not rename-and-retry.
         [void]$sb.AppendLine("`tmeasure '$($m.Name)' = $($m.Expr)")
         [void]$sb.AppendLine("`t`tlineageTag: $(New-GuidStr)")
@@ -512,10 +512,10 @@ foreach ($tableName in $tableOrder) {
     [void]$sb.AppendLine('')
     [void]$sb.AppendLine("`tannotation PBI_ResultType = Table")
     Write-Utf8 (Join-Path $TablesDir "$tableName.tmdl") $sb.ToString()
-    Write-Host "  model table $tableName ← $csvPath"
+    Write-Host "  model table $tableName â† $csvPath"
 }
 
-# Relationships — Desktop 2.161 TMDL rejects BOTH crossFilterBehavior and
+# Relationships â€” Desktop 2.161 TMDL rejects BOTH crossFilterBehavior and
 # crossFilterDirection here ("not a supported property in the current context").
 # Its own template serializes relationships with only from/to columns
 # (single-direction is the default), so emit exactly that.
@@ -533,7 +533,8 @@ Write-Host 'Model generated. Generating reports...'
 # Yellow retained only as a labelled highlight accent.
 # ---------------------------------------------------------------------------
 $SeriesColors = @('#f47230', '#00b894', '#257de0')
-$ThemeJson = Get-Content (Join-Path $Root 'template.Report\StaticResources\SharedResources\BaseThemes\Fluent2-CY26SU12.json') -Raw
+$BrandDir = Join-Path $Root 'assets\brand'
+$BrandThemeJson = Get-Content (Join-Path $BrandDir 'SunBuggyDusk.json') -Raw
 
 function New-VisualId { -join ((48..57 + 97..102) | Get-Random -Count 16 | ForEach-Object { [char]$_ }) }
 function Field-Col($table, $col) {
@@ -566,23 +567,40 @@ function Proj-Measure($table, $name) {
     @{ field = @{ Measure = (Field-Measure $table $name) }
       queryRef = "$table.$name"; nativeQueryRef = $name }
 }
-# MINIMAL VISUALS (learned): Desktop's own template visual has NO
-# visualContainerObjects and NO empty "objects" bag — just position/visual/query.
-# Our guessed title block (wrong 'color' prop vs spec 'fontColor') and dataPoint
-# colors coincided with "Failed to load the report" (NRE). Per the established
-# rule: omit guessed optional blocks entirely; visuals use native labels/defaults
-# until a template specimen proves a block safe. $title params are now unused.
-function New-Visual($type, $queryState, $pos) {
+# BRANDED VISUALS: brand header band (0..100) is painted into the page
+# background PNG, so every visual coordinate is mapped into the content
+# area below it (118..1042) with a slight vertical compression.
+$script:LayoutTop = 118; $script:LayoutBottom = 1032; $script:LayoutOldTop = 40; $script:LayoutOldBottom = 1030
+$script:TopicAccent = $null      # set per report; null = theme default colour
+function Map-Pos($pos) {
+    $sy = ($script:LayoutBottom - $script:LayoutTop) / ($script:LayoutOldBottom - $script:LayoutOldTop)
+    @{ X=$pos.X; Y=[math]::Round($script:LayoutTop + ($pos.Y - $script:LayoutOldTop) * $sy, 1); W=$pos.W; H=[math]::Round($pos.H * $sy, 1); Z=$pos.Z }
+}
+function Accent-Objects([string]$hex) {
+    if (-not $hex) { return $null }
+    @{
+        dataPoint = @(
+            @{
+                properties = @{ fill = @{ solid = @{ color = @{ expr = @{ Literal = @{ Value = "'$hex'" } } } } } }
+                selector = @{ data = @( @{ dataViewWildcard = @{ matchingOption = 0 } } ) }
+            }
+        )
+    }
+}
+function New-Visual($type, $queryState, $pos, $objects = $null) {
     $vid = New-VisualId
+    $np = Map-Pos $pos
+    $vis = @{
+        visualType = $type
+        query = @{ queryState = $queryState }
+        drillFilterOtherVisuals = $true
+    }
+    if ($objects) { $vis.objects = $objects }
     $v = @{
         '$schema' = 'https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json'
         name = $vid
-        position = @{ x=$pos.X; y=$pos.Y; z=$pos.Z; height=$pos.H; width=$pos.W; tabOrder=$pos.Z }
-        visual = @{
-            visualType = $type
-            query = @{ queryState = $queryState }
-            drillFilterOtherVisuals = $true
-        }
+        position = @{ x=$np.X; y=$np.Y; z=$np.Z; height=$np.H; width=$np.W; tabOrder=$np.Z }
+        visual = $vis
     }
     @{ Id=$vid; Json=$v }
 }
@@ -594,14 +612,31 @@ function MeasureCardVisual($x,$y,$w,$h,$z,$table,$measure,$title) {
     $qs = @{ Data = @{ projections = @((Proj-Measure $table $measure)) } }
     New-Visual 'cardVisual' $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z}
 }
-function BarVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title,$horizontal=$true) {
+function BarVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title,$horizontal=$true,$color=$null) {
     $qs = @{ Category=@{ projections=@((Proj-Col $table $axisCol)) }; Y=@{ projections=@((Proj-Measure $measureTable $measure)) } }
     $type = if ($horizontal) { 'clusteredBarChart' } else { 'clusteredColumnChart' }
-    New-Visual $type $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z}
+    $c = if ($color) { $color } else { $script:TopicAccent }
+    New-Visual $type $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z} (Accent-Objects $c)
 }
-function LineVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title) {
+function LineVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title,$color=$null) {
     $qs = @{ Category=@{ projections=@((Proj-Col $table $axisCol)) }; Y=@{ projections=@((Proj-Measure $measureTable $measure)) } }
-    New-Visual 'lineChart' $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z}
+    $c = if ($color) { $color } else { $script:TopicAccent }
+    New-Visual 'lineChart' $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z} (Accent-Objects $c)
+}
+function AreaVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title,$color=$null) {
+    $qs = @{ Category=@{ projections=@((Proj-Col $table $axisCol)) }; Y=@{ projections=@((Proj-Measure $measureTable $measure)) } }
+    $c = if ($color) { $color } else { $script:TopicAccent }
+    New-Visual 'areaChart' $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z} (Accent-Objects $c)
+}
+function DonutVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title) {
+    # multi-slice donut: colours come from the theme dataColors palette (brand ramp)
+    $qs = @{ Category=@{ projections=@((Proj-Col $table $axisCol)) }; Y=@{ projections=@((Proj-Measure $measureTable $measure)) } }
+    New-Visual 'donutChart' $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z}
+}
+function TreemapVisual($x,$y,$w,$h,$z,$table,$axisCol,$measureTable,$measure,$title) {
+    # treemap roles: Group (category) + Values (measure); palette from theme
+    $qs = @{ Group=@{ projections=@((Proj-Col $table $axisCol)) }; Values=@{ projections=@((Proj-Measure $measureTable $measure)) } }
+    New-Visual 'treemap' $qs @{X=$x;Y=$y;W=$w;H=$h;Z=$z}
 }
 function MatrixVisual($x,$y,$w,$h,$z,$rowTable,$rowCol,$colTable,$colCol,$measureTable,$measure,$title) {
     $qs = @{
@@ -618,7 +653,7 @@ function SlicerVisual($x,$y,$w,$h,$z,$table,$field,$title) {
 
 function Write-Report($reportName, $pages) {
     $dir = Join-Path $Root "$reportName.Report"
-    New-Item -ItemType Directory -Force -Path (Join-Path $dir '.pbi'), (Join-Path $dir 'definition\pages'), (Join-Path $dir 'StaticResources\SharedResources\BaseThemes') | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $dir '.pbi'), (Join-Path $dir 'definition\pages'), (Join-Path $dir 'StaticResources\SharedResources\BaseThemes'), (Join-Path $dir 'StaticResources\RegisteredResources') | Out-Null
     Write-Utf8 (Join-Path $dir '.platform') (@{
         '$schema' = 'https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json'
         metadata = @{ type='Report'; displayName=$reportName }
@@ -629,38 +664,68 @@ function Write-Report($reportName, $pages) {
         version='4.0'
         datasetReference = @{ byPath = @{ path = "../$ModelName.SemanticModel" } }
     } | ConvertTo-Json -Depth 6)
+
+    # page ids first: each page gets its own branded background image
+    $pageMeta = @()
+    $pageNum = 0
+    foreach ($pg in $pages) {
+        $pageNum++
+        $pageId = 'pg{0:D2}{1}' -f $pageNum, ($pg.Id -replace '[^A-Za-z0-9]', '')
+        $pageMeta += @{ PageId = $pageId; Page = $pg }
+    }
+    $imgItems = @()
+    foreach ($pm in $pageMeta) {
+        $bgName = "bg-$($pm.PageId).png"
+        $src = Join-Path $BrandDir $bgName
+        if (-not (Test-Path $src)) { throw "missing brand background: $src (run node tools\build-brand-assets.mjs)" }
+        Copy-Item $src (Join-Path $dir "StaticResources\RegisteredResources\$bgName") -Force
+        # item name MUST include the extension and equal page.json's ItemName,
+        # otherwise Desktop silently ignores the page background image
+        $imgItems += @{ name = $bgName; path = $bgName; type = 'Image' }
+    }
+
     Write-Utf8 (Join-Path $dir 'definition\report.json') (@{
         '$schema' = 'https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json'
-        themeCollection = @{ baseTheme = @{ name='Fluent2-CY26SU12'; reportVersionAtImport=@{visual='2.16.0'; report='3.5.0'; page='2.4.0'}; type='SharedResources' } }
+        themeCollection = @{ baseTheme = @{ name='SunBuggyDusk'; reportVersionAtImport=@{visual='2.16.0'; report='3.5.0'; page='2.4.0'}; type='SharedResources' } }
         objects = @{ section = @(@{ properties = @{ verticalAlignment = @{ expr = @{ Literal = @{ Value = "'Top'" } } } } }) }
-        resourcePackages = @(@{ name='SharedResources'; type='SharedResources'; items=@(@{ name='Fluent2-CY26SU12'; path='BaseThemes/Fluent2-CY26SU12.json'; type='BaseTheme' }) })
+        resourcePackages = @(
+            @{ name='SharedResources'; type='SharedResources'; items=@(@{ name='SunBuggyDusk'; path='BaseThemes/SunBuggyDusk.json'; type='BaseTheme' }) },
+            @{ name='RegisteredResources'; type='RegisteredResources'; items=$imgItems }
+        )
         settings = @{ useStylableVisualContainerHeader=$true; exportDataMode='AllowSummarized'; defaultDrillFilterOtherVisuals=$true; allowChangeFilterTypes=$true; useEnhancedTooltips=$true; useDefaultAggregateDisplayName=$true }
     } | ConvertTo-Json -Depth 8)
     Write-Utf8 (Join-Path $dir 'definition\version.json') (@{
         '$schema'='https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json'; version='2.0.0'
     } | ConvertTo-Json)
-    Write-Utf8 (Join-Path $dir 'StaticResources\SharedResources\BaseThemes\Fluent2-CY26SU12.json') $ThemeJson
+    Write-Utf8 (Join-Path $dir 'StaticResources\SharedResources\BaseThemes\SunBuggyDusk.json') $BrandThemeJson
 
     $pageIds = @()
-    $pageNum = 0
-    foreach ($p in $pages) {
-        $pageNum++
-        $pageId = 'pg{0:D2}{1}' -f $pageNum, ($p.Id -replace '[^A-Za-z0-9]', '')
+    foreach ($pm in $pageMeta) {
+        $pageId = $pm.PageId; $pg = $pm.Page
         $pageIds += $pageId
+        $bgName = "bg-$pageId.png"
         $pdir = Join-Path $dir "definition\pages\$pageId"
         New-Item -ItemType Directory -Force -Path (Join-Path $pdir 'visuals') | Out-Null
         Write-Utf8 (Join-Path $pdir 'page.json') (@{
             '$schema'='https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json'
-            name=$pageId; displayName=$p.DisplayName; displayOption='FitToPage'; height=1080; width=1920
-        } | ConvertTo-Json -Depth 5)
+            name=$pageId; displayName=$pg.DisplayName; displayOption='FitToPage'; height=1080; width=1920
+            objects = @{ background = @(@{ properties = @{
+                image = @{ image = @{
+                    name = @{ expr = @{ Literal = @{ Value = "'$bgName'" } } }
+                    url  = @{ expr = @{ ResourcePackageItem = @{ PackageName='RegisteredResources'; PackageType=1; ItemName=$bgName } } }
+                    scaling = @{ expr = @{ Literal = @{ Value = "'Normal'" } } }
+                } }
+                transparency = @{ expr = @{ Literal = @{ Value = '0D' } } }
+            } }) }
+        } | ConvertTo-Json -Depth 12)
         $visNum = 0
-        foreach ($vis in $p.Visuals) {
+        foreach ($vis in $pg.Visuals) {
             $visNum++
             $vid = 'v{0:D2}Visual{1}' -f $visNum, ($vis.Id -replace '[^A-Za-z0-9]', '')
             $vis.Json.name = $vid
             Write-Utf8 (Join-Path $pdir "visuals\$vid\visual.json") ($vis.Json | ConvertTo-Json -Depth 12)
         }
-        Write-Host "  report $reportName page '$($p.DisplayName)' ($($p.Visuals.Count) visuals)"
+        Write-Host "  report $reportName page '$($pg.DisplayName)' ($($pg.Visuals.Count) visuals)"
     }
     Write-Utf8 (Join-Path $dir 'definition\pages\pages.json') (@{
         '$schema'='https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json'
@@ -672,6 +737,7 @@ $W = 1920; $H = 1080
 function Page($id, $name, $visuals) { @{ Id=$id; DisplayName=$name; Visuals=$visuals } }
 
 # --- Employee Tips ---
+$script:TopicAccent = '#FFD21F'   # Sun Yellow
 Write-Report 'employee-tips' @(
     (Page 'tips-overview' 'Overview' @(
         (MeasureCardVisual 40 40 280 170 0 'fact_tips' 'Total Tips USD' 'Total Tips USD'),
@@ -679,9 +745,9 @@ Write-Report 'employee-tips' @(
         (MeasureCardVisual 640 40 280 170 2 'fact_tips' 'Tips per Booking' 'Tips per Booking'),
         (MeasureCardVisual 940 40 280 170 3 'fact_tips' 'Tip Count' 'Tip Count'),
         (SlicerVisual 1240 40 300 170 4 'dim_date' 'Year' 'Year'),
-        (LineVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_tips' 'Total Tips USD' 'Tips by Month'),
+        (AreaVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_tips' 'Total Tips USD' 'Tips by Month'),
         (BarVisual 980 240 900 380 6 'dim_location' 'LocationName' 'fact_tips' 'Total Tips USD' 'Tips by Location'),
-        (BarVisual 40 650 900 380 7 'dim_role' 'RoleName' 'fact_tips' 'Total Tips USD' 'Tips by Role'),
+        (DonutVisual 40 650 900 380 7 'dim_role' 'RoleName' 'fact_tips' 'Total Tips USD' 'Tips by Role'),
         (MatrixVisual 980 650 900 380 8 'dim_location' 'LocationName' 'dim_date' 'Year' 'fact_tips' 'Total Tips USD' 'Tips: Location x Year')
     )),
     (Page 'tips-tours' 'Tours & Revenue' @(
@@ -691,7 +757,7 @@ Write-Report 'employee-tips' @(
         (SlicerVisual 1560 40 320 170 3 'dim_date' 'Year' 'Year')
     )),
     (Page 'tips-payment' 'Payment & Pooling' @(
-        (BarVisual 40 40 900 460 0 'dim_payment_method' 'PaymentMethodName' 'fact_tips' 'Total Tips USD' 'Tips by Payment Method'),
+        (DonutVisual 40 40 900 460 0 'dim_payment_method' 'PaymentMethodName' 'fact_tips' 'Total Tips USD' 'Tips by Payment Method'),
         (BarVisual 980 40 900 460 1 'dim_tip_source' 'TipSourceName' 'fact_tips' 'Total Tips USD' 'Tips by Source'),
         (MeasureCardVisual 40 540 440 170 2 'fact_tips' 'Direct Tips USD' 'Direct Tips USD'),
         (MeasureCardVisual 500 540 440 170 3 'fact_tips' 'Pooled Tips USD' 'Pooled Tips USD'),
@@ -701,6 +767,7 @@ Write-Report 'employee-tips' @(
 )
 
 # --- Repair Schedule ---
+$script:TopicAccent = '#FF8A1F'   # Blaze Orange
 Write-Report 'repair-schedule' @(
     (Page 'repair-overview' 'Overview' @(
         (MeasureCardVisual 40 40 280 170 0 'fact_work_orders' 'Work Orders' 'Work Orders'),
@@ -710,11 +777,11 @@ Write-Report 'repair-schedule' @(
         (SlicerVisual 1240 40 300 170 4 'dim_date' 'Year' 'Year'),
         (BarVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_work_orders' 'Work Orders' 'Work Orders by Month' $false),
         (BarVisual 980 240 900 380 6 'dim_work_type' 'WorkTypeName' 'fact_work_orders' 'Total Repair Cost USD' 'Cost by Work Type'),
-        (BarVisual 40 650 900 380 7 'dim_work_order_status' 'StatusName' 'fact_work_orders' 'Work Orders' 'Work Orders by Status'),
+        (DonutVisual 40 650 900 380 7 'dim_work_order_status' 'StatusName' 'fact_work_orders' 'Work Orders' 'Work Orders by Status'),
         (MatrixVisual 980 650 900 380 8 'dim_work_type' 'WorkTypeName' 'dim_priority' 'PriorityName' 'fact_work_orders' 'Work Orders' 'Work Orders: Type x Priority')
     )),
     (Page 'repair-reliability' 'Reliability' @(
-        (BarVisual 40 40 900 460 0 'dim_repair_category' 'RepairCategoryName' 'fact_work_orders' 'Work Orders' 'Work Orders by Category'),
+        (TreemapVisual 40 40 900 460 0 'dim_repair_category' 'RepairCategoryName' 'fact_work_orders' 'Work Orders' 'Work Orders by Category'),
         (BarVisual 980 40 900 460 1 'dim_failure_code' 'FailureCode' 'fact_work_orders' 'Work Orders' 'Top Failure Codes'),
         (MatrixVisual 40 540 1840 460 2 'dim_vehicle' 'VehicleCode' 'dim_date' 'YearMonth' 'fact_work_orders' 'Total Downtime Hours' 'Downtime Hours: Vehicle x Month'),
         (SlicerVisual 1560 40 320 170 3 'dim_date' 'Year' 'Year')
@@ -731,6 +798,7 @@ Write-Report 'repair-schedule' @(
 )
 
 # --- Parts Ordered ---
+$script:TopicAccent = '#2EC4B6'   # Cactus Teal
 Write-Report 'parts-ordered' @(
     (Page 'parts-overview' 'Overview' @(
         (MeasureCardVisual 40 40 280 170 0 'fact_po_lines' 'Total Ordered Value USD' 'Ordered Value USD'),
@@ -739,8 +807,8 @@ Write-Report 'parts-ordered' @(
         (MeasureCardVisual 940 40 280 170 3 'fact_po_lines' 'Purchase Orders' 'Purchase Orders'),
         (SlicerVisual 1240 40 300 170 4 'dim_date' 'Year' 'Year'),
         (LineVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_po_lines' 'Total Ordered Value USD' 'Ordered Value by Month'),
-        (BarVisual 980 240 900 380 6 'dim_part_category' 'CategoryName' 'fact_po_lines' 'Total Ordered Value USD' 'Spend by Category'),
-        (BarVisual 40 650 900 380 7 'dim_po_status' 'StatusName' 'fact_po_lines' 'Purchase Orders' 'POs by Status'),
+        (TreemapVisual 980 240 900 380 6 'dim_part_category' 'CategoryName' 'fact_po_lines' 'Total Ordered Value USD' 'Spend by Category'),
+        (DonutVisual 40 650 900 380 7 'dim_po_status' 'StatusName' 'fact_po_lines' 'Purchase Orders' 'POs by Status'),
         (BarVisual 980 650 900 380 8 'dim_purchase_order' 'OrderTypeName' 'fact_po_lines' 'Total Ordered Value USD' 'Value by Order Type')
     )),
     (Page 'parts-suppliers' 'Suppliers' @(
@@ -761,6 +829,7 @@ Write-Report 'parts-ordered' @(
 )
 
 # --- Vehicle Telematics ---
+$script:TopicAccent = '#4CC9F0'   # Dune Sky
 Write-Report 'vehicle-telematics' @(
     (Page 'telematics-overview' 'Overview' @(
         (MeasureCardVisual 40 40 280 170 0 'fact_trips' 'Trips' 'Trips'),
@@ -770,7 +839,7 @@ Write-Report 'vehicle-telematics' @(
         (SlicerVisual 1240 40 300 170 4 'dim_date' 'Year' 'Year'),
         (LineVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_trips' 'Trips' 'Trips by Month'),
         (LineVisual 980 240 900 380 6 'dim_date' 'YearMonth' 'fact_trips' 'Total Distance Km' 'Distance by Month'),
-        (BarVisual 40 650 900 380 7 'dim_trip_purpose' 'TripPurposeName' 'fact_trips' 'Trips' 'Trips by Purpose'),
+        (DonutVisual 40 650 900 380 7 'dim_trip_purpose' 'TripPurposeName' 'fact_trips' 'Trips' 'Trips by Purpose'),
         (BarVisual 980 650 900 380 8 'dim_weather_condition' 'WeatherConditionName' 'fact_trips' 'Avg Safety Score' 'Safety Score by Weather')
     )),
     (Page 'telematics-safety' 'Safety' @(
@@ -790,6 +859,7 @@ Write-Report 'vehicle-telematics' @(
 )
 
 # --- Employee Scheduling ---
+$script:TopicAccent = '#B79CFF'   # Dusk Violet
 Write-Report 'employee-scheduling' @(
     (Page 'scheduling-overview' 'Overview' @(
         (MeasureCardVisual 40 40 280 170 0 'fact_shifts' 'Actual Hours' 'Actual Hours'),
@@ -799,7 +869,7 @@ Write-Report 'employee-scheduling' @(
         (SlicerVisual 1240 40 300 170 4 'dim_date' 'Year' 'Year'),
         (LineVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_shifts' 'Actual Hours' 'Actual Hours by Month'),
         (BarVisual 980 240 900 380 6 'dim_role' 'RoleName' 'fact_shifts' 'Actual Hours' 'Hours by Role'),
-        (BarVisual 40 650 900 380 7 'dim_shift_status' 'StatusName' 'fact_shifts' 'Shifts Worked' 'Worked Shifts by Status'),
+        (DonutVisual 40 650 900 380 7 'dim_shift_status' 'StatusName' 'fact_shifts' 'Shifts Worked' 'Worked Shifts by Status'),
         (MatrixVisual 980 650 900 380 8 'dim_location' 'LocationName' 'dim_date' 'Year' 'fact_shifts' 'Actual Hours' 'Hours: Location x Year')
     )),
     (Page 'scheduling-overtime' 'Overtime & Cost' @(
@@ -818,6 +888,7 @@ Write-Report 'employee-scheduling' @(
 )
 
 # --- Executive Overview (cross-topic, same combined model) ---
+$script:TopicAccent = $null      # mixed: one brand colour per topic below
 Write-Report 'overview' @(
     (Page 'overview-home' 'Business at a Glance' @(
         (MeasureCardVisual 40 40 280 170 0 'fact_tips' 'Total Tips USD' 'Tips USD'),
@@ -825,10 +896,10 @@ Write-Report 'overview' @(
         (MeasureCardVisual 640 40 280 170 2 'fact_trips' 'Trips' 'Trips'),
         (MeasureCardVisual 940 40 280 170 3 'fact_shifts' 'Labor Cost USD' 'Labor Cost USD'),
         (MeasureCardVisual 1240 40 280 170 4 'fact_po_lines' 'Total Ordered Value USD' 'Parts Ordered USD'),
-        (LineVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_tips' 'Total Tips USD' 'Tips by Month'),
-        (LineVisual 980 240 900 380 6 'dim_date' 'YearMonth' 'fact_work_orders' 'Total Repair Cost USD' 'Repair Cost by Month'),
-        (LineVisual 40 650 900 380 7 'dim_date' 'YearMonth' 'fact_trips' 'Trips' 'Trips by Month'),
-        (LineVisual 980 650 900 380 8 'dim_date' 'YearMonth' 'fact_shifts' 'Actual Hours' 'Labor Hours by Month')
+        (AreaVisual 40 240 900 380 5 'dim_date' 'YearMonth' 'fact_tips' 'Total Tips USD' 'Tips by Month' '#FFD21F'),
+        (LineVisual 980 240 900 380 6 'dim_date' 'YearMonth' 'fact_work_orders' 'Total Repair Cost USD' 'Repair Cost by Month' '#FF8A1F'),
+        (LineVisual 40 650 900 380 7 'dim_date' 'YearMonth' 'fact_trips' 'Trips' 'Trips by Month' '#4CC9F0'),
+        (LineVisual 980 650 900 380 8 'dim_date' 'YearMonth' 'fact_shifts' 'Actual Hours' 'Labor Hours by Month' '#B79CFF')
     ))
 )
 

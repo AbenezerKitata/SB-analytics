@@ -1,11 +1,11 @@
 table dim_employee_shift_pattern
-	lineageTag: 75c4f4ed-68ab-48e4-9cb0-03218e51a493
+	lineageTag: c15edf5f-c5d2-43a7-bf1c-a0bf865026e4
 
 	column PatternID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: b5844ff0-2aeb-47f2-a58d-7b6cbda86ff4
+		lineageTag: 408f714b-7ed0-49b0-981a-dd73df438098
 		summarizeBy: count
 		sourceColumn: PatternID
 
@@ -14,7 +14,7 @@ table dim_employee_shift_pattern
 	column EmployeeID
 		dataType: int64
 		formatString: 0
-		lineageTag: ffe4fd86-daf3-4b12-8188-bb5678d3942d
+		lineageTag: 15d8564e-3d62-487e-9a62-eaee09164b02
 		summarizeBy: count
 		sourceColumn: EmployeeID
 
@@ -23,7 +23,7 @@ table dim_employee_shift_pattern
 	column MondayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 0474213b-0e9a-4726-b1ae-6237e154565e
+		lineageTag: 4bf17f00-53d2-4495-b5aa-d8eb34b726b1
 		summarizeBy: sum
 		sourceColumn: MondayFlag
 
@@ -32,7 +32,7 @@ table dim_employee_shift_pattern
 	column TuesdayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 848f2e0c-d075-4b79-8629-25e0660393aa
+		lineageTag: c3258331-fb65-40de-981e-c6ec752c1dcf
 		summarizeBy: sum
 		sourceColumn: TuesdayFlag
 
@@ -41,7 +41,7 @@ table dim_employee_shift_pattern
 	column WednesdayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 7347e6d9-8fff-4a16-afeb-3045332f2700
+		lineageTag: f8075eab-da29-47e0-b9c5-13ed894fcb2b
 		summarizeBy: sum
 		sourceColumn: WednesdayFlag
 
@@ -50,7 +50,7 @@ table dim_employee_shift_pattern
 	column ThursdayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 8d6fca14-a6f4-44a1-95a6-e6b822892799
+		lineageTag: 854745b2-146d-4ae6-a42f-1e211d91bdf3
 		summarizeBy: sum
 		sourceColumn: ThursdayFlag
 
@@ -59,7 +59,7 @@ table dim_employee_shift_pattern
 	column FridayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 21d115ec-ab91-45ea-8e6b-e30fee46e32a
+		lineageTag: 21bdc5e9-8989-4989-a8da-cb9f38b82881
 		summarizeBy: sum
 		sourceColumn: FridayFlag
 
@@ -68,7 +68,7 @@ table dim_employee_shift_pattern
 	column SaturdayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: cd916b9c-99f5-485e-96e5-4314e8841ba8
+		lineageTag: b87cc656-9714-4f56-b921-fa612f446fac
 		summarizeBy: sum
 		sourceColumn: SaturdayFlag
 
@@ -77,7 +77,7 @@ table dim_employee_shift_pattern
 	column SundayFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 4d3ea942-c5f8-469a-9062-91bed5d3e471
+		lineageTag: ae0f6982-94fb-47c9-8a06-3aa48205cd9d
 		summarizeBy: sum
 		sourceColumn: SundayFlag
 
@@ -86,7 +86,7 @@ table dim_employee_shift_pattern
 	column UsualShiftTypeID
 		dataType: int64
 		formatString: 0
-		lineageTag: fb03090c-225e-46dd-aa3e-614aa1857e4d
+		lineageTag: 3ca41388-a547-4fd4-84b0-8bfa9f564207
 		summarizeBy: count
 		sourceColumn: UsualShiftTypeID
 
@@ -95,7 +95,7 @@ table dim_employee_shift_pattern
 	column TargetHoursPerWeek
 		dataType: int64
 		formatString: 0
-		lineageTag: 5f5b7231-b842-4ffb-9964-2463c9ea7010
+		lineageTag: a768eb34-23f8-4d40-af83-fb974464e0e6
 		summarizeBy: sum
 		sourceColumn: TargetHoursPerWeek
 
@@ -103,7 +103,7 @@ table dim_employee_shift_pattern
 
 	column PatternNote
 		dataType: string
-		lineageTag: 49ebd751-a625-4c27-851a-7d1eb5b4ac88
+		lineageTag: f98eef6d-86f6-48d8-9e45-9a2bd3c2fb2c
 		summarizeBy: none
 		sourceColumn: PatternNote
 

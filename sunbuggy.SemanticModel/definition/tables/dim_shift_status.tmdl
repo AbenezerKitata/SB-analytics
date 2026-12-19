@@ -1,11 +1,11 @@
 table dim_shift_status
-	lineageTag: 95c0c6ae-80ff-45ab-87ba-d5e79cf0e601
+	lineageTag: d1223b93-7f5e-4e31-8066-44d2bfe2c46e
 
 	column StatusID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 6a89cdfe-049f-4870-9a8e-9b9556871328
+		lineageTag: 79ce9169-c49a-4e2c-a364-7fdf8f0c81cb
 		summarizeBy: count
 		sourceColumn: StatusID
 
@@ -13,7 +13,7 @@ table dim_shift_status
 
 	column StatusName
 		dataType: string
-		lineageTag: f088f0f8-0adc-4fc0-975e-c8dccab042b9
+		lineageTag: af59351b-8be4-456e-8bef-61ca1c5903ba
 		summarizeBy: none
 		sourceColumn: StatusName
 
@@ -22,7 +22,7 @@ table dim_shift_status
 	column IsWorkedFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 2f580eed-60e4-44b7-bd3e-2bde83353790
+		lineageTag: 5476b428-18fc-4d9d-b8ae-80334eacb550
 		summarizeBy: sum
 		sourceColumn: IsWorkedFlag
 
@@ -30,7 +30,7 @@ table dim_shift_status
 
 	column Description
 		dataType: string
-		lineageTag: bd519614-f05d-4f7c-ab63-1f4fb5b3ab79
+		lineageTag: fd0bbc0e-c323-4075-b515-1d62162b5de4
 		summarizeBy: none
 		sourceColumn: Description
 

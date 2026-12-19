@@ -1,11 +1,11 @@
 table dim_weather_condition
-	lineageTag: 81949975-1d0e-4ea4-96c0-00cbfb8ba9a1
+	lineageTag: 8e68ba3b-4b2b-49c3-a853-c05420a4f891
 
 	column WeatherConditionID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 09386c39-cf4a-43a2-a497-e3e7d30492c6
+		lineageTag: a0d3b3fb-9ade-48ea-80b0-d4ce3fe2dd74
 		summarizeBy: count
 		sourceColumn: WeatherConditionID
 
@@ -13,7 +13,7 @@ table dim_weather_condition
 
 	column WeatherConditionName
 		dataType: string
-		lineageTag: c9820626-4859-4606-ae02-c5f579fe3b1c
+		lineageTag: dcb4f52e-6264-4ace-8932-3666bc2bbadb
 		summarizeBy: none
 		sourceColumn: WeatherConditionName
 
@@ -21,7 +21,7 @@ table dim_weather_condition
 
 	column TempBiasC
 		dataType: double
-		lineageTag: 8b1fba05-ddec-4184-8140-a9ee7c26c6e5
+		lineageTag: 85e3974d-1303-4d82-ac69-83508846c58a
 		summarizeBy: sum
 		sourceColumn: TempBiasC
 
@@ -31,7 +31,7 @@ table dim_weather_condition
 
 	column Visibility
 		dataType: string
-		lineageTag: 3027d965-7f5c-4849-8617-bfe56ab35059
+		lineageTag: 329130c1-c2c6-49e8-bf06-bc962433db0a
 		summarizeBy: none
 		sourceColumn: Visibility
 
@@ -39,7 +39,7 @@ table dim_weather_condition
 
 	column WindImpact
 		dataType: string
-		lineageTag: a58ab47f-c597-4702-b29d-0588d5a17b5c
+		lineageTag: 50cce883-d847-49f3-b3c1-f3c8382a8657
 		summarizeBy: none
 		sourceColumn: WindImpact
 

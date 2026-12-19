@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 440,
+    "y": 579.6,
+    "z": 3,
+    "x": 500,
+    "tabOrder": 3,
+    "height": 156.9
+  },
+  "name": "v04Visual2f7031964bce5a8d",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_tips"
+                    }
+                  },
+                  "Property": "Pooled Tips USD"
+                }
+              },
+              "nativeQueryRef": "Pooled Tips USD",
+              "queryRef": "fact_tips.Pooled Tips USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

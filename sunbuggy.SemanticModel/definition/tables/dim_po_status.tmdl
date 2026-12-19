@@ -1,11 +1,11 @@
 table dim_po_status
-	lineageTag: a32e8625-8315-40de-8dac-f41c79fb8671
+	lineageTag: 56dfbc1b-7b24-4906-8132-8329b4c0013b
 
 	column StatusID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 5a9f1a3b-5e21-499b-a490-448ee5d56aed
+		lineageTag: 3aa53e58-1544-4e27-be46-016c265a4843
 		summarizeBy: count
 		sourceColumn: StatusID
 
@@ -13,7 +13,7 @@ table dim_po_status
 
 	column StatusName
 		dataType: string
-		lineageTag: 7018ded9-47b2-4f69-ad57-9d0dc3d40f4d
+		lineageTag: 8b73f540-960d-4903-a0d0-c053d3a31c37
 		summarizeBy: none
 		sourceColumn: StatusName
 
@@ -21,7 +21,7 @@ table dim_po_status
 
 	column Description
 		dataType: string
-		lineageTag: 836ee8d8-82c7-4de2-9301-df891c07bcf9
+		lineageTag: 1b65b2e5-f3ec-424e-9b5d-b3ffa3c95abe
 		summarizeBy: none
 		sourceColumn: Description
 

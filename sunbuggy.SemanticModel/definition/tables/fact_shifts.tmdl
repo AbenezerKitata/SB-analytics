@@ -1,51 +1,51 @@
 table fact_shifts
-	lineageTag: 27004df6-b57a-4d0e-a9d0-f81e79ce2922
+	lineageTag: 81cdf154-b811-4160-bc90-a389d114d010
 
 	measure 'Scheduled Hours' = SUM(fact_shifts[ScheduledHours])
 		formatString: #,##0
-		lineageTag: 6f0b2447-41b2-4b48-a179-fbbc41e1c4a6
+		lineageTag: f85604c0-ba31-4d1a-8522-1b5016e2d3ba
 
 	measure 'Actual Hours' = SUM(fact_shifts[ActualHours])
 		formatString: #,##0
-		lineageTag: 6c9bc34a-31e7-4b98-b428-96bac186993e
+		lineageTag: 70cc4e62-b784-4ec5-82e4-bea7710b17c2
 
 	measure 'Overtime Hours' = SUM(fact_shifts[OvertimeHours])
 		formatString: #,##0
-		lineageTag: 19e73b37-f85c-42f4-a389-1a8cf7c810e8
+		lineageTag: 2ce3340b-6a6c-43ed-93b8-054f49880618
 
 	measure 'Overtime Share %' = DIVIDE([Overtime Hours], [Actual Hours])
 		formatString: 0.0%
-		lineageTag: 5d8efd56-276c-422a-b1d1-8fc47bab2a49
+		lineageTag: 51210266-2698-4962-b996-1ebe5a26b831
 
 	measure 'Labor Cost USD' = SUM(fact_shifts[LaborCostUSD])
 		formatString: #,##0
-		lineageTag: 226faaa9-18e1-435d-bf44-d18c3876c677
+		lineageTag: 8a2f8bca-9cb9-4bd0-8e1c-0172ff014336
 
 	measure 'Blended Wage USD/hr' = DIVIDE([Labor Cost USD], [Actual Hours])
 		formatString: #,##0.00
-		lineageTag: 506f142e-dff6-453a-a77e-7e9d06f68033
+		lineageTag: 5ac3c4a4-5523-4606-834b-edcc604852ac
 
 	measure 'Shifts Worked' = CALCULATE(COUNTROWS(fact_shifts), fact_shifts[ActualHours] > 0)
 		formatString: #,##0
-		lineageTag: 35cc5e25-09a7-4e35-9da4-4f930658b81e
+		lineageTag: 58810890-92bb-4e33-91ca-551905bdb66c
 
 	measure 'Schedule Utilisation %' = DIVIDE([Actual Hours], [Scheduled Hours])
 		formatString: 0.0%
-		lineageTag: 188b6fe8-864b-44a8-8a30-78d7352898ac
+		lineageTag: a9122984-d8c3-42ca-82a9-c9a581cbbd1a
 
 	measure 'Absence Rate %' = DIVIDE(CALCULATE(COUNTROWS(fact_shifts), fact_shifts[StatusID] = 4) + CALCULATE(COUNTROWS(fact_shifts), fact_shifts[StatusID] = 5), COUNTROWS(fact_shifts))
 		formatString: 0.0%
-		lineageTag: 8d086831-526b-4062-a99a-4363fed8c984
+		lineageTag: 68f9b846-21e5-4447-8af5-98d44b8daca8
 
 	measure 'Avg Hours per Worked Shift' = DIVIDE([Actual Hours], [Shifts Worked])
 		formatString: 0.0
-		lineageTag: 61023d3d-d228-44cc-8a4e-f0288d36e469
+		lineageTag: 14fe0bde-867f-4f63-bb3a-9905a948ae1d
 
 	column ShiftID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: a42e1cce-6344-4a02-b549-966de8ff3a7e
+		lineageTag: c2744ddf-9a21-439f-9873-4aa152fe18e4
 		summarizeBy: count
 		sourceColumn: ShiftID
 
@@ -54,7 +54,7 @@ table fact_shifts
 	column EmployeeID
 		dataType: int64
 		formatString: 0
-		lineageTag: 455d6c68-348f-4514-adc5-50a524aaef23
+		lineageTag: 74bc5d09-b05e-4931-9515-3b17d4b4e34a
 		summarizeBy: count
 		sourceColumn: EmployeeID
 
@@ -63,7 +63,7 @@ table fact_shifts
 	column RoleID
 		dataType: int64
 		formatString: 0
-		lineageTag: a77b6544-dc1a-46f8-81bc-0aec00bc9c9a
+		lineageTag: c64cff51-61f1-4183-8d61-a74a9cc880ab
 		summarizeBy: count
 		sourceColumn: RoleID
 
@@ -72,7 +72,7 @@ table fact_shifts
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: f044f575-b1b1-4684-8c77-128e1e87d4ae
+		lineageTag: 5759af6b-e782-463b-bf49-19b784f2327f
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -81,7 +81,7 @@ table fact_shifts
 	column HomeLocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 63a5c9a9-2526-4e21-89e5-ac9affab9148
+		lineageTag: 1441d131-4a3f-4c22-b961-18255a7b05f3
 		summarizeBy: count
 		sourceColumn: HomeLocationID
 
@@ -90,7 +90,7 @@ table fact_shifts
 	column IsBorrowedLocationFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: fda6f596-9912-4114-81b8-2c801b604dad
+		lineageTag: e46c65bf-50ca-4cb0-b14d-c4bf3eacbce3
 		summarizeBy: sum
 		sourceColumn: IsBorrowedLocationFlag
 
@@ -99,7 +99,7 @@ table fact_shifts
 	column ShiftTypeID
 		dataType: int64
 		formatString: 0
-		lineageTag: 23fe084a-cad7-4e23-b995-e5e655bb474b
+		lineageTag: 0e400656-fce2-4229-8c6e-293b520d6fa9
 		summarizeBy: count
 		sourceColumn: ShiftTypeID
 
@@ -108,7 +108,7 @@ table fact_shifts
 	column StatusID
 		dataType: int64
 		formatString: 0
-		lineageTag: e4d0dd49-4fe5-48a1-8ef3-560cbafc7fb5
+		lineageTag: 4028619f-2cf8-4f3f-80af-decee0378730
 		summarizeBy: count
 		sourceColumn: StatusID
 
@@ -117,7 +117,7 @@ table fact_shifts
 	column DateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 22278850-731e-441a-a256-a8e038a47cc6
+		lineageTag: e4e8e650-80f5-4eb0-90f9-f8337cff8d81
 		summarizeBy: count
 		sourceColumn: DateID
 
@@ -126,7 +126,7 @@ table fact_shifts
 	column ScheduledStartTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: a4f23bda-2596-4cd2-b256-82c251dc5f2b
+		lineageTag: 4f7c343a-810f-41fc-8b67-b3085a1b8ad1
 		summarizeBy: none
 		sourceColumn: ScheduledStartTime
 
@@ -135,7 +135,7 @@ table fact_shifts
 	column ScheduledEndTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 7c8515ea-fafd-4c79-a53a-982831a554f5
+		lineageTag: fdebc3fe-097f-4598-b49e-77549be6cc0b
 		summarizeBy: none
 		sourceColumn: ScheduledEndTime
 
@@ -144,7 +144,7 @@ table fact_shifts
 	column ActualStartTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: bbac3cda-68b1-4d56-afb0-424a535492bd
+		lineageTag: 8e5784cd-a613-46be-bd47-885c7057757c
 		summarizeBy: none
 		sourceColumn: ActualStartTime
 
@@ -153,7 +153,7 @@ table fact_shifts
 	column ActualEndTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 263c9e5f-bf54-4c50-9db4-bc6c2b43d1f1
+		lineageTag: 324afdb4-1388-4833-8942-f072f8d1e0d1
 		summarizeBy: none
 		sourceColumn: ActualEndTime
 
@@ -161,7 +161,7 @@ table fact_shifts
 
 	column ScheduledHours
 		dataType: double
-		lineageTag: 2b6df064-1073-4eb8-8cfd-bd42279b1cd2
+		lineageTag: 05935d59-68bb-49a9-a3c6-c039037e7c72
 		summarizeBy: sum
 		sourceColumn: ScheduledHours
 
@@ -171,7 +171,7 @@ table fact_shifts
 
 	column ActualHours
 		dataType: double
-		lineageTag: 109d7fae-e253-4901-9113-6fa1f9154cd5
+		lineageTag: b5fb960c-9007-46ec-bf46-8dedc3b97caf
 		summarizeBy: sum
 		sourceColumn: ActualHours
 
@@ -181,7 +181,7 @@ table fact_shifts
 
 	column OvertimeHours
 		dataType: double
-		lineageTag: 9d0165ca-c6be-43f2-8066-656075bc6872
+		lineageTag: d2e87881-3d8e-4fbc-b91a-6b1be01e5fa7
 		summarizeBy: sum
 		sourceColumn: OvertimeHours
 
@@ -192,7 +192,7 @@ table fact_shifts
 	column IsOvertimeFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: bdc51396-a4a5-4163-aada-3881b6500a36
+		lineageTag: 398caa52-4992-43c4-b045-43243ccbf956
 		summarizeBy: sum
 		sourceColumn: IsOvertimeFlag
 
@@ -201,7 +201,7 @@ table fact_shifts
 	column LateMinutes
 		dataType: int64
 		formatString: 0
-		lineageTag: 94edc8c1-21af-4649-b71f-45be428ad54c
+		lineageTag: 2b056f19-b4c0-4bb2-a9e4-1d9c341cefeb
 		summarizeBy: sum
 		sourceColumn: LateMinutes
 
@@ -209,7 +209,7 @@ table fact_shifts
 
 	column LaborCostUSD
 		dataType: double
-		lineageTag: b9467c1a-dd02-4dfc-a269-807a19e8d707
+		lineageTag: fcad8238-41cb-4a4c-a81d-cd5c7934118a
 		summarizeBy: sum
 		sourceColumn: LaborCostUSD
 
@@ -220,7 +220,7 @@ table fact_shifts
 	column IsWeekendShift
 		dataType: int64
 		formatString: 0
-		lineageTag: 8d97cb83-9b57-4584-a5ed-70a5515fb231
+		lineageTag: 536d5c93-373f-49e0-bc5a-ef2d6d60b4ee
 		summarizeBy: sum
 		sourceColumn: IsWeekendShift
 
@@ -229,7 +229,7 @@ table fact_shifts
 	column IsHolidayShift
 		dataType: int64
 		formatString: 0
-		lineageTag: 2c86b140-0f28-4dae-82bc-09ba75b7e392
+		lineageTag: 6f49cbec-ed9e-4ff3-9887-bd051258a00d
 		summarizeBy: sum
 		sourceColumn: IsHolidayShift
 

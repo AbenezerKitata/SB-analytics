@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  681.2,
+                     "z":  8,
+                     "x":  980,
+                     "tabOrder":  8,
+                     "height":  350.8
+                 },
+    "name":  "v09Visual40d819ce63a257bf",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_tips"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Total Tips USD"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Total Tips USD",
+                                                                                           "queryRef":  "fact_tips.Total Tips USD"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_date"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Year"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "Year",
+                                                                                            "queryRef":  "dim_date.Year"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_location"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "LocationName"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "LocationName",
+                                                                                         "queryRef":  "dim_location.LocationName"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

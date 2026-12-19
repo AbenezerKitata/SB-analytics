@@ -1,51 +1,71 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
-  "themeCollection": {
-    "baseTheme": {
-      "name": "Fluent2-CY26SU12",
-      "reportVersionAtImport": {
-        "page": "2.4.0",
-        "visual": "2.16.0",
-        "report": "3.5.0"
-      },
-      "type": "SharedResources"
-    }
-  },
-  "objects": {
-    "section": [
-      {
-        "properties": {
-          "verticalAlignment": {
-            "expr": {
-              "Literal": {
-                "Value": "'Top'"
-              }
-            }
-          }
-        }
-      }
-    ]
-  },
-  "resourcePackages": [
-    {
-      "name": "SharedResources",
-      "type": "SharedResources",
-      "items": [
-        {
-          "name": "Fluent2-CY26SU12",
-          "path": "BaseThemes/Fluent2-CY26SU12.json",
-          "type": "BaseTheme"
-        }
-      ]
-    }
-  ],
-  "settings": {
-    "useStylableVisualContainerHeader": true,
-    "exportDataMode": "AllowSummarized",
-    "defaultDrillFilterOtherVisuals": true,
-    "allowChangeFilterTypes": true,
-    "useEnhancedTooltips": true,
-    "useDefaultAggregateDisplayName": true
-  },
-  "linguisticSchemaSyncVersion": 2
+    "settings":  {
+                     "useStylableVisualContainerHeader":  true,
+                     "defaultDrillFilterOtherVisuals":  true,
+                     "exportDataMode":  "AllowSummarized",
+                     "allowChangeFilterTypes":  true,
+                     "useDefaultAggregateDisplayName":  true,
+                     "useEnhancedTooltips":  true
+                 },
+    "objects":  {
+                    "section":  [
+                                    {
+                                        "properties":  {
+                                                           "verticalAlignment":  {
+                                                                                     "expr":  {
+                                                                                                  "Literal":  {
+                                                                                                                  "Value":  "\u0027Top\u0027"
+                                                                                                              }
+                                                                                              }
+                                                                                 }
+                                                       }
+                                    }
+                                ]
+                },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+    "themeCollection":  {
+                            "baseTheme":  {
+                                              "name":  "SunBuggyDusk",
+                                              "type":  "SharedResources",
+                                              "reportVersionAtImport":  {
+                                                                            "page":  "2.4.0",
+                                                                            "visual":  "2.16.0",
+                                                                            "report":  "3.5.0"
+                                                                        }
+                                          }
+                        },
+    "resourcePackages":  [
+                             {
+                                 "name":  "SharedResources",
+                                 "items":  [
+                                               {
+                                                   "path":  "BaseThemes/SunBuggyDusk.json",
+                                                   "name":  "SunBuggyDusk",
+                                                   "type":  "BaseTheme"
+                                               }
+                                           ],
+                                 "type":  "SharedResources"
+                             },
+                             {
+                                 "name":  "RegisteredResources",
+                                 "items":  [
+                                               {
+                                                   "path":  "bg-pg01tipsoverview.png",
+                                                   "name":  "bg-pg01tipsoverview.png",
+                                                   "type":  "Image"
+                                               },
+                                               {
+                                                   "path":  "bg-pg02tipstours.png",
+                                                   "name":  "bg-pg02tipstours.png",
+                                                   "type":  "Image"
+                                               },
+                                               {
+                                                   "path":  "bg-pg03tipspayment.png",
+                                                   "name":  "bg-pg03tipspayment.png",
+                                                   "type":  "Image"
+                                               }
+                                           ],
+                                 "type":  "RegisteredResources"
+                             }
+                         ]
 }

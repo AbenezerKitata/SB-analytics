@@ -1,11 +1,11 @@
 table dim_repair_category
-	lineageTag: e787f485-dc3d-4979-be74-8a2ff8697e9f
+	lineageTag: 5e5904e4-0f87-4186-a6c6-e7ab65a4ecad
 
 	column RepairCategoryID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: faad534e-8ce6-447c-88cb-0aae204d22b5
+		lineageTag: 4feb546d-e919-4232-852a-e2098c93d92b
 		summarizeBy: count
 		sourceColumn: RepairCategoryID
 
@@ -13,7 +13,7 @@ table dim_repair_category
 
 	column RepairCategoryName
 		dataType: string
-		lineageTag: c8e617fe-55b9-4da2-99d2-8875cd86b314
+		lineageTag: 9984569c-1256-4e34-ab65-c7549230e634
 		summarizeBy: none
 		sourceColumn: RepairCategoryName
 
@@ -21,7 +21,7 @@ table dim_repair_category
 
 	column Description
 		dataType: string
-		lineageTag: e1b9077c-17f6-42c3-8711-92d1e1838ae3
+		lineageTag: dcf87ed9-a2d7-459e-9fe6-e32fb5371796
 		summarizeBy: none
 		sourceColumn: Description
 

@@ -1,11 +1,11 @@
 table dim_part_category
-	lineageTag: 4120edb0-6b7d-4e2d-8af3-d4f9d79c2e8f
+	lineageTag: f3c857dd-260b-4634-88b5-3e1dd6c8c823
 
 	column CategoryID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: bda9a37d-b33d-4557-ba11-79ad6740def8
+		lineageTag: 67edf8e4-8102-4053-b03f-e8842e85acd6
 		summarizeBy: count
 		sourceColumn: CategoryID
 
@@ -13,7 +13,7 @@ table dim_part_category
 
 	column CategoryName
 		dataType: string
-		lineageTag: 97016d25-d460-4b15-886a-a4b19a4626b9
+		lineageTag: 7debca24-dd53-42cf-b9d7-1c7f6501b126
 		summarizeBy: none
 		sourceColumn: CategoryName
 
@@ -21,7 +21,7 @@ table dim_part_category
 
 	column Description
 		dataType: string
-		lineageTag: 8b1a3141-bd2d-4816-b241-dbf52e8cef13
+		lineageTag: 8bbb2e27-da5e-4384-b56d-153a3b36be73
 		summarizeBy: none
 		sourceColumn: Description
 

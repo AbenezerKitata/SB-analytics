@@ -1,7 +1,7 @@
 {
     "config":  {
                    "version":  "2.0",
-                   "logicalId":  "8c5f9db8-a84a-4ffb-a4ea-10155541f8fc"
+                   "logicalId":  "83950393-034b-40f5-a648-12d044c9ea62"
                },
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
     "metadata":  {

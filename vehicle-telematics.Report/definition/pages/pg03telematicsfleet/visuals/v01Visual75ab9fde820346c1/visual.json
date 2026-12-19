@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  1840,
+                     "y":  118,
+                     "z":  0,
+                     "x":  40,
+                     "tabOrder":  0,
+                     "height":  461.6
+                 },
+    "name":  "v01Visual75ab9fde820346c1",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_daily_vehicle_summary"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Avg Utilization %"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Avg Utilization %",
+                                                                                           "queryRef":  "fact_daily_vehicle_summary.Avg Utilization %"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_date"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "YearMonth"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "YearMonth",
+                                                                                            "queryRef":  "dim_date.YearMonth"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_vehicle"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "VehicleCode"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "VehicleCode",
+                                                                                         "queryRef":  "dim_vehicle.VehicleCode"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  579.6,
+                     "z":  3,
+                     "x":  980,
+                     "tabOrder":  3,
+                     "height":  424.7
+                 },
+    "name":  "v04Visual083a76b2549ce1df",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_daily_labor_summary"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Avg Daily Utilisation %"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Avg Daily Utilisation %",
+                                                                                           "queryRef":  "fact_daily_labor_summary.Avg Daily Utilisation %"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_date"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "YearMonth"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "YearMonth",
+                                                                                            "queryRef":  "dim_date.YearMonth"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_location"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "LocationName"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "LocationName",
+                                                                                         "queryRef":  "dim_location.LocationName"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

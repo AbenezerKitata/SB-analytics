@@ -1,11 +1,11 @@
 table dim_location
-	lineageTag: 6edae444-a26f-4534-89df-f4e7d369e5e0
+	lineageTag: 470bc665-46ed-47e1-89f4-1a9518b69a74
 
 	column LocationID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 31b3fcd3-e65f-4c8e-8a99-d8c37e66257d
+		lineageTag: 37fd97bf-0b41-4f09-a541-98fce045d8d1
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -13,7 +13,7 @@ table dim_location
 
 	column LocationCode
 		dataType: string
-		lineageTag: 8ac23584-56b1-441a-8bce-f6e39e917d6a
+		lineageTag: 90b00c87-64de-41c3-8e8b-a6625cbe2b4f
 		summarizeBy: none
 		sourceColumn: LocationCode
 
@@ -21,7 +21,7 @@ table dim_location
 
 	column LocationName
 		dataType: string
-		lineageTag: 00678967-e17f-4309-a7e1-7027e5ea376c
+		lineageTag: 33d55f09-a79c-432c-a9ef-f610ff64d0c7
 		summarizeBy: none
 		sourceColumn: LocationName
 
@@ -29,7 +29,7 @@ table dim_location
 
 	column City
 		dataType: string
-		lineageTag: 84e1f3ae-5fb3-40e6-b69d-ce788097968e
+		lineageTag: f6715c48-acc5-4c05-a9c5-27ec81f76994
 		summarizeBy: none
 		sourceColumn: City
 
@@ -37,7 +37,7 @@ table dim_location
 
 	column State
 		dataType: string
-		lineageTag: ad3f0220-636b-4cfa-99f4-652918023649
+		lineageTag: cee6edf8-15ad-46e7-96a8-0d4c9e699a82
 		summarizeBy: none
 		sourceColumn: State
 
@@ -45,7 +45,7 @@ table dim_location
 
 	column LocationType
 		dataType: string
-		lineageTag: 03365945-937b-49cc-a05e-c0cc9a4454ff
+		lineageTag: 05e01178-fbdc-4d4f-b8e2-bcc7990f03bc
 		summarizeBy: none
 		sourceColumn: LocationType
 
@@ -53,7 +53,7 @@ table dim_location
 
 	column OperatingSeason
 		dataType: string
-		lineageTag: fe3ec999-b060-4e9e-84f9-c3fba455e690
+		lineageTag: 94d17d47-c4fd-4600-94dc-081aed988c5e
 		summarizeBy: none
 		sourceColumn: OperatingSeason
 

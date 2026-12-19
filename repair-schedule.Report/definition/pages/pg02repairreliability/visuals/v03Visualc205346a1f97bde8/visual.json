@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  1840,
+                     "y":  579.6,
+                     "z":  2,
+                     "x":  40,
+                     "tabOrder":  2,
+                     "height":  424.7
+                 },
+    "name":  "v03Visualc205346a1f97bde8",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_work_orders"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Total Downtime Hours"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Total Downtime Hours",
+                                                                                           "queryRef":  "fact_work_orders.Total Downtime Hours"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_date"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "YearMonth"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "YearMonth",
+                                                                                            "queryRef":  "dim_date.YearMonth"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_vehicle"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "VehicleCode"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "VehicleCode",
+                                                                                         "queryRef":  "dim_vehicle.VehicleCode"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

@@ -1,43 +1,43 @@
 table fact_trips
-	lineageTag: b0c9ff5b-5e7d-4124-8183-2bb67d5b8b56
+	lineageTag: d512244a-05b3-4ad4-bbdc-fb68d9077ba5
 
 	measure Trips = COUNTROWS(fact_trips)
 		formatString: #,##0
-		lineageTag: 37fa62d4-e710-4171-bdbb-e21a0137e87c
+		lineageTag: 25f843b4-4e05-4ee4-8c9a-fcd9ba5567d0
 
 	measure 'Guest Trips' = CALCULATE(COUNTROWS(fact_trips), fact_trips[TripPurposeID] = 1)
 		formatString: #,##0
-		lineageTag: ae37cf99-3f87-43ec-99b0-8f4c0ccbb8b7
+		lineageTag: 1439386e-dd8a-49f7-9952-97b4759941b0
 
 	measure 'Total Distance Km' = SUM(fact_trips[DistanceKm])
 		formatString: #,##0
-		lineageTag: e4c4be28-b1e6-4700-850f-c3f087e34bde
+		lineageTag: 12fbde11-d48f-4e23-90ee-c0aecda27eb9
 
 	measure 'Avg Safety Score' = AVERAGE(fact_trips[SafetyScore])
 		formatString: 0.0
-		lineageTag: f12304ec-13da-4aec-bad8-47ec15eec846
+		lineageTag: f06cd04c-e851-4ba0-b40c-3dedbd1067a7
 
 	measure 'Harsh Events' = SUM(fact_trips[HarshBrakingCount]) + SUM(fact_trips[RapidAccelerationCount]) + SUM(fact_trips[SharpCorneringCount])
 		formatString: #,##0
-		lineageTag: e92bf9bf-dc05-4f87-ba8d-a804d6a40856
+		lineageTag: 63ae796e-110c-4e25-a1ec-0772ef395b38
 
 	measure 'Harsh Events per 100 km' = DIVIDE([Harsh Events], [Total Distance Km]) * 100
 		formatString: 0.00
-		lineageTag: 16b16558-7d52-4351-a594-36736cbba9f8
+		lineageTag: dbde0276-0173-4d49-a8a9-fe828d9a9597
 
 	measure 'Fuel per Trip L' = DIVIDE(SUM(fact_trips[FuelUsedLiters]), [Trips])
 		formatString: 0.0
-		lineageTag: 06f3532e-07ab-4e50-81ba-13a71140f957
+		lineageTag: b4d4f5de-6d27-4ba7-8da0-12ba584788da
 
 	measure 'DTCs Raised' = SUM(fact_trips[DTCCount])
 		formatString: #,##0
-		lineageTag: ac976b77-9dd0-4202-885f-2b5b6fe1475d
+		lineageTag: 343d3b90-5a1d-4371-b6ee-5341ae046cdb
 
 	column TripID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: cac47f44-e822-4354-ae23-3d5a7d303893
+		lineageTag: c9a56bc9-8ea5-4838-aad0-b50bf76f9c5f
 		summarizeBy: count
 		sourceColumn: TripID
 
@@ -45,7 +45,7 @@ table fact_trips
 
 	column TripNumber
 		dataType: string
-		lineageTag: 904e1316-07fd-4eb4-a24b-d1a0084170ac
+		lineageTag: 6cf117c1-fe42-4bad-9736-dc9d5eaee015
 		summarizeBy: none
 		sourceColumn: TripNumber
 
@@ -54,7 +54,7 @@ table fact_trips
 	column VehicleID
 		dataType: int64
 		formatString: 0
-		lineageTag: 3ed10280-a356-4b52-a185-a03cd90823d8
+		lineageTag: 24a519ec-e1c5-4b52-be7b-2c0ece368158
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -63,7 +63,7 @@ table fact_trips
 	column DriverEmployeeID
 		dataType: int64
 		formatString: 0
-		lineageTag: 1b0824f4-cecd-4501-853b-06f1bcffd7fa
+		lineageTag: 8a4ab308-19a5-4190-8c4e-20899d4445a9
 		summarizeBy: count
 		sourceColumn: DriverEmployeeID
 
@@ -72,7 +72,7 @@ table fact_trips
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: e877a742-e26e-481d-bcc9-9f885680dcf2
+		lineageTag: cc648370-c5eb-425c-8fa3-753601d111fa
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -81,7 +81,7 @@ table fact_trips
 	column TourID
 		dataType: int64
 		formatString: 0
-		lineageTag: 0a319e14-6874-4a2a-a13d-d29591d50d82
+		lineageTag: a0863c06-5778-4d1a-899e-3ddc17f161d0
 		summarizeBy: count
 		sourceColumn: TourID
 
@@ -90,7 +90,7 @@ table fact_trips
 	column TripPurposeID
 		dataType: int64
 		formatString: 0
-		lineageTag: 3cda22e9-12a4-495f-9748-14f06d5b4c0d
+		lineageTag: fa79763f-f0c0-4555-8870-19cb862260f9
 		summarizeBy: count
 		sourceColumn: TripPurposeID
 
@@ -99,7 +99,7 @@ table fact_trips
 	column PrimaryGeofenceZoneID
 		dataType: int64
 		formatString: 0
-		lineageTag: afc8f7e7-269a-42d6-bc29-70d2ff42b7bd
+		lineageTag: 6a754c2b-74d9-4891-9301-003cbe87a9b8
 		summarizeBy: count
 		sourceColumn: PrimaryGeofenceZoneID
 
@@ -108,7 +108,7 @@ table fact_trips
 	column TerrainID
 		dataType: int64
 		formatString: 0
-		lineageTag: 2f4edc4c-bcb7-4d76-9569-5e80e399a182
+		lineageTag: 1532614c-d0c0-4832-964e-e8fc48671c8f
 		summarizeBy: count
 		sourceColumn: TerrainID
 
@@ -117,7 +117,7 @@ table fact_trips
 	column WeatherConditionID
 		dataType: int64
 		formatString: 0
-		lineageTag: d0eff68b-6234-4a7b-bc6a-44f111c6c963
+		lineageTag: 547a2353-89cf-45c3-9df7-db3d52e69595
 		summarizeBy: count
 		sourceColumn: WeatherConditionID
 
@@ -126,7 +126,7 @@ table fact_trips
 	column StartDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 46cae0ab-1690-484c-8f01-5110f9a5bfd2
+		lineageTag: a97b4d00-4c37-4cc6-9506-a8f342032bf5
 		summarizeBy: count
 		sourceColumn: StartDateID
 
@@ -135,7 +135,7 @@ table fact_trips
 	column EndDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 6e4ea3bd-11e8-44e0-b47d-7b34dd0b2090
+		lineageTag: f4046230-40c5-4385-9c11-e286e8b250c8
 		summarizeBy: count
 		sourceColumn: EndDateID
 
@@ -144,7 +144,7 @@ table fact_trips
 	column StartDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: d981d7b1-84e8-46c0-8bda-ec78159eb900
+		lineageTag: 7fc8a615-4f78-4bf8-96c2-868d583a48dd
 		summarizeBy: none
 		sourceColumn: StartDateTime
 
@@ -153,7 +153,7 @@ table fact_trips
 	column EndDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: f24522c6-42de-4220-942e-92df52fb961a
+		lineageTag: fbb65b47-4ecd-460a-ac98-d4477e9c942c
 		summarizeBy: none
 		sourceColumn: EndDateTime
 
@@ -162,7 +162,7 @@ table fact_trips
 	column DurationMinutes
 		dataType: int64
 		formatString: 0
-		lineageTag: b8e67623-48a5-47b2-b02e-b95269032692
+		lineageTag: 4a6de5da-c924-4edd-9c59-16228736ee60
 		summarizeBy: sum
 		sourceColumn: DurationMinutes
 
@@ -170,7 +170,7 @@ table fact_trips
 
 	column DistanceKm
 		dataType: double
-		lineageTag: 54771111-b13b-4e35-80af-b65697dfdef1
+		lineageTag: a42b12de-0a96-49a8-abb6-56328f2d14b6
 		summarizeBy: sum
 		sourceColumn: DistanceKm
 
@@ -180,7 +180,7 @@ table fact_trips
 
 	column AvgSpeedKph
 		dataType: double
-		lineageTag: baf78b57-29d4-4b07-b769-3bf67922072d
+		lineageTag: 11238193-709b-468d-99ce-765d64aba68a
 		summarizeBy: sum
 		sourceColumn: AvgSpeedKph
 
@@ -190,7 +190,7 @@ table fact_trips
 
 	column MaxSpeedKph
 		dataType: double
-		lineageTag: 19b106d0-ab0b-4089-8e40-49ea926ae9f7
+		lineageTag: 9e3655d1-a005-47cf-ac00-b5265d457621
 		summarizeBy: sum
 		sourceColumn: MaxSpeedKph
 
@@ -200,7 +200,7 @@ table fact_trips
 
 	column SpeedLimitKph
 		dataType: double
-		lineageTag: 50748dd9-c1df-4baf-a082-72835295085c
+		lineageTag: 4576283f-22fd-43b1-9ba0-e5d8ff5f5f3a
 		summarizeBy: sum
 		sourceColumn: SpeedLimitKph
 
@@ -210,7 +210,7 @@ table fact_trips
 
 	column EngineHours
 		dataType: double
-		lineageTag: 195d88a4-c5c9-41ad-a09b-9612313752d3
+		lineageTag: ac27ce46-e1f7-42d7-925b-cc321b0a1aa7
 		summarizeBy: sum
 		sourceColumn: EngineHours
 
@@ -220,7 +220,7 @@ table fact_trips
 
 	column IdleMinutes
 		dataType: double
-		lineageTag: 4f6a5622-66e8-4e5e-8209-6265ab6b5c15
+		lineageTag: 99b9d76a-1de9-45a5-a031-73e60df2cbdf
 		summarizeBy: sum
 		sourceColumn: IdleMinutes
 
@@ -230,7 +230,7 @@ table fact_trips
 
 	column FuelUsedLiters
 		dataType: double
-		lineageTag: 76dd1ad6-e44c-4038-b78c-97d64f2d5f73
+		lineageTag: 13ab7e53-7fdd-49a9-aa62-0e36e108074b
 		summarizeBy: sum
 		sourceColumn: FuelUsedLiters
 
@@ -240,7 +240,7 @@ table fact_trips
 
 	column FuelLevelStartPct
 		dataType: double
-		lineageTag: f2858e59-67d4-43e1-9af1-877814d37290
+		lineageTag: abf94668-4dc5-4994-8686-d8fcc1337482
 		summarizeBy: sum
 		sourceColumn: FuelLevelStartPct
 
@@ -250,7 +250,7 @@ table fact_trips
 
 	column FuelLevelEndPct
 		dataType: double
-		lineageTag: 299936ff-5cf4-4a19-acce-ddfb2649f66e
+		lineageTag: 483c7d72-5c83-4ffb-b9fd-1af9d48158c2
 		summarizeBy: sum
 		sourceColumn: FuelLevelEndPct
 
@@ -260,7 +260,7 @@ table fact_trips
 
 	column BatteryVoltageStart
 		dataType: double
-		lineageTag: 83f21e27-ccda-4ffd-a6df-f029a47e121c
+		lineageTag: 155b3fbf-8c53-481d-84f5-a137717128a3
 		summarizeBy: sum
 		sourceColumn: BatteryVoltageStart
 
@@ -270,7 +270,7 @@ table fact_trips
 
 	column BatteryVoltageEnd
 		dataType: double
-		lineageTag: 71a72c70-135b-4a2f-9b6a-13089f87e885
+		lineageTag: 7ed2f41b-33cc-4a54-86db-ed8c997a54a7
 		summarizeBy: sum
 		sourceColumn: BatteryVoltageEnd
 
@@ -280,7 +280,7 @@ table fact_trips
 
 	column AmbientTempC
 		dataType: double
-		lineageTag: d3323868-7f7a-4894-89b8-3d1e37da30c5
+		lineageTag: 4e3d02b3-e38f-49e2-98b3-6c0e47c66330
 		summarizeBy: sum
 		sourceColumn: AmbientTempC
 
@@ -290,7 +290,7 @@ table fact_trips
 
 	column MaxEngineTempC
 		dataType: double
-		lineageTag: 9c6469a0-895d-40d7-bb8f-cb16c82dd41c
+		lineageTag: 9c596c62-dde9-49f0-985c-f039ad9d1263
 		summarizeBy: sum
 		sourceColumn: MaxEngineTempC
 
@@ -301,7 +301,7 @@ table fact_trips
 	column HarshBrakingCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 4affc3ed-eeff-4248-9d9d-bc62abdda84d
+		lineageTag: cfbc3abc-4f79-4256-b7dd-ae6dc3f9439c
 		summarizeBy: sum
 		sourceColumn: HarshBrakingCount
 
@@ -310,7 +310,7 @@ table fact_trips
 	column RapidAccelerationCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 471bfa03-4d56-4c82-8069-61234d6163a3
+		lineageTag: be101838-be40-4576-a1ac-0d0ec48e2b42
 		summarizeBy: sum
 		sourceColumn: RapidAccelerationCount
 
@@ -319,7 +319,7 @@ table fact_trips
 	column SharpCorneringCount
 		dataType: int64
 		formatString: 0
-		lineageTag: b809b5dd-f32f-4a8c-ab56-518338982d57
+		lineageTag: b4ff9110-b02a-463a-b96b-b4e9bb0e7e3b
 		summarizeBy: sum
 		sourceColumn: SharpCorneringCount
 
@@ -327,7 +327,7 @@ table fact_trips
 
 	column OverspeedMinutes
 		dataType: double
-		lineageTag: 5fdf261e-798c-4b6f-a4a5-0432b65895f4
+		lineageTag: 3c201959-4952-49e8-a494-d13f2c2dcf88
 		summarizeBy: sum
 		sourceColumn: OverspeedMinutes
 
@@ -338,7 +338,7 @@ table fact_trips
 	column GeofenceBreachCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 6f241401-cd83-4549-84a6-41cc662acd83
+		lineageTag: 925b6912-a9ea-416d-9bf8-fb0b8f6acdaa
 		summarizeBy: sum
 		sourceColumn: GeofenceBreachCount
 
@@ -347,7 +347,7 @@ table fact_trips
 	column DTCCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 9e1aa2d0-76cd-4a7e-b0f7-326803d91c18
+		lineageTag: 878caa21-a228-4f5e-9ae4-83d279871da8
 		summarizeBy: sum
 		sourceColumn: DTCCount
 
@@ -356,7 +356,7 @@ table fact_trips
 	column SafetyScore
 		dataType: int64
 		formatString: 0
-		lineageTag: a441d595-faf9-408e-946a-62529253b5e9
+		lineageTag: 39af1c64-307b-44b4-9051-a628ef3c5af2
 		summarizeBy: sum
 		sourceColumn: SafetyScore
 
@@ -365,7 +365,7 @@ table fact_trips
 	column GuestCount
 		dataType: int64
 		formatString: 0
-		lineageTag: ef6b5331-47ca-4573-bdbc-bd2752a023c5
+		lineageTag: 9863a7e2-cc3a-4399-8155-5f3297b10c88
 		summarizeBy: sum
 		sourceColumn: GuestCount
 
@@ -373,7 +373,7 @@ table fact_trips
 
 	column TripStatus
 		dataType: string
-		lineageTag: eba2c261-0fb3-478c-9d42-3c11d3bec7be
+		lineageTag: 5fef4906-e487-4a4d-9e1d-396eea846ff9
 		summarizeBy: none
 		sourceColumn: TripStatus
 
@@ -381,7 +381,7 @@ table fact_trips
 
 	column OdometerKmAtStart
 		dataType: double
-		lineageTag: c0a0b15f-2de3-4962-97c8-c2adbeb3c5fe
+		lineageTag: 484ac1a8-ea76-4338-af04-e5839b750582
 		summarizeBy: sum
 		sourceColumn: OdometerKmAtStart
 
@@ -391,7 +391,7 @@ table fact_trips
 
 	column OdometerKmAtEnd
 		dataType: double
-		lineageTag: 462cd6cb-9078-423d-902e-75268370f6f3
+		lineageTag: 46551692-ad04-406c-bbdf-5ee76aad8d10
 		summarizeBy: sum
 		sourceColumn: OdometerKmAtEnd
 

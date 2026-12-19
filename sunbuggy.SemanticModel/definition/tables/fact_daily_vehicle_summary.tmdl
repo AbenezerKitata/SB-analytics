@@ -1,19 +1,19 @@
 table fact_daily_vehicle_summary
-	lineageTag: ef36adc2-86a8-469a-9e57-4fd0c9bc6bc8
+	lineageTag: 1561b3b7-a5bf-4326-b4f4-24588cf28204
 
 	measure 'Avg Utilization %' = AVERAGE(fact_daily_vehicle_summary[UtilizationPct])
 		formatString: 0.0
-		lineageTag: 53e9e791-8104-43f1-af3b-4c922eb0116e
+		lineageTag: 1246822c-997e-4888-9ef6-b1fb1d8ec0ce
 
 	measure 'Vehicle Days' = COUNTROWS(fact_daily_vehicle_summary)
 		formatString: #,##0
-		lineageTag: a41778c0-77e3-4f80-899f-1248075a3e20
+		lineageTag: 7dd9cd9d-0008-481c-ad90-5665e5c0b1a2
 
 	column DailySummaryID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 8dfb8dc9-3e54-47af-b8fc-10de4ffa33f7
+		lineageTag: 4fb52770-82ee-4c32-a1ca-e59fd6009f22
 		summarizeBy: count
 		sourceColumn: DailySummaryID
 
@@ -22,7 +22,7 @@ table fact_daily_vehicle_summary
 	column VehicleID
 		dataType: int64
 		formatString: 0
-		lineageTag: 093c02cf-5323-4fe5-96dc-439da8c57d49
+		lineageTag: af390c67-da5c-43e2-8f53-0e028396aeff
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -31,7 +31,7 @@ table fact_daily_vehicle_summary
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 23eb6c52-0b93-4df7-81d9-5808c5c1f7a8
+		lineageTag: 343ed063-9237-4eb0-a2de-e05f0b499e81
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -40,7 +40,7 @@ table fact_daily_vehicle_summary
 	column DateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 907756a6-e886-4b27-80a3-07ec372a9556
+		lineageTag: e51a59ed-acf9-4737-ab56-830fe06751ab
 		summarizeBy: count
 		sourceColumn: DateID
 
@@ -49,7 +49,7 @@ table fact_daily_vehicle_summary
 	column TripCount
 		dataType: int64
 		formatString: 0
-		lineageTag: d71f5987-f327-4e66-b913-39c12ceccd7c
+		lineageTag: 7663ff02-a6d6-4fec-b717-fb8a789a677d
 		summarizeBy: sum
 		sourceColumn: TripCount
 
@@ -58,7 +58,7 @@ table fact_daily_vehicle_summary
 	column GuestTourCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 90e8ac70-98c3-4893-a540-49169a3aa00a
+		lineageTag: 2ee8218e-1688-430d-9b57-c4ecaf952d6d
 		summarizeBy: sum
 		sourceColumn: GuestTourCount
 
@@ -67,7 +67,7 @@ table fact_daily_vehicle_summary
 	column PrivateRentalCount
 		dataType: int64
 		formatString: 0
-		lineageTag: d59c9529-91d9-4859-86fc-6e68825a3565
+		lineageTag: 2f255c8d-6e95-48c9-9027-66f4f078d41a
 		summarizeBy: sum
 		sourceColumn: PrivateRentalCount
 
@@ -76,7 +76,7 @@ table fact_daily_vehicle_summary
 	column StaffTripCount
 		dataType: int64
 		formatString: 0
-		lineageTag: ba4c740d-3994-4951-81f6-0a23877005fa
+		lineageTag: 4e5b4a59-951c-4768-95ca-c49e848a0d79
 		summarizeBy: sum
 		sourceColumn: StaffTripCount
 
@@ -85,7 +85,7 @@ table fact_daily_vehicle_summary
 	column CompletedTripCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 958fbda9-efce-4c17-9649-fd6cb31809b5
+		lineageTag: 6e027ec2-fffa-4dd5-925c-77b9a326bbca
 		summarizeBy: sum
 		sourceColumn: CompletedTripCount
 
@@ -94,7 +94,7 @@ table fact_daily_vehicle_summary
 	column InterruptedTripCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 19d78ee0-ef4a-4d90-b5bd-342184529377
+		lineageTag: d72efb61-5d8a-406e-abe1-c1f8a1826d70
 		summarizeBy: sum
 		sourceColumn: InterruptedTripCount
 
@@ -102,7 +102,7 @@ table fact_daily_vehicle_summary
 
 	column TotalDistanceKm
 		dataType: double
-		lineageTag: 865eede9-871d-447c-a4bb-57cd35e001c1
+		lineageTag: 8d42dfaf-6b49-4335-bbc1-258fc99f3e59
 		summarizeBy: sum
 		sourceColumn: TotalDistanceKm
 
@@ -112,7 +112,7 @@ table fact_daily_vehicle_summary
 
 	column EngineHours
 		dataType: double
-		lineageTag: d4b63da6-0c90-4aa9-bc32-2297ecc80d15
+		lineageTag: 9c26718f-658d-4021-b5ca-cb99f7611eed
 		summarizeBy: sum
 		sourceColumn: EngineHours
 
@@ -122,7 +122,7 @@ table fact_daily_vehicle_summary
 
 	column IdleMinutes
 		dataType: double
-		lineageTag: a04a2702-095f-4f11-acaa-6a4e4829f234
+		lineageTag: 839da692-b898-4333-a27d-14a31c438059
 		summarizeBy: sum
 		sourceColumn: IdleMinutes
 
@@ -132,7 +132,7 @@ table fact_daily_vehicle_summary
 
 	column FuelUsedLiters
 		dataType: double
-		lineageTag: b0c69bcb-ee91-4807-a00b-2f474b5317c4
+		lineageTag: 67425fd6-4e67-4d40-88cc-f633ddd2b226
 		summarizeBy: sum
 		sourceColumn: FuelUsedLiters
 
@@ -142,7 +142,7 @@ table fact_daily_vehicle_summary
 
 	column MaxSpeedKph
 		dataType: double
-		lineageTag: 73891243-51f4-4581-91d1-61879a804214
+		lineageTag: c427d965-23fc-4ebb-ac74-1d3f63ad71a9
 		summarizeBy: sum
 		sourceColumn: MaxSpeedKph
 
@@ -153,7 +153,7 @@ table fact_daily_vehicle_summary
 	column HarshBrakingCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 24717e45-5234-4dad-b13e-44be7bd330ec
+		lineageTag: 9df028f1-2d50-4e8d-9fa2-3172fd08fa91
 		summarizeBy: sum
 		sourceColumn: HarshBrakingCount
 
@@ -162,7 +162,7 @@ table fact_daily_vehicle_summary
 	column RapidAccelerationCount
 		dataType: int64
 		formatString: 0
-		lineageTag: d31a54a0-cbe9-469f-a487-448a38fd841a
+		lineageTag: b76d62ee-4108-4090-9fc0-46ec26d77036
 		summarizeBy: sum
 		sourceColumn: RapidAccelerationCount
 
@@ -171,7 +171,7 @@ table fact_daily_vehicle_summary
 	column SharpCorneringCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 959ab187-fa13-4272-bb20-3c819e9c64a8
+		lineageTag: c4564a10-8863-47c7-a603-504edee0b8ba
 		summarizeBy: sum
 		sourceColumn: SharpCorneringCount
 
@@ -179,7 +179,7 @@ table fact_daily_vehicle_summary
 
 	column OverspeedMinutes
 		dataType: double
-		lineageTag: 8b2ffef8-4257-4d79-b818-65557f39e0e6
+		lineageTag: a1000ebd-cb0d-47cc-b328-a70347f21483
 		summarizeBy: sum
 		sourceColumn: OverspeedMinutes
 
@@ -190,7 +190,7 @@ table fact_daily_vehicle_summary
 	column GeofenceBreachCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 4d2cd296-f5b1-4736-9e1b-8a9aab5aed88
+		lineageTag: 1ad9bace-5726-4dde-9d0c-2c29f40d15d4
 		summarizeBy: sum
 		sourceColumn: GeofenceBreachCount
 
@@ -199,7 +199,7 @@ table fact_daily_vehicle_summary
 	column DTCCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 401ce7e2-6dcf-4d30-8ca7-1b61fe3fcbd9
+		lineageTag: f872cb53-7fba-4ecf-8d6e-b870208d5592
 		summarizeBy: sum
 		sourceColumn: DTCCount
 
@@ -207,7 +207,7 @@ table fact_daily_vehicle_summary
 
 	column AvgSafetyScore
 		dataType: double
-		lineageTag: 753a8be4-a890-4268-b801-23efe6b9a56e
+		lineageTag: 5ca6a8cc-8e4a-4f5b-a9ac-6a613ba54a61
 		summarizeBy: sum
 		sourceColumn: AvgSafetyScore
 
@@ -217,7 +217,7 @@ table fact_daily_vehicle_summary
 
 	column StartOdometerKm
 		dataType: double
-		lineageTag: c4b2af23-f3de-4c27-8720-6337f7b923aa
+		lineageTag: 0477e20c-0cbf-4cb2-898c-d39872474d4a
 		summarizeBy: sum
 		sourceColumn: StartOdometerKm
 
@@ -227,7 +227,7 @@ table fact_daily_vehicle_summary
 
 	column EndOdometerKm
 		dataType: double
-		lineageTag: fc32d48a-40fa-4cb9-8f97-cbe471a0e9d1
+		lineageTag: 861737e0-38c8-4472-a9ab-300c3a02d7ef
 		summarizeBy: sum
 		sourceColumn: EndOdometerKm
 
@@ -237,7 +237,7 @@ table fact_daily_vehicle_summary
 
 	column UtilizationPct
 		dataType: double
-		lineageTag: 6408a7ca-99f0-4df5-9050-a84690ed6259
+		lineageTag: 2b966d6e-9146-4649-aa30-005b5c42fa72
 		summarizeBy: sum
 		sourceColumn: UtilizationPct
 

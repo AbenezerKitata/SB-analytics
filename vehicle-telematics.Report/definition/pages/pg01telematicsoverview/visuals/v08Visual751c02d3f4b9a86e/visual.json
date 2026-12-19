@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  681.2,
+                     "z":  7,
+                     "x":  40,
+                     "tabOrder":  7,
+                     "height":  350.8
+                 },
+    "name":  "v08Visual751c02d3f4b9a86e",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_trip_purpose"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "TripPurposeName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "TripPurposeName",
+                                                                                             "queryRef":  "dim_trip_purpose.TripPurposeName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_trips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Trips"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Trips",
+                                                                                      "queryRef":  "fact_trips.Trips"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "donutChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

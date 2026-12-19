@@ -3,11 +3,11 @@
     Capture the 16 dashboard pages of the open sunbuggy.pbip (all-in-one report)
     into docs\screenshots\NN-slug.png for the README.
 .DESCRIPTION
-    Preconditions (done once by hand / earlier): the report panes (Filters,
-    Visualizations, Data) are collapsed so the 1920x1080 canvas fills the
-    window, scaled to FitToPage at ~49% inside the 1296x768 window at (-8,-8).
-    Each page is selected through UI Automation (SelectionItemPattern) and the
-    canvas region (150,170,940,520) is cropped out of the window screenshot.
+    Preconditions: Desktop window at (-8,-8) on the 1680x1050 screen, report
+    open at FitToPage 56% with the right-hand panes open (canvas visible from
+    x~56..1128, y~255..859). Each page is selected through UI Automation
+    (SelectionItemPattern) and the canvas region (56,255,1072,604) is cropped
+    out of the window screenshot.
 #>
 $ErrorActionPreference = 'Stop'
 . 'C:\Users\Donkey\projects\powerbi\tools\uia-dialog.ps1'
@@ -61,7 +61,7 @@ foreach ($pg in $pages) {
     Start-Sleep -Milliseconds 3800
     Save-PbiShot $raw | Out-Null
     $src = [System.Drawing.Image]::FromFile($raw)
-    $rect = New-Object System.Drawing.Rectangle 150, 170, 940, 520
+    $rect = New-Object System.Drawing.Rectangle 56, 255, 1072, 604
     $dst = Join-Path $docs ($slug + '.png')
     $bmp = New-Object System.Drawing.Bitmap $rect.Width, $rect.Height
     $g = [System.Drawing.Graphics]::FromImage($bmp)

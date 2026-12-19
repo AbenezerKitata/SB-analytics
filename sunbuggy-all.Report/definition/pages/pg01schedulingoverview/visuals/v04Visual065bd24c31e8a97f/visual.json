@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 280,
+    "y": 118,
+    "z": 3,
+    "x": 940,
+    "tabOrder": 3,
+    "height": 156.9
+  },
+  "name": "v04Visual065bd24c31e8a97f",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_shifts"
+                    }
+                  },
+                  "Property": "Absence Rate %"
+                }
+              },
+              "nativeQueryRef": "Absence Rate %",
+              "queryRef": "fact_shifts.Absence Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

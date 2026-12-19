@@ -1,11 +1,11 @@
 table dim_tip_source
-	lineageTag: 90733d0e-74c9-43ee-8d56-2b5707276f96
+	lineageTag: 254af3b9-fe23-4291-b00e-637b6049b048
 
 	column TipSourceID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 975f7b25-8f7d-4f0e-a961-3e4b3e60cdf5
+		lineageTag: dd292ecd-8fe0-4793-aaa0-9fd94e19f6a3
 		summarizeBy: count
 		sourceColumn: TipSourceID
 
@@ -13,7 +13,7 @@ table dim_tip_source
 
 	column TipSourceName
 		dataType: string
-		lineageTag: c62444ce-83c8-4892-99b1-e9575f75e0ef
+		lineageTag: 0e81c335-91be-42cd-85ac-6959ff7affcd
 		summarizeBy: none
 		sourceColumn: TipSourceName
 
@@ -22,7 +22,7 @@ table dim_tip_source
 	column IsPooledFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: cc820260-d51c-43b4-9d48-c9aa54649fc5
+		lineageTag: 06438f7d-812c-4b66-8c9e-5701f73dae36
 		summarizeBy: sum
 		sourceColumn: IsPooledFlag
 
@@ -30,7 +30,7 @@ table dim_tip_source
 
 	column Description
 		dataType: string
-		lineageTag: 62e185b9-201b-4ee1-9b9c-d95a557caf80
+		lineageTag: d642968a-28b6-4b67-b16e-3a2088ae6bac
 		summarizeBy: none
 		sourceColumn: Description
 

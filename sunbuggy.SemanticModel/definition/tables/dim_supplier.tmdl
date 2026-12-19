@@ -1,11 +1,11 @@
 table dim_supplier
-	lineageTag: e13c5c48-0bdb-4cb5-a2b7-6d73eba9377a
+	lineageTag: 4ed7a655-7974-4ef3-ab79-d02d802525d6
 
 	column SupplierID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: ed8e6bce-c148-44ee-9ff1-423b6eef33c9
+		lineageTag: f6ee45a5-05d1-4ff4-966c-76e1282001c4
 		summarizeBy: count
 		sourceColumn: SupplierID
 
@@ -13,7 +13,7 @@ table dim_supplier
 
 	column SupplierCode
 		dataType: string
-		lineageTag: 3b0772ea-0a05-44cc-a881-ed74f131e03e
+		lineageTag: a22c15ae-86b1-49b9-aa5a-fa8bfa771af0
 		summarizeBy: none
 		sourceColumn: SupplierCode
 
@@ -21,7 +21,7 @@ table dim_supplier
 
 	column SupplierName
 		dataType: string
-		lineageTag: 44d72fd4-8286-433a-86c0-f0be41f616fb
+		lineageTag: a6fcb102-c9ad-4111-bdae-d1d2d4c5f3be
 		summarizeBy: none
 		sourceColumn: SupplierName
 
@@ -29,7 +29,7 @@ table dim_supplier
 
 	column City
 		dataType: string
-		lineageTag: 3f9358c0-8e13-474b-b14c-34e5aa777f1f
+		lineageTag: c5befa26-91fd-46c8-9037-67fba6c08aed
 		summarizeBy: none
 		sourceColumn: City
 
@@ -37,7 +37,7 @@ table dim_supplier
 
 	column State
 		dataType: string
-		lineageTag: 98c5a233-9586-4765-b4f6-34296ec72167
+		lineageTag: 550c2cf1-d108-4d91-9519-b97b0ded4383
 		summarizeBy: none
 		sourceColumn: State
 
@@ -45,7 +45,7 @@ table dim_supplier
 
 	column SupplierSpecialty
 		dataType: string
-		lineageTag: 9e5628e7-393f-4c47-95ea-13a20d8f83b4
+		lineageTag: af17baeb-2714-414e-9009-a7e0f5867eaa
 		summarizeBy: none
 		sourceColumn: SupplierSpecialty
 
@@ -54,7 +54,7 @@ table dim_supplier
 	column BaseLeadDays
 		dataType: int64
 		formatString: 0
-		lineageTag: e1c93de0-b6eb-41de-aa7c-77e0c1af9cdd
+		lineageTag: 5fff0db2-50ef-429e-9aa5-e19caf5df382
 		summarizeBy: sum
 		sourceColumn: BaseLeadDays
 
@@ -62,7 +62,7 @@ table dim_supplier
 
 	column PaymentTerms
 		dataType: string
-		lineageTag: 915b0c17-ccee-4b80-be33-26f6df1426ee
+		lineageTag: b0b8d2d5-c21a-44ed-ad58-6672c99cd29d
 		summarizeBy: none
 		sourceColumn: PaymentTerms
 
@@ -71,7 +71,7 @@ table dim_supplier
 	column IsLocalFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 6ff74b93-8fa7-4905-bc63-dd3ff8f9cf14
+		lineageTag: 4aa43d5e-7a5b-468b-bab3-d32ea34dd7d0
 		summarizeBy: sum
 		sourceColumn: IsLocalFlag
 

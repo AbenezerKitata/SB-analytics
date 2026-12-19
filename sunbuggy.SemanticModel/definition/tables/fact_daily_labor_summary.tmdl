@@ -1,19 +1,19 @@
 table fact_daily_labor_summary
-	lineageTag: fbe2e18c-1aa6-49c5-9601-a949fb50c48d
+	lineageTag: 62b08e9c-7373-4268-b987-e2fa88e5fb7c
 
 	measure 'Location Days' = COUNTROWS(fact_daily_labor_summary)
 		formatString: #,##0
-		lineageTag: 5b65e36c-2419-4130-b400-f0709a442cf5
+		lineageTag: bb2aa9cc-bd07-411a-9c50-2d3e4df57bee
 
 	measure 'Avg Daily Utilisation %' = AVERAGE(fact_daily_labor_summary[UtilizationPct])
 		formatString: 0.0
-		lineageTag: ee922349-a5ce-40a5-b9b0-cbbd195bf2f4
+		lineageTag: 700508b6-66eb-4b4c-850d-fe9121c320ac
 
 	column DailyLaborID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 6f06f195-4f06-45fc-bfe3-ca629594f8a2
+		lineageTag: 46b96d17-eb13-4e47-8bfe-47a038873ead
 		summarizeBy: count
 		sourceColumn: DailyLaborID
 
@@ -22,7 +22,7 @@ table fact_daily_labor_summary
 	column DateID
 		dataType: int64
 		formatString: 0
-		lineageTag: f850f2c8-3102-48cd-9ad1-56ad0f4f7e0d
+		lineageTag: de31067b-e7f7-4fd0-9851-5ce5bb8e4e9e
 		summarizeBy: count
 		sourceColumn: DateID
 
@@ -31,7 +31,7 @@ table fact_daily_labor_summary
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 51d0cedd-86e6-4bc2-a2b2-fbbf93c4fdfe
+		lineageTag: 53568ea0-15b0-4d93-9a56-f94da80d104c
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -40,7 +40,7 @@ table fact_daily_labor_summary
 	column ScheduledShiftCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 3b118e8d-13b4-4c74-955d-08793e744a43
+		lineageTag: d3c62e95-0d7f-45e6-b8cc-42baf2e93f1e
 		summarizeBy: sum
 		sourceColumn: ScheduledShiftCount
 
@@ -49,7 +49,7 @@ table fact_daily_labor_summary
 	column ActualHeadcount
 		dataType: int64
 		formatString: 0
-		lineageTag: 3eecea04-7921-4a15-8b74-ce4b3307fa2c
+		lineageTag: 83b94c35-68b2-4f95-b456-adc20d00b8bd
 		summarizeBy: sum
 		sourceColumn: ActualHeadcount
 
@@ -57,7 +57,7 @@ table fact_daily_labor_summary
 
 	column ScheduledHours
 		dataType: double
-		lineageTag: a760082e-89a3-47a3-9182-c0f656534005
+		lineageTag: 7c7c23c1-6cea-459a-b524-c56244c901f0
 		summarizeBy: sum
 		sourceColumn: ScheduledHours
 
@@ -67,7 +67,7 @@ table fact_daily_labor_summary
 
 	column ActualHours
 		dataType: double
-		lineageTag: 16392b85-5da9-41f8-9f58-25bb5eed0ced
+		lineageTag: 662f3d2f-1709-488e-8bbc-c6ab00d52159
 		summarizeBy: sum
 		sourceColumn: ActualHours
 
@@ -77,7 +77,7 @@ table fact_daily_labor_summary
 
 	column OvertimeHours
 		dataType: double
-		lineageTag: 61277be6-03ad-4a63-bf2e-3aa3b44af037
+		lineageTag: e38d1c74-2d42-4e2b-9f4c-8d11c6ec1076
 		summarizeBy: sum
 		sourceColumn: OvertimeHours
 
@@ -88,7 +88,7 @@ table fact_daily_labor_summary
 	column OvertimeShiftCount
 		dataType: int64
 		formatString: 0
-		lineageTag: fb21c9ec-295e-4408-a129-d9930fbaba07
+		lineageTag: 63bf8ffb-aae2-46ac-97d6-fc524f452e82
 		summarizeBy: sum
 		sourceColumn: OvertimeShiftCount
 
@@ -97,7 +97,7 @@ table fact_daily_labor_summary
 	column AbsenceCount
 		dataType: int64
 		formatString: 0
-		lineageTag: f3c2952d-a4b9-422d-ad06-39094db1aa71
+		lineageTag: 893606dc-a74a-4b95-a65c-5d6dbf26841a
 		summarizeBy: sum
 		sourceColumn: AbsenceCount
 
@@ -106,7 +106,7 @@ table fact_daily_labor_summary
 	column PTOCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 03bf44a0-c119-4636-80e1-2eb138ef0b64
+		lineageTag: e1f68f86-bb63-4b09-ac6e-4dc920175400
 		summarizeBy: sum
 		sourceColumn: PTOCount
 
@@ -115,7 +115,7 @@ table fact_daily_labor_summary
 	column SentHomeCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 482e052a-8b09-4563-b68d-6a230b445f29
+		lineageTag: f3d1cc60-a966-4b90-b1ec-f07cc78fe098
 		summarizeBy: sum
 		sourceColumn: SentHomeCount
 
@@ -124,7 +124,7 @@ table fact_daily_labor_summary
 	column TrainingCount
 		dataType: int64
 		formatString: 0
-		lineageTag: b22fb13b-77c0-41f0-a2b6-4ec7df11f08e
+		lineageTag: b23679db-278d-48a7-b948-c6cee163335f
 		summarizeBy: sum
 		sourceColumn: TrainingCount
 
@@ -133,7 +133,7 @@ table fact_daily_labor_summary
 	column CancelledShiftCount
 		dataType: int64
 		formatString: 0
-		lineageTag: b460df49-c478-4b41-9d31-786c01d408e4
+		lineageTag: 17ad8166-33a3-41a8-b76f-4199dab7e6f2
 		summarizeBy: sum
 		sourceColumn: CancelledShiftCount
 
@@ -142,7 +142,7 @@ table fact_daily_labor_summary
 	column BorrowedShiftCount
 		dataType: int64
 		formatString: 0
-		lineageTag: 38790135-93eb-4927-9b79-01ace6732335
+		lineageTag: 134bde4d-4cd6-44cb-8ed6-234f13834dc1
 		summarizeBy: sum
 		sourceColumn: BorrowedShiftCount
 
@@ -150,7 +150,7 @@ table fact_daily_labor_summary
 
 	column LaborCostUSD
 		dataType: double
-		lineageTag: e1f37a66-27c6-41e1-9c3c-237168ce8695
+		lineageTag: 045e2915-0cf7-4645-ac3d-f79fc72660bd
 		summarizeBy: sum
 		sourceColumn: LaborCostUSD
 
@@ -160,7 +160,7 @@ table fact_daily_labor_summary
 
 	column AvgActualHoursPerWorkedShift
 		dataType: double
-		lineageTag: a37d41b9-d908-46e8-8124-1d4f6c7ffa7f
+		lineageTag: 0d268a25-3ae7-4f8e-8417-241db043dbd7
 		summarizeBy: sum
 		sourceColumn: AvgActualHoursPerWorkedShift
 
@@ -170,7 +170,7 @@ table fact_daily_labor_summary
 
 	column UtilizationPct
 		dataType: double
-		lineageTag: 63534cf5-1e19-42e1-af8d-0f74aebe7abb
+		lineageTag: 45fe6855-a55b-410b-a294-6e675e74a9bf
 		summarizeBy: sum
 		sourceColumn: UtilizationPct
 

@@ -25,7 +25,7 @@
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
     "themeCollection":  {
                             "baseTheme":  {
-                                              "name":  "Fluent2-CY26SU12",
+                                              "name":  "SunBuggyDusk",
                                               "type":  "SharedResources",
                                               "reportVersionAtImport":  {
                                                                             "page":  "2.4.0",
@@ -39,12 +39,33 @@
                                  "name":  "SharedResources",
                                  "items":  [
                                                {
-                                                   "path":  "BaseThemes/Fluent2-CY26SU12.json",
-                                                   "name":  "Fluent2-CY26SU12",
+                                                   "path":  "BaseThemes/SunBuggyDusk.json",
+                                                   "name":  "SunBuggyDusk",
                                                    "type":  "BaseTheme"
                                                }
                                            ],
                                  "type":  "SharedResources"
+                             },
+                             {
+                                 "name":  "RegisteredResources",
+                                 "items":  [
+                                               {
+                                                   "path":  "bg-pg01repairoverview.png",
+                                                   "name":  "bg-pg01repairoverview.png",
+                                                   "type":  "Image"
+                                               },
+                                               {
+                                                   "path":  "bg-pg02repairreliability.png",
+                                                   "name":  "bg-pg02repairreliability.png",
+                                                   "type":  "Image"
+                                               },
+                                               {
+                                                   "path":  "bg-pg03repairoperations.png",
+                                                   "name":  "bg-pg03repairoperations.png",
+                                                   "type":  "Image"
+                                               }
+                                           ],
+                                 "type":  "RegisteredResources"
                              }
                          ]
 }

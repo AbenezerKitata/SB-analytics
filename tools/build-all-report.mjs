@@ -52,6 +52,30 @@ cpSync(
   { recursive: true }
 );
 
+// ---- merge registered resources (branded page backgrounds) from every topic ----
+const regOut = join(out, 'StaticResources', 'RegisteredResources');
+mkdirSync(regOut, { recursive: true });
+for (const { report } of sources) {
+  const regSrc = join(root, `${report}.Report`, 'StaticResources', 'RegisteredResources');
+  if (!existsSync(regSrc)) continue;
+  for (const f of readdirSync(regSrc)) {
+    const dst = join(regOut, f);
+    if (!existsSync(dst)) cpSync(join(regSrc, f), dst);
+  }
+}
+// report.json: list every background image in the RegisteredResources package
+const repPath = join(out, 'definition', 'report.json');
+const rep = JSON.parse(readFileSync(repPath, 'utf8'));
+const imgItems = readdirSync(regOut).filter(f => f.startsWith('bg-')).sort()
+  .map(f => ({ name: f, path: f, type: 'Image' })); // name must equal ItemName incl. .png
+const basePkg = (rep.resourcePackages || []).find(p => p.name === 'SharedResources');
+rep.resourcePackages = [
+  ...(basePkg ? [basePkg] : []),
+  { name: 'RegisteredResources', type: 'RegisteredResources', items: imgItems },
+];
+wj(repPath, rep);
+console.log(`registered resources merged: ${imgItems.length} background images`);
+
 // ---- pages ----
 const pageOrder = [];
 const seen = new Set();

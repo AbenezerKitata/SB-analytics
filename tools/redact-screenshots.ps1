@@ -13,12 +13,12 @@ Add-Type -AssemblyName System.Drawing
 $dir = 'C:\Users\Donkey\projects\powerbi\docs\screenshots'
 
 # file -> list of rectangles covering the name labels only
-# (hashtables, not nested arrays — PowerShell flattens nested arrays)
+# (hashtables, not nested arrays Ã¢â‚¬â€ PowerShell flattens nested arrays)
 $targets = [ordered]@{
-  '07-repair-operations-cost.png'      = @(@{x=20;y=150;w=76;h=88})   # pivot row labels: FullName (5 technicians)
-  '12-telematics-safety.png'           = @(@{x=20;y=150;w=75;h=308})  # pivot row labels: FullName (driver roster)
-  '15-scheduling-overtime-cost.png'    = @(@{x=34;y=51;w=66;h=172})   # bar chart category labels: FullName (below the "by FullName" subtitle)
-  '16-scheduling-absence-coverage.png' = @(@{x=20;y=54;w=76;h=191})   # pivot row labels: FullName
+  '07-repair-operations-cost.png'      = @(@{x=24;y=212;w=86;h=104})   # pivot row labels: FullName (5 technicians)
+  '12-telematics-safety.png'           = @(@{x=20;y=212;w=88;h=322})  # pivot row labels: FullName (driver roster)
+  '15-scheduling-overtime-cost.png'    = @(@{x=40;y=111;w=72;h=178})   # bar chart category labels: FullName (below the "by FullName" subtitle)
+  '16-scheduling-absence-coverage.png' = @(@{x=24;y=106;w=86;h=190})   # pivot row labels: FullName
 }
 $block = 8   # mosaic cell size in pixels
 

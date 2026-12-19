@@ -11,6 +11,14 @@ Power BI semantic model, and presented as **16 dashboard pages** across six repo
 all defined as code in the open **PBIP** format (TMDL semantic model + PBIR report
 definitions), with no MCP server and no Power BI Service dependency.
 
+The dashboards are dressed in a custom **SunBuggy Dusk** brand theme: a midnight-desert
+charcoal canvas with sun-ray artwork, the **SunBuggy sun-and-buggy logo** in a branded
+header on every page, topic accent colours (sun yellow for Tips, blaze orange for
+Repair, cactus teal for Parts, dune sky for Telematics, dusk violet for Scheduling),
+dark rounded KPI cards with glowing yellow callouts, and hairline amber borders.
+Every page gets its own generated 1920×1080 background (logo, wordmark, topic + page
+title, accent sun-rays) registered as a report image resource.
+
 > **All data in this repository is synthetic**, generated deterministically by
 > `@faker-js/faker`. Nothing here is real SunBuggy data, and the project is not
 > affiliated with or endorsed by SunBuggy.
@@ -32,7 +40,10 @@ definitions), with no MCP server and no Power BI Service dependency.
 ## Dashboards
 
 All screenshots below are actual captures of the reports running in Power BI Desktop
-against the shared semantic model.
+against the shared semantic model. The visuals mix KPI cards, glowing area and line
+trends, ranked bar/column charts, **donut** splits, **treemap** breakdowns, pivot
+matrices and themed slicers — all driven by the SunBuggy Dusk theme and the branded
+page backgrounds.
 
 Every dashboard is available two ways:
 
@@ -65,9 +76,10 @@ direct tips, allocation by policy, and the role each employee played on the tour
 ![Tips Overview](docs/screenshots/02-tips-overview.png)
 
 The headline view: **$228,796.07** in tips, a **19.9%** average tip on ticket revenue,
-**$88.82** per booking and **2,576** tips in total. A monthly trend shows the strong
-spring/autumn peaks; horizontal bars rank locations (Nellis Dunes leads) and roles (tour
-guides earn most tips); the matrix breaks tips down by location × year.
+**$88.82** per booking and **2,576** tips in total. A glowing area trend shows the strong
+spring/autumn peaks; horizontal bars rank locations (Nellis Dunes leads), a donut splits
+tips by role (tour guides take the biggest slice) and the matrix breaks tips down by
+location × year.
 
 #### Tips · Tours & Revenue
 
@@ -81,10 +93,10 @@ percentage exposes which experiences guests tip most generously relative to pric
 
 ![Tips Payment and Pooling](docs/screenshots/04-tips-payment-pooling.png)
 
-How guests tip and how tips are shared: tips by payment method (card, cash, corporate
-account, mobile wallet) and by tip source (post-tour card gratuity, on-tour cash, pooled
-tips, group gratuity…). Cards contrast **Direct Tips** (226K) versus **Pooled Tips**
-(3K) and a monthly line tracks direct tips over time.
+How guests tip and how tips are shared: a donut splits tips by payment method (card,
+cash, corporate account, mobile wallet), ranked bars show tips by source (post-tour card
+gratuity, on-tour cash, pooled tips, group gratuity…). Cards contrast **Direct Tips**
+(226K) versus **Pooled Tips** (3K) and a monthly line tracks direct tips over time.
 
 ---
 
@@ -98,17 +110,17 @@ Vehicle maintenance and repair operations: **750 work orders** (597 completed) w
 ![Repair Overview](docs/screenshots/05-repair-overview.png)
 
 **750** work orders, **196K** repair cost, **25.6 h** MTTR and **15K** downtime hours.
-The column chart tracks monthly work-order volume; bars compare cost by work type
-(corrective repair dominates) and volume by status (completed, scheduled, in progress,
-awaiting parts, deferred); the matrix cross-tabs work type against priority.
+The orange column chart tracks monthly work-order volume; bars compare cost by work type
+(corrective repair dominates), a donut shows work-order status (completed, scheduled, in
+progress, awaiting parts, deferred) and the matrix cross-tabs work type against priority.
 
 #### Repair · Reliability
 
 ![Repair Reliability](docs/screenshots/06-repair-reliability.png)
 
-Where do failures come from? Work orders by repair category and by failure code, plus a
-vehicle × month matrix of downtime hours — showing which buggies spend the most time off
-the road and when.
+Where do failures come from? A colour-coded treemap of work orders by repair category,
+ranked bars by failure code, plus a vehicle × month matrix of downtime hours — showing
+which buggies spend the most time off the road and when.
 
 #### Repair · Operations & Cost
 
@@ -131,9 +143,9 @@ back to repair work orders.
 ![Parts Overview](docs/screenshots/08-parts-overview.png)
 
 **$146,498.56** ordered, **94.2%** fill rate, **4.5 day** average lead time,
-**541** purchase orders. A monthly line shows ordered value; bars break spend down by
-part category, PO count by status and spend by order type (stock replenishment,
-emergency rush, bulk consumption, work-order allocated).
+**541** purchase orders. A monthly line shows ordered value; a teal treemap breaks spend
+down by part category, a donut shows PO count by status and bars compare spend by order
+type (stock replenishment, emergency rush, bulk consumption, work-order allocated).
 
 #### Parts · Suppliers
 
@@ -164,8 +176,9 @@ IoT-style telemetry for 30 buggies: **4,587 trips**, **34,621 GPS pings**,
 ![Telematics Overview](docs/screenshots/11-telematics-overview.png)
 
 **5K** trips, **193K** km driven, **91.5** average safety score and **11.2%** average
-utilisation. Line charts show monthly trips and distance; bars compare trips by trip
-purpose (guest tours dominate) and average safety score by weather condition.
+utilisation. Line trends show monthly trips and distance; a donut breaks trips down by
+purpose (guest tours dominate) and bars compare average safety score by weather
+condition.
 
 #### Telematics · Safety
 
@@ -196,8 +209,9 @@ Workforce planning for 38 employees across 2023–2025: **18,122 shifts**
 ![Scheduling Overview](docs/screenshots/14-scheduling-overview.png)
 
 **133K** actual hours, **3M** labour cost, **4.0%** overtime share and **2.5%**
-absence rate. A monthly hours trend, hours by role, shifts worked by status (worked,
-training, PTO, sick, no-show, sent home, cancelled) and a location × year hours matrix.
+absence rate. A monthly hours trend, hours by role, a donut of shifts worked by status
+(worked, training, PTO, sick, no-show, sent home, cancelled) and a location × year hours
+matrix.
 
 #### Scheduling · Overtime & Cost
 
@@ -326,16 +340,26 @@ parts-ordered/                 faker.js generator + schema.md + README.md + data
 vehicle-telematics/            faker.js generator + schema.md + README.md + data/{csv,json}
 employee-scheduling/           faker.js generator + schema.md + README.md + data/{csv,json}
 
+assets/
+  sunbuggy-logo.svg            SunBuggy sun-and-buggy logo (vector source)
+  sunbuggy-logo.png            720px raster of the logo (generated)
+  brand/
+    SunBuggyDusk.json          Power BI theme: brand palette, dark cards, borders, text classes
+    bg-<pageId>.png            16 generated 1920x1080 branded page backgrounds
+
 docs/screenshots/              16 dashboard captures used in this README
 tools/
+  build-brand-assets.mjs       regenerate theme + logo PNG + 16 page backgrounds (needs sharp)
   build-sunbuggy-pbip.ps1      regenerate model + 6 topic reports from the CSVs
   build-all-report.mjs         re-assemble sunbuggy-all.Report from the topic reports
   validate-pbir-bindings.mjs   offline check: every field binding exists in TMDL
   verify-kpis.mjs              recompute headline KPIs straight from the CSVs
   capture-screenshots.ps1      re-capture docs/screenshots from the open report
+  redact-screenshots.ps1       mosaic employee names in 4 of the captures (run after capture)
   open-report.ps1              launch a .pbip, wait, report errors, screenshot
-  tour-pages.ps1               page through the open report via UI Automation
+  tour-brand.ps1               select pages in the open report & screenshot (UI Automation)
   uia-dialog.ps1               UI Automation helpers for Power BI Desktop
+  package.json                 dev dependency for the asset generator (sharp)
 ```
 
 ---
@@ -352,6 +376,8 @@ npm run generate     # rewrites data\csv\*.csv + data\json\*.json
 #    open sunbuggy.pbip → Home → Refresh → Schema and data → Save
 
 # 3. (only after changing report definitions) rebuild the PBIP artifacts
+cd tools; npm install; cd ..                     # first time only (sharp, for brand assets)
+node tools\build-brand-assets.mjs                # theme + logo PNG + 16 page backgrounds
 powershell -File tools\build-sunbuggy-pbip.ps1   # model + 6 topic reports
 node tools\build-all-report.mjs                  # 16-page combined report
 # then point sunbuggy.pbip at sunbuggy-all.Report (it already is)
@@ -370,8 +396,10 @@ business rule.
   node has the correct PBIR shape. Current status: **0 missing**.
 - `node tools/verify-kpis.mjs` — recomputes the headline KPIs from the raw CSVs; every
   number matches what the dashboards display.
-- `tools/tour-pages.ps1` — drives Power BI Desktop through all 16 pages via UI
-  Automation and confirms "Page N of 16".
+- `tools/tour-brand.ps1` — selects pages in the open report via UI Automation and
+  captures screenshots for design review.
+- `tools/capture-screenshots.ps1` + `tools/redact-screenshots.ps1` — recapture this
+  README's screenshots from the open report and mosaic employee names in four pages.
 
 ---
 
@@ -379,7 +407,8 @@ business rule.
 
 - **Data generation:** Node.js, [`@faker-js/faker`](https://fakerjs.dev/) (seeded, deterministic), CSV + JSON output
 - **Model:** Power BI Desktop 2.161 — TMDL semantic model (39 tables / 54 measures), import mode over local CSV
-- **Reports:** PBIR enhanced report format — 16 pages, 105 visuals (cards, line / bar / column charts, pivot matrices, slicers)
+- **Reports:** PBIR enhanced report format — 16 pages, 105 visuals (KPI cards, area & line trends, bar / column charts, donut charts, treemaps, pivot matrices, slicers)
+- **Branding:** custom SunBuggy Dusk theme (derived from the Desktop Fluent2 theme JSON) + the SunBuggy logo rendered with sharp into 16 generated page backgrounds
 - **Automation:** PowerShell + UI Automation for building, launching, screenshotting and validating the PBIP closed-loop
 
 ---

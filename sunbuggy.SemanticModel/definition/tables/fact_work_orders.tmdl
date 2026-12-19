@@ -1,55 +1,55 @@
 table fact_work_orders
-	lineageTag: a030a8ba-e83a-4541-8290-114b9128f5a4
+	lineageTag: b9d266de-c2e6-439a-8bc5-f07bab287201
 
 	measure 'Work Orders' = COUNTROWS(fact_work_orders)
 		formatString: #,##0
-		lineageTag: b27c1366-8413-4302-a0b4-907c5c3c5555
+		lineageTag: 32195a1f-92a8-4f7e-9e21-22cc016e9c1d
 
 	measure 'Completed Work Orders' = CALCULATE(COUNTROWS(fact_work_orders), fact_work_orders[StatusID] = 1)
 		formatString: #,##0
-		lineageTag: 2ff8e214-dd8a-4c46-b137-6bbff51b90e7
+		lineageTag: 3e8ddcff-608e-4a9b-8881-dfb5acca47f3
 
 	measure 'Total Repair Cost USD' = SUM(fact_work_orders[TotalCostUSD])
 		formatString: #,##0
-		lineageTag: 106086c7-52da-4083-85dd-8ca12f9bf0bb
+		lineageTag: 31a05fd1-5223-4e12-8652-d187664703ba
 
 	measure 'Total Labor Cost USD' = SUM(fact_work_orders[LaborCostUSD])
 		formatString: #,##0
-		lineageTag: c3e22b05-f185-497f-9023-3a880b2fb854
+		lineageTag: cfa688f4-d91f-43b8-83b2-53d8dd688581
 
 	measure 'Total Parts Cost USD' = SUM(fact_work_orders[PartsCostUSD])
 		formatString: #,##0
-		lineageTag: 929a94ed-562c-487d-8b7d-6e438f5b7fae
+		lineageTag: dc8f3995-dcfd-47c5-a789-f30b72e0ba95
 
 	measure 'Total Downtime Hours' = SUM(fact_work_orders[DowntimeHours])
 		formatString: #,##0
-		lineageTag: d80cbabd-190a-47d2-8be7-1fd11c9d0f6f
+		lineageTag: fb198121-bb76-49d3-b047-a72b76319970
 
 	measure 'Avg Labor Hours' = AVERAGE(fact_work_orders[ActualLaborHours])
 		formatString: 0.0
-		lineageTag: 029fa834-272b-426a-ad2a-457cef742fa7
+		lineageTag: 1dc21704-7c09-44e6-99a3-59d988a37faf
 
 	measure 'MTTR Hours' = DIVIDE([Total Downtime Hours], [Completed Work Orders])
 		formatString: 0.0
-		lineageTag: a472326c-9e78-4efc-9f14-375f08383997
+		lineageTag: f922448f-0906-4fa8-afe8-626846062707
 
 	measure 'Corrective Share' = DIVIDE(CALCULATE(COUNTROWS(fact_work_orders), fact_work_orders[WorkTypeID] = 1), COUNTROWS(fact_work_orders))
 		formatString: 0.0%
-		lineageTag: 36590c60-405b-4540-bbb5-ce23aea2de4b
+		lineageTag: 7cd8e2e4-b42c-4d3a-a8b9-061a07fbdc25
 
 	measure 'Parts Pending Backlog' = CALCULATE(COUNTROWS(fact_work_orders), fact_work_orders[StatusID] = 5)
 		formatString: #,##0
-		lineageTag: 617bcb4d-f3e5-47f4-8f3c-52248459eae0
+		lineageTag: f4bce1b8-7cc9-43c5-8932-44bbf8188989
 
 	measure 'Warranty Recovery USD' = CALCULATE([Total Repair Cost USD], fact_work_orders[WarrantyClaimFlag] = 1)
 		formatString: #,##0
-		lineageTag: 45328c0e-ebf9-4af9-9d22-013f78991801
+		lineageTag: f20f2140-212e-491b-896c-af7a326175fb
 
 	column WorkOrderID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: eed2dd7f-55cc-48ab-bdeb-3faddeb85092
+		lineageTag: 4426c117-3a28-4a9d-9a2d-b79e0e8b0109
 		summarizeBy: count
 		sourceColumn: WorkOrderID
 
@@ -57,7 +57,7 @@ table fact_work_orders
 
 	column WorkOrderNumber
 		dataType: string
-		lineageTag: b558e39d-77da-4a0f-bbf9-6ecf8b44807a
+		lineageTag: 06f32ab8-2d63-4a90-add1-8cd26546e11c
 		summarizeBy: none
 		sourceColumn: WorkOrderNumber
 
@@ -66,7 +66,7 @@ table fact_work_orders
 	column VehicleID
 		dataType: int64
 		formatString: 0
-		lineageTag: e3bae757-c6c4-49ba-8eb2-825ce61d07e5
+		lineageTag: b75f94e0-ec65-49e9-999c-8a6431cbbab9
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -75,7 +75,7 @@ table fact_work_orders
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 0c9133c1-68bc-4c8e-b56a-554c9a74322e
+		lineageTag: 2778737e-2241-49dc-8d4e-0d0569e96cbc
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -84,7 +84,7 @@ table fact_work_orders
 	column TechnicianID
 		dataType: int64
 		formatString: 0
-		lineageTag: 37073b50-8335-407d-a5ba-2083375e2054
+		lineageTag: be49f976-1904-4233-905d-9a98b2a48bd1
 		summarizeBy: count
 		sourceColumn: TechnicianID
 
@@ -93,7 +93,7 @@ table fact_work_orders
 	column WorkTypeID
 		dataType: int64
 		formatString: 0
-		lineageTag: 6d972c29-cf44-4515-9083-d63a88309256
+		lineageTag: e03b57af-0015-4fa7-b8b4-39545bee4cab
 		summarizeBy: count
 		sourceColumn: WorkTypeID
 
@@ -102,7 +102,7 @@ table fact_work_orders
 	column PriorityID
 		dataType: int64
 		formatString: 0
-		lineageTag: 325cbdd5-311d-40cb-851b-89b128c8267c
+		lineageTag: 78c775e4-b489-4968-a7af-953f5249c4a6
 		summarizeBy: count
 		sourceColumn: PriorityID
 
@@ -111,7 +111,7 @@ table fact_work_orders
 	column RepairCategoryID
 		dataType: int64
 		formatString: 0
-		lineageTag: 8bd68da6-ed4e-443d-ab4e-c87e0b2b1fda
+		lineageTag: 0af3703b-3471-45b6-b346-672ab317ac89
 		summarizeBy: count
 		sourceColumn: RepairCategoryID
 
@@ -120,7 +120,7 @@ table fact_work_orders
 	column FailureCodeID
 		dataType: int64
 		formatString: 0
-		lineageTag: bd96f833-6429-4f39-8759-bb44dfd1a408
+		lineageTag: 377738ba-e2f8-4282-8047-a78e91379b3c
 		summarizeBy: count
 		sourceColumn: FailureCodeID
 
@@ -129,7 +129,7 @@ table fact_work_orders
 	column StatusID
 		dataType: int64
 		formatString: 0
-		lineageTag: a8803f54-8633-48ad-b2b9-4613a76c964b
+		lineageTag: f6721402-f536-48fa-8aa2-b2f379a49d0c
 		summarizeBy: count
 		sourceColumn: StatusID
 
@@ -138,7 +138,7 @@ table fact_work_orders
 	column ShiftID
 		dataType: int64
 		formatString: 0
-		lineageTag: 7497bd9d-f6ce-42b9-ad95-66ee4a1f70df
+		lineageTag: 3a39bf54-bda0-4855-abf5-5b6db19490e9
 		summarizeBy: count
 		sourceColumn: ShiftID
 
@@ -147,7 +147,7 @@ table fact_work_orders
 	column ReportedDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: d674530a-e843-456f-9db2-c78414e6d484
+		lineageTag: 5f549148-59c2-44b5-9283-a11808422d36
 		summarizeBy: count
 		sourceColumn: ReportedDateID
 
@@ -156,7 +156,7 @@ table fact_work_orders
 	column StartDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 4eca7be5-e2da-4f69-a014-bf57f8184c63
+		lineageTag: 6e77fff2-f53b-4870-bfcf-0c24770d230f
 		summarizeBy: count
 		sourceColumn: StartDateID
 
@@ -165,7 +165,7 @@ table fact_work_orders
 	column CompletionDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: a84aa935-9f04-40a7-8d37-1657df3a95d4
+		lineageTag: bc2c2d56-1ade-4a37-ab35-a32be9992606
 		summarizeBy: count
 		sourceColumn: CompletionDateID
 
@@ -174,7 +174,7 @@ table fact_work_orders
 	column ReportedDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: c1204a18-3027-4f82-9a28-29d8fbea0803
+		lineageTag: 576db718-9bd9-4448-88ed-4350baba3007
 		summarizeBy: none
 		sourceColumn: ReportedDateTime
 
@@ -183,7 +183,7 @@ table fact_work_orders
 	column StartDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 9f40a687-b911-4cbb-a621-f498a16eefe9
+		lineageTag: 775a1d0d-725b-40f8-9069-bd662b0ef64e
 		summarizeBy: none
 		sourceColumn: StartDateTime
 
@@ -192,7 +192,7 @@ table fact_work_orders
 	column CompletionDateTime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 67fbe19b-7465-4f81-8d66-e14d67cbe45e
+		lineageTag: 962fb5bf-a487-402b-a258-85848c817ca8
 		summarizeBy: none
 		sourceColumn: CompletionDateTime
 
@@ -200,7 +200,7 @@ table fact_work_orders
 
 	column ScheduledHours
 		dataType: double
-		lineageTag: cc1231b5-faac-421c-ad63-72e1bb6b375d
+		lineageTag: f847d9ec-cd46-4c25-b893-197ff9e7574a
 		summarizeBy: sum
 		sourceColumn: ScheduledHours
 
@@ -210,7 +210,7 @@ table fact_work_orders
 
 	column ActualLaborHours
 		dataType: double
-		lineageTag: beec5490-3d22-420d-a8c7-f8fbcb1e7b3e
+		lineageTag: 2f3e363b-6bd7-4483-8627-e78b0abe86e1
 		summarizeBy: sum
 		sourceColumn: ActualLaborHours
 
@@ -220,7 +220,7 @@ table fact_work_orders
 
 	column LaborCostUSD
 		dataType: double
-		lineageTag: 72c50394-aa49-4172-ab32-efc2284e1cc7
+		lineageTag: d5dc2a42-c5c6-4c6d-b925-53647bc7c72f
 		summarizeBy: sum
 		sourceColumn: LaborCostUSD
 
@@ -230,7 +230,7 @@ table fact_work_orders
 
 	column DowntimeHours
 		dataType: double
-		lineageTag: ba68ce8a-7efa-41c7-921f-15f01a9e52d7
+		lineageTag: dd8fe7c3-17bf-4275-b0aa-cac0562fed1f
 		summarizeBy: sum
 		sourceColumn: DowntimeHours
 
@@ -240,7 +240,7 @@ table fact_work_orders
 
 	column PartsCostUSD
 		dataType: double
-		lineageTag: 21779f53-fcdc-4948-8f61-7ea9238708f2
+		lineageTag: 4c53313d-2502-423a-99a0-9096007b69ea
 		summarizeBy: sum
 		sourceColumn: PartsCostUSD
 
@@ -250,7 +250,7 @@ table fact_work_orders
 
 	column TotalCostUSD
 		dataType: double
-		lineageTag: 68dd818d-aac9-49c2-a91f-6602380eeb05
+		lineageTag: ce25a42f-adda-475f-8145-2ae58ec65b41
 		summarizeBy: sum
 		sourceColumn: TotalCostUSD
 
@@ -260,7 +260,7 @@ table fact_work_orders
 
 	column OdometerHoursAtStart
 		dataType: double
-		lineageTag: 01591b39-aafb-4e7a-83b9-a549b151ce35
+		lineageTag: 9dae21d6-bef6-4caf-b24e-77818054299f
 		summarizeBy: sum
 		sourceColumn: OdometerHoursAtStart
 
@@ -271,7 +271,7 @@ table fact_work_orders
 	column WarrantyClaimFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: e8cb99c9-d281-4ddf-9c06-2158c81d854c
+		lineageTag: 98cd5e9d-f2fb-425a-b448-e831596091d1
 		summarizeBy: sum
 		sourceColumn: WarrantyClaimFlag
 
@@ -280,7 +280,7 @@ table fact_work_orders
 	column CustomerImpactFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 95c0f26a-3929-46e1-a2c4-81b7090876d6
+		lineageTag: f0fde304-bf5d-4129-b3b4-d373d16377ee
 		summarizeBy: sum
 		sourceColumn: CustomerImpactFlag
 
@@ -288,7 +288,7 @@ table fact_work_orders
 
 	column RootCause
 		dataType: string
-		lineageTag: 1f3cc76d-64d0-4782-a158-0ecffb80d796
+		lineageTag: 52d40e78-de7e-4fab-a000-a60a9952655c
 		summarizeBy: none
 		sourceColumn: RootCause
 
@@ -296,7 +296,7 @@ table fact_work_orders
 
 	column ResolutionNotes
 		dataType: string
-		lineageTag: 25b11cbb-93c2-4128-a210-edb5c8071328
+		lineageTag: ccdeb1e4-cf5c-48c2-9870-9ed95e2d3d64
 		summarizeBy: none
 		sourceColumn: ResolutionNotes
 
@@ -304,7 +304,7 @@ table fact_work_orders
 
 	column SourceSystem
 		dataType: string
-		lineageTag: f62708fa-1fa2-49c6-b02c-e5de9a44dad8
+		lineageTag: e281393d-c0ed-45f0-bef2-23889bb7bdbb
 		summarizeBy: none
 		sourceColumn: SourceSystem
 

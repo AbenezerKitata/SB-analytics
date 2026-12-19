@@ -1,11 +1,11 @@
 table dim_driver
-	lineageTag: 8191d610-ebe0-4450-bd0b-74ecbf73b771
+	lineageTag: 03cee916-e4ac-4b60-998d-87617c11878a
 
 	column DriverEmployeeID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: f6c69a99-13cd-4e39-ba55-cf7eb808ef1d
+		lineageTag: 999add2b-490f-4d78-ae5a-65c030ba590e
 		summarizeBy: count
 		sourceColumn: DriverEmployeeID
 
@@ -13,7 +13,7 @@ table dim_driver
 
 	column EmployeeCode
 		dataType: string
-		lineageTag: 3b5ecde5-a81c-44c0-b62c-2af2b3020d63
+		lineageTag: 6b05db5d-98e6-4ca1-bc75-fa8b827d1a05
 		summarizeBy: none
 		sourceColumn: EmployeeCode
 
@@ -21,7 +21,7 @@ table dim_driver
 
 	column FullName
 		dataType: string
-		lineageTag: b2c030c0-4d21-4993-932b-304cc0b8c97c
+		lineageTag: 996e2d51-6527-4740-ba27-4eda083c0832
 		summarizeBy: none
 		sourceColumn: FullName
 
@@ -30,7 +30,7 @@ table dim_driver
 	column RoleID
 		dataType: int64
 		formatString: 0
-		lineageTag: d4197530-9ab1-428c-80e7-10aba602be7b
+		lineageTag: 629e23cc-dff3-4548-a0e4-c04952c0ba10
 		summarizeBy: count
 		sourceColumn: RoleID
 
@@ -39,7 +39,7 @@ table dim_driver
 	column HomeLocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: e42d843c-8f9d-4f27-bfe6-65486014666b
+		lineageTag: 9077b832-2b3d-40fb-9d43-418416db6182
 		summarizeBy: count
 		sourceColumn: HomeLocationID
 
@@ -48,7 +48,7 @@ table dim_driver
 	column HireDate
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 72951870-b635-44db-b4d4-ac7c18ba799f
+		lineageTag: 66c99669-0136-45a2-9790-0136ee1ce5b2
 		summarizeBy: none
 		sourceColumn: HireDate
 
@@ -57,7 +57,7 @@ table dim_driver
 	column TerminationDate
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 082cf848-f033-4885-bea8-d1fa0f58166b
+		lineageTag: 07a08400-66a7-4588-ad06-7c1d34de29b0
 		summarizeBy: none
 		sourceColumn: TerminationDate
 
@@ -65,7 +65,7 @@ table dim_driver
 
 	column EmploymentType
 		dataType: string
-		lineageTag: 8c1078c9-dbcf-4099-be2f-9b586224cd09
+		lineageTag: ad7d7dc3-bf9d-4054-8977-6c027211738c
 		summarizeBy: none
 		sourceColumn: EmploymentType
 
@@ -73,7 +73,7 @@ table dim_driver
 
 	column HourlyWageUSD
 		dataType: double
-		lineageTag: 8e55c171-0565-40e9-8652-f8798b65582f
+		lineageTag: a77c695f-01e5-4d62-96d2-abbb250bf022
 		summarizeBy: sum
 		sourceColumn: HourlyWageUSD
 
@@ -83,7 +83,7 @@ table dim_driver
 
 	column SkillTier
 		dataType: string
-		lineageTag: 9b4aaecb-742c-4e95-aaf5-b1cf6b6d6301
+		lineageTag: ddd9691a-1065-4026-9df2-7e1e840c2baf
 		summarizeBy: none
 		sourceColumn: SkillTier
 

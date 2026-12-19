@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  118,
+                     "z":  0,
+                     "x":  40,
+                     "tabOrder":  0,
+                     "height":  424.7
+                 },
+    "name":  "v01Visual71eafd5b3986c420",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_payment_method"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "PaymentMethodName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "PaymentMethodName",
+                                                                                             "queryRef":  "dim_payment_method.PaymentMethodName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_tips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Total Tips USD"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Total Tips USD",
+                                                                                      "queryRef":  "fact_tips.Total Tips USD"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "donutChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

@@ -1,55 +1,55 @@
 table fact_po_lines
-	lineageTag: 682510af-6f33-4006-8b03-bc6129c68d3b
+	lineageTag: 2ea02c44-5465-4c26-8ed4-cf0f908a2854
 
 	measure 'PO Lines' = COUNTROWS(fact_po_lines)
 		formatString: #,##0
-		lineageTag: a07a2c15-1175-4d63-be51-33ea4ef2c13b
+		lineageTag: 0a5c61e4-000f-4716-a7b0-65a46c08e6fd
 
 	measure 'Purchase Orders' = COUNTROWS(dim_purchase_order)
 		formatString: #,##0
-		lineageTag: d0900e0d-263a-427d-ab41-9d7833e09428
+		lineageTag: b3b65137-cd20-4ebc-9b7b-10317285db6c
 
 	measure 'Total Ordered Value USD' = SUM(fact_po_lines[LineTotalUSD]) + SUM(fact_po_lines[ExpediteFeeUSD])
 		formatString: #,##0
-		lineageTag: 0bb67c23-ec53-45b3-9ef4-e7f43311bc07
+		lineageTag: 322d3d3b-94b0-436d-94b5-8356039c5411
 
 	measure 'Units Ordered' = SUM(fact_po_lines[QuantityOrdered])
 		formatString: #,##0
-		lineageTag: 435b3a51-b4cd-49bf-8a15-d58f4b3da829
+		lineageTag: fe18f262-87a9-42ab-86c1-85a06102fa7d
 
 	measure 'Units Received' = SUM(fact_po_lines[QuantityReceived])
 		formatString: #,##0
-		lineageTag: 12dbfa7f-4d93-4317-acdb-452d7c5b3d08
+		lineageTag: 59b38148-977b-45d3-911d-1f617cfc130c
 
 	measure 'Fill Rate' = DIVIDE([Units Received], [Units Ordered])
 		formatString: 0.0%
-		lineageTag: b44660a5-c9f4-41b2-9e96-3e68766b8444
+		lineageTag: 0e5547fc-fe52-4f6e-9193-91c53cb8ad59
 
 	measure 'Avg Lead Time Days' = AVERAGE(fact_po_lines[LeadTimeDays])
 		formatString: 0.0
-		lineageTag: f5b10cb9-d1d0-4c9a-9ee9-45995473d266
+		lineageTag: 6786fddb-bd26-4634-88fd-6ec6283f50ec
 
 	measure 'Emergency Spend Share' = DIVIDE(CALCULATE([Total Ordered Value USD], fact_po_lines[IsEmergencyFlag] = 1), [Total Ordered Value USD])
 		formatString: 0.0%
-		lineageTag: 5f3da0df-7399-4198-9277-f23a26957d86
+		lineageTag: f5d74103-4aa9-478d-8986-15384274ba30
 
 	measure 'Open POs' = CALCULATE(COUNTROWS(dim_purchase_order), dim_po_status[StatusID] = 1)
 		formatString: #,##0
-		lineageTag: 32d123cb-9d79-4ade-ac5c-e9c486370525
+		lineageTag: 821f15fe-65cd-4b95-9bcc-319edae20122
 
 	measure 'Allocated PO Lines' = CALCULATE(COUNTROWS(fact_po_lines), NOT ISBLANK(fact_po_lines[WorkOrderID]))
 		formatString: #,##0
-		lineageTag: 4a33e717-a8e2-4b26-b551-a18105cbac4c
+		lineageTag: bf819df2-e0c9-41e3-8f58-8702cea81d9b
 
 	measure 'Avg Unit Cost USD' = DIVIDE([Total Ordered Value USD], [Units Ordered])
 		formatString: #,##0.00
-		lineageTag: f70bbeec-ee58-4bfb-ac9c-715792afbb01
+		lineageTag: bc5fd18b-c2bb-4ff9-93aa-74d8a997da89
 
 	column LineID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: aa3945da-a2ac-477f-b0b3-839c2fc8ba68
+		lineageTag: ec61d3ff-a787-4d80-8d0b-9f024e5fe92d
 		summarizeBy: count
 		sourceColumn: LineID
 
@@ -58,7 +58,7 @@ table fact_po_lines
 	column PurchaseOrderID
 		dataType: int64
 		formatString: 0
-		lineageTag: 479172f2-42e5-4b63-af7d-a6fb41070840
+		lineageTag: 365f605e-095c-464e-9491-bfe1d38aedff
 		summarizeBy: count
 		sourceColumn: PurchaseOrderID
 
@@ -66,7 +66,7 @@ table fact_po_lines
 
 	column PONumber
 		dataType: string
-		lineageTag: 619d0a66-ba20-4d58-b8a8-4c629e87c69c
+		lineageTag: 2bf4adf1-d7ea-4346-9287-27a6b3025586
 		summarizeBy: none
 		sourceColumn: PONumber
 
@@ -75,7 +75,7 @@ table fact_po_lines
 	column SupplierID
 		dataType: int64
 		formatString: 0
-		lineageTag: d0d25b92-7b74-49f0-8728-4193110e1085
+		lineageTag: 2f4a9de7-2d77-476f-b00f-5b487f343896
 		summarizeBy: count
 		sourceColumn: SupplierID
 
@@ -84,7 +84,7 @@ table fact_po_lines
 	column PartID
 		dataType: int64
 		formatString: 0
-		lineageTag: 0db5b4db-876e-43d1-abdb-29ae357b5c92
+		lineageTag: 4ec86077-9df5-457e-896a-6e94e7aefeb0
 		summarizeBy: count
 		sourceColumn: PartID
 
@@ -93,7 +93,7 @@ table fact_po_lines
 	column VehicleID
 		dataType: int64
 		formatString: 0
-		lineageTag: be6ba8da-3493-46c0-9df8-02d6514b4d36
+		lineageTag: c4be4ceb-8000-43d7-b652-7440be30d17c
 		summarizeBy: count
 		sourceColumn: VehicleID
 
@@ -102,7 +102,7 @@ table fact_po_lines
 	column WorkOrderID
 		dataType: int64
 		formatString: 0
-		lineageTag: 4b68bc01-a599-49ce-9dbe-a0321e7b1a68
+		lineageTag: 35eb8c13-fea8-4417-ab01-f59c9530ae56
 		summarizeBy: count
 		sourceColumn: WorkOrderID
 
@@ -110,7 +110,7 @@ table fact_po_lines
 
 	column WorkOrderNumber
 		dataType: string
-		lineageTag: bf90c893-fba4-4242-aabb-f79617277bf1
+		lineageTag: c91d778e-4d76-4afe-820f-c385ac521726
 		summarizeBy: none
 		sourceColumn: WorkOrderNumber
 
@@ -119,7 +119,7 @@ table fact_po_lines
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 3ecf9496-84b8-406b-a914-d8abdf784334
+		lineageTag: acafb711-bb08-415e-8105-5df74d12223c
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -128,7 +128,7 @@ table fact_po_lines
 	column OrderDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 390d0d73-58cb-440e-8c32-61fd0e2c71d5
+		lineageTag: a20ff38f-f627-469c-9177-3f3ae4215438
 		summarizeBy: count
 		sourceColumn: OrderDateID
 
@@ -137,7 +137,7 @@ table fact_po_lines
 	column ReceiptDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 0c9a8075-02e1-47f8-8247-42ba11fe5cc0
+		lineageTag: 4294fa5d-23b7-4b39-8a2e-819dad0c3524
 		summarizeBy: count
 		sourceColumn: ReceiptDateID
 
@@ -146,7 +146,7 @@ table fact_po_lines
 	column QuantityOrdered
 		dataType: int64
 		formatString: 0
-		lineageTag: 5f76b6d4-12c3-49c0-aa56-ce783e0dc450
+		lineageTag: dc499f89-7680-4a2e-9a80-b29ff7c00a47
 		summarizeBy: sum
 		sourceColumn: QuantityOrdered
 
@@ -155,7 +155,7 @@ table fact_po_lines
 	column QuantityReceived
 		dataType: int64
 		formatString: 0
-		lineageTag: 0cd9c46e-eac0-4335-8556-fa329b4e46a0
+		lineageTag: 9f8160c2-c8e0-4c16-8d5e-791c67150046
 		summarizeBy: sum
 		sourceColumn: QuantityReceived
 
@@ -163,7 +163,7 @@ table fact_po_lines
 
 	column UnitCostUSD
 		dataType: double
-		lineageTag: 7740abcf-ed1e-4afd-ab99-aa66a880ac74
+		lineageTag: 2ee3a2c1-5ba8-47c6-9e62-0f178885d37d
 		summarizeBy: sum
 		sourceColumn: UnitCostUSD
 
@@ -173,7 +173,7 @@ table fact_po_lines
 
 	column LineTotalUSD
 		dataType: double
-		lineageTag: 9cc39989-4445-45f7-a68e-dfb90db18288
+		lineageTag: 47ed1025-d443-4503-bb20-8be1f36c45f5
 		summarizeBy: sum
 		sourceColumn: LineTotalUSD
 
@@ -183,7 +183,7 @@ table fact_po_lines
 
 	column ExpediteFeeUSD
 		dataType: double
-		lineageTag: dc24300c-abda-4997-af03-75c092af23e7
+		lineageTag: 8b2c8679-3d51-4493-9661-939f91e20702
 		summarizeBy: sum
 		sourceColumn: ExpediteFeeUSD
 
@@ -194,7 +194,7 @@ table fact_po_lines
 	column LeadTimeDays
 		dataType: int64
 		formatString: 0
-		lineageTag: f6d23659-b490-4b24-9583-26e03ec6c67c
+		lineageTag: c08144c7-cbd5-4413-8b11-6ab62bbdd09c
 		summarizeBy: sum
 		sourceColumn: LeadTimeDays
 
@@ -203,7 +203,7 @@ table fact_po_lines
 	column IsEmergencyFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 1db8ae5e-274b-4ff7-bf80-47775ee3bc58
+		lineageTag: 49ee4872-d788-4643-9ebf-7149451ab52c
 		summarizeBy: sum
 		sourceColumn: IsEmergencyFlag
 

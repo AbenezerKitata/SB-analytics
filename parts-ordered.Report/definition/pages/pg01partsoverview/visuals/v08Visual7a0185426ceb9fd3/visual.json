@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  681.2,
+                     "z":  7,
+                     "x":  40,
+                     "tabOrder":  7,
+                     "height":  350.8
+                 },
+    "name":  "v08Visual7a0185426ceb9fd3",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_po_status"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "StatusName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "StatusName",
+                                                                                             "queryRef":  "dim_po_status.StatusName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_po_lines"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Purchase Orders"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Purchase Orders",
+                                                                                      "queryRef":  "fact_po_lines.Purchase Orders"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "donutChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

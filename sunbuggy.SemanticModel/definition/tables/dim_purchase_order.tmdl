@@ -1,11 +1,11 @@
 table dim_purchase_order
-	lineageTag: 707c762e-444a-4533-b26f-408b042c1dc5
+	lineageTag: 1ac22331-743a-4e85-b52a-3ad84fc193b6
 
 	column PurchaseOrderID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 7dd0d7f5-8687-4557-b931-0490c01128f0
+		lineageTag: 43f3e392-c498-4446-8825-f2bcca85a710
 		summarizeBy: count
 		sourceColumn: PurchaseOrderID
 
@@ -13,7 +13,7 @@ table dim_purchase_order
 
 	column PONumber
 		dataType: string
-		lineageTag: 9b7c43d4-500d-42b5-a38b-75278e1ca7c7
+		lineageTag: 162a58d0-526a-46b7-aff1-9322bdf1c978
 		summarizeBy: none
 		sourceColumn: PONumber
 
@@ -22,7 +22,7 @@ table dim_purchase_order
 	column SupplierID
 		dataType: int64
 		formatString: 0
-		lineageTag: ee55fcb4-62c9-4791-af6e-08b6e73a9d88
+		lineageTag: ff88ec2f-598d-437b-ae7e-a6ba1c2b7a3e
 		summarizeBy: count
 		sourceColumn: SupplierID
 
@@ -31,7 +31,7 @@ table dim_purchase_order
 	column LocationID
 		dataType: int64
 		formatString: 0
-		lineageTag: 01e23196-bf90-4f63-8c09-a2bcc0315636
+		lineageTag: aef71ce3-b89c-4b61-b923-8f4d744b34f9
 		summarizeBy: count
 		sourceColumn: LocationID
 
@@ -39,7 +39,7 @@ table dim_purchase_order
 
 	column OrderTypeName
 		dataType: string
-		lineageTag: 65cf2b9d-403d-4d36-8467-a289c9edde6b
+		lineageTag: 93b0fad5-9b3c-4b35-9274-ef3d16ac3d87
 		summarizeBy: none
 		sourceColumn: OrderTypeName
 
@@ -48,7 +48,7 @@ table dim_purchase_order
 	column OrderDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: 0246cb56-4075-4dd2-98fd-9c8ded73eb1c
+		lineageTag: c402f7a7-ec4d-4a84-b547-de31cc85914c
 		summarizeBy: count
 		sourceColumn: OrderDateID
 
@@ -57,7 +57,7 @@ table dim_purchase_order
 	column ExpectedReceiptDateID
 		dataType: int64
 		formatString: 0
-		lineageTag: ed535cdb-5218-4a25-8654-fb820671c09f
+		lineageTag: e5fb3fc7-8b5a-42d0-b075-f15cae62997a
 		summarizeBy: count
 		sourceColumn: ExpectedReceiptDateID
 
@@ -66,7 +66,7 @@ table dim_purchase_order
 	column RequestedByTechnicianID
 		dataType: int64
 		formatString: 0
-		lineageTag: 36c5d4ce-d7bd-4086-b9ca-3316506f73af
+		lineageTag: 2ac30cff-0b0e-4020-b8ca-d9cf500d24fe
 		summarizeBy: count
 		sourceColumn: RequestedByTechnicianID
 
@@ -75,7 +75,7 @@ table dim_purchase_order
 	column StatusID
 		dataType: int64
 		formatString: 0
-		lineageTag: d07ec96b-3456-4495-ba8f-2adc8bfa74a1
+		lineageTag: 55d81d04-89a4-4700-b3d3-4d84712d42cc
 		summarizeBy: count
 		sourceColumn: StatusID
 
@@ -83,7 +83,7 @@ table dim_purchase_order
 
 	column TotalOrderValueUSD
 		dataType: double
-		lineageTag: 5cec4fd5-75d5-434e-9af0-e2a97f3a33dd
+		lineageTag: 283c9195-3f75-4a20-8217-a2530fc917fd
 		summarizeBy: sum
 		sourceColumn: TotalOrderValueUSD
 

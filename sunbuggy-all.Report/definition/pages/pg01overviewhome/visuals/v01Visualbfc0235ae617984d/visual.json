@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 280,
+    "y": 118,
+    "z": 0,
+    "x": 40,
+    "tabOrder": 0,
+    "height": 156.9
+  },
+  "name": "v01Visualbfc0235ae617984d",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_tips"
+                    }
+                  },
+                  "Property": "Total Tips USD"
+                }
+              },
+              "nativeQueryRef": "Total Tips USD",
+              "queryRef": "fact_tips.Total Tips USD"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

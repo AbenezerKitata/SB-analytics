@@ -1,11 +1,11 @@
 table dim_date
-	lineageTag: 3a0e7bb5-e609-41e6-9ada-85d2e437a7c3
+	lineageTag: a5c34412-abbf-43ad-a597-a44376bece2a
 
 	column DateID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: 19ffa2c0-bb98-4038-9c9f-f351bb0ae97c
+		lineageTag: 52fe8650-f413-4ad5-897f-cd504ca662d4
 		summarizeBy: count
 		sourceColumn: DateID
 
@@ -14,7 +14,7 @@ table dim_date
 	column Date
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: e8d8480b-4e69-427d-922e-e64d2a64c333
+		lineageTag: 54bbfd00-72cb-4be4-9d03-b17c804b0c01
 		summarizeBy: none
 		sourceColumn: Date
 
@@ -23,7 +23,7 @@ table dim_date
 	column Year
 		dataType: int64
 		formatString: 0
-		lineageTag: 0eee3e0e-d15c-4b04-9a07-96d41026fdd4
+		lineageTag: a513fce7-a18a-4340-a44d-b21f09c1b3ad
 		summarizeBy: count
 		sourceColumn: Year
 
@@ -32,7 +32,7 @@ table dim_date
 	column Quarter
 		dataType: int64
 		formatString: 0
-		lineageTag: 58470910-2971-4058-a52d-453f1f1dfb71
+		lineageTag: dcaf0aa6-ad95-4778-b743-25231ec4d028
 		summarizeBy: count
 		sourceColumn: Quarter
 
@@ -41,7 +41,7 @@ table dim_date
 	column Month
 		dataType: int64
 		formatString: 0
-		lineageTag: 0f145f5e-4a34-4059-b0e2-7b6d5908134e
+		lineageTag: 8744d5df-8727-49d3-a750-85c49cec00a7
 		summarizeBy: count
 		sourceColumn: Month
 
@@ -49,7 +49,7 @@ table dim_date
 
 	column MonthName
 		dataType: string
-		lineageTag: e471c0ef-1ebb-4677-a301-5fe46cbd7e9d
+		lineageTag: d84892b6-c09d-4436-a101-9aa5ab7cd458
 		summarizeBy: none
 		sourceColumn: MonthName
 
@@ -57,7 +57,7 @@ table dim_date
 
 	column YearMonth
 		dataType: string
-		lineageTag: 075dbcb0-406d-4e6e-bc14-0e0f30edf450
+		lineageTag: fd8cc157-1b3b-4428-ad83-09e16e77861b
 		summarizeBy: none
 		sourceColumn: YearMonth
 
@@ -65,7 +65,7 @@ table dim_date
 
 	column WeekdayName
 		dataType: string
-		lineageTag: 0c387869-ecd6-425f-a9dd-141ce7058616
+		lineageTag: 82420f99-6f32-47ad-a23f-704107e4eb54
 		summarizeBy: none
 		sourceColumn: WeekdayName
 
@@ -74,7 +74,7 @@ table dim_date
 	column DayOfWeek
 		dataType: int64
 		formatString: 0
-		lineageTag: 9f16c479-9b5b-4705-a557-12c288907f6e
+		lineageTag: a6dfa768-2399-4cb0-972b-9687acd05683
 		summarizeBy: sum
 		sourceColumn: DayOfWeek
 
@@ -83,7 +83,7 @@ table dim_date
 	column IsWeekend
 		dataType: int64
 		formatString: 0
-		lineageTag: 65ff4be6-a81e-49fb-9b5e-0a2d912d2f78
+		lineageTag: c17e8d44-189a-4e71-afd4-43dbe1f193e4
 		summarizeBy: sum
 		sourceColumn: IsWeekend
 
@@ -91,7 +91,7 @@ table dim_date
 
 	column Season
 		dataType: string
-		lineageTag: 62924880-0b35-47df-affb-5604133c28d7
+		lineageTag: d4704999-dc7c-4714-b2bb-7d1a632b1206
 		summarizeBy: none
 		sourceColumn: Season
 
@@ -99,7 +99,7 @@ table dim_date
 
 	column HolidayName
 		dataType: string
-		lineageTag: 1a39d0a2-b3eb-4c8d-8b70-f63d1ae102d6
+		lineageTag: 01411b6c-7856-43f0-84c5-e6ae992e168f
 		summarizeBy: none
 		sourceColumn: HolidayName
 
@@ -108,7 +108,7 @@ table dim_date
 	column IsOperatingDay
 		dataType: int64
 		formatString: 0
-		lineageTag: 7febca02-92b0-4206-afeb-6cfef912c677
+		lineageTag: 4cc9d6be-e8a9-4590-842e-c2b63e2061c7
 		summarizeBy: sum
 		sourceColumn: IsOperatingDay
 

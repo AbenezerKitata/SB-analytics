@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  302.6,
+                     "z":  3,
+                     "x":  40,
+                     "tabOrder":  3,
+                     "height":  701.7
+                 },
+    "name":  "v04Visual7c4bafe3d9260158",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_trips"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Harsh Events"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Harsh Events",
+                                                                                           "queryRef":  "fact_trips.Harsh Events"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_date"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Year"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "Year",
+                                                                                            "queryRef":  "dim_date.Year"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_driver"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "FullName"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "FullName",
+                                                                                         "queryRef":  "dim_driver.FullName"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

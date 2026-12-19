@@ -1,0 +1,56 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  681.2,
+                     "z":  7,
+                     "x":  40,
+                     "tabOrder":  7,
+                     "height":  350.8
+                 },
+    "name":  "v08Visual17d6e3cf528ba409",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "dim_role"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "RoleName"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "nativeQueryRef":  "RoleName",
+                                                                                             "queryRef":  "dim_role.RoleName"
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "fact_tips"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Total Tips USD"
+                                                                                                                }
+                                                                                                },
+                                                                                      "nativeQueryRef":  "Total Tips USD",
+                                                                                      "queryRef":  "fact_tips.Total Tips USD"
+                                                                                  }
+                                                                              ]
+                                                          }
+                                                }
+                             },
+                   "visualType":  "donutChart",
+                   "drillFilterOtherVisuals":  true
+               }
+}

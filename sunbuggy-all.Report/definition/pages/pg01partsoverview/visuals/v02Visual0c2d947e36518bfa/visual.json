@@ -1,0 +1,38 @@
+{
+  "position": {
+    "width": 280,
+    "y": 118,
+    "z": 1,
+    "x": 340,
+    "tabOrder": 1,
+    "height": 156.9
+  },
+  "name": "v02Visual0c2d947e36518bfa",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_po_lines"
+                    }
+                  },
+                  "Property": "Fill Rate"
+                }
+              },
+              "nativeQueryRef": "Fill Rate",
+              "queryRef": "fact_po_lines.Fill Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualType": "cardVisual",
+    "drillFilterOtherVisuals": true
+  }
+}

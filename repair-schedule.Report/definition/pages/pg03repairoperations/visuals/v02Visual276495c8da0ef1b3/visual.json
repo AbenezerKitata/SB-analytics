@@ -1,0 +1,38 @@
+{
+    "position":  {
+                     "width":  280,
+                     "y":  118,
+                     "z":  1,
+                     "x":  340,
+                     "tabOrder":  1,
+                     "height":  156.9
+                 },
+    "name":  "v02Visual276495c8da0ef1b3",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Data":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Measure":  {
+                                                                                                                       "Expression":  {
+                                                                                                                                          "SourceRef":  {
+                                                                                                                                                            "Entity":  "fact_work_orders"
+                                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                       "Property":  "Corrective Share"
+                                                                                                                   }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "Corrective Share",
+                                                                                         "queryRef":  "fact_work_orders.Corrective Share"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "cardVisual",
+                   "drillFilterOtherVisuals":  true
+               }
+}

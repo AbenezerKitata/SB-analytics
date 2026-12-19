@@ -1,0 +1,74 @@
+{
+    "position":  {
+                     "width":  900,
+                     "y":  579.6,
+                     "z":  5,
+                     "x":  980,
+                     "tabOrder":  5,
+                     "height":  424.7
+                 },
+    "name":  "v06Visual8b46d70593e2f1ca",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "visual":  {
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "fact_work_orders"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Total Repair Cost USD"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "nativeQueryRef":  "Total Repair Cost USD",
+                                                                                           "queryRef":  "fact_work_orders.Total Repair Cost USD"
+                                                                                       }
+                                                                                   ]
+                                                               },
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "dim_date"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Year"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "nativeQueryRef":  "Year",
+                                                                                            "queryRef":  "dim_date.Year"
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "dim_vehicle"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "VehicleCode"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "nativeQueryRef":  "VehicleCode",
+                                                                                         "queryRef":  "dim_vehicle.VehicleCode"
+                                                                                     }
+                                                                                 ]
+                                                             }
+                                                }
+                             },
+                   "visualType":  "pivotTable",
+                   "drillFilterOtherVisuals":  true
+               }
+}

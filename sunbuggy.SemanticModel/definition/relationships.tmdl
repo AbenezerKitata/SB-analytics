@@ -1,240 +1,240 @@
-relationship baaefbe3-9f84-4f23-b10b-e3a06cf6a95b
+relationship e005cfec-2f9f-4d40-ad81-1e8af0349637
 	fromColumn: fact_tips.DateID
 	toColumn: dim_date.DateID
 
-relationship 79cfcb4c-5abf-4391-ba28-cc1314b07cab
+relationship 85049e1e-e5e0-45fc-ad93-cb84932218f1
 	fromColumn: fact_tips.LocationID
 	toColumn: dim_location.LocationID
 
-relationship aeccec58-ce0c-4e1d-8869-e31a5a7145e7
+relationship c291db93-bc1b-4286-98fc-11b4de3ba830
 	fromColumn: fact_tips.TourID
 	toColumn: dim_tour.TourID
 
-relationship cb5c5c6d-afbd-430e-a65d-63689324190e
+relationship a0de4586-36b4-4a48-bf15-057fa3acb241
 	fromColumn: fact_tips.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship 0a71a7f2-7398-4e74-8aa5-bb7d58b81dff
+relationship 95a59a85-d7e6-4e9d-90b5-1e2aaac4de7c
 	fromColumn: fact_tips.EmployeeID
 	toColumn: dim_employee.EmployeeID
 
-relationship b52c8a44-734f-4494-8d2b-5b6f514cced2
+relationship 00ddce37-3d50-4870-8af6-b19de40070cd
 	fromColumn: fact_tips.RoleID
 	toColumn: dim_role.RoleID
 
-relationship 9184d49a-87b5-427d-9881-a1535f5243d8
+relationship d435e9e3-e089-4a12-a06c-170c5db01d55
 	fromColumn: fact_tips.PaymentMethodID
 	toColumn: dim_payment_method.PaymentMethodID
 
-relationship 0e9e4752-adaf-4139-af97-3e36860c9577
+relationship 909a4703-85f3-4d08-81e2-d4b0c8f73a16
 	fromColumn: fact_tips.TipSourceID
 	toColumn: dim_tip_source.TipSourceID
 
-relationship bfbf2812-b479-4aa4-8e71-db08448b30af
+relationship 53510cc8-141a-4163-8245-857732f3ca26
 	fromColumn: fact_work_orders.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship 44f57206-4db5-4f41-8531-92739570eb7e
+relationship 1251868f-a63f-4409-a634-ee9c43dfbabb
 	fromColumn: fact_work_orders.LocationID
 	toColumn: dim_location.LocationID
 
-relationship 5d9a4d2b-c1c7-4673-8e4e-86aff2cf9332
+relationship 752c59cc-ad1f-419a-b142-b5625a5820c3
 	fromColumn: fact_work_orders.TechnicianID
 	toColumn: dim_technician.TechnicianID
 
-relationship c895c715-1fef-45f6-a1ad-79405c94673a
+relationship e6627bc1-6fd6-4ca8-b915-de738bea1403
 	fromColumn: fact_work_orders.WorkTypeID
 	toColumn: dim_work_type.WorkTypeID
 
-relationship 7a993392-1b08-4e0f-ab23-f6eaa6c40c85
+relationship 59f98311-4da9-4c4e-9e27-af91bc08c80d
 	fromColumn: fact_work_orders.PriorityID
 	toColumn: dim_priority.PriorityID
 
-relationship 57e64d57-27dc-4f05-86c1-59ed665f27c3
+relationship 2b443015-ad7f-477e-9947-b220767277eb
 	fromColumn: fact_work_orders.RepairCategoryID
 	toColumn: dim_repair_category.RepairCategoryID
 
-relationship a1dfe5fc-7c19-4870-87ea-f031990f4b37
+relationship 7b73135a-62c6-4f62-b0e3-cc3561eaa4b0
 	fromColumn: fact_work_orders.FailureCodeID
 	toColumn: dim_failure_code.FailureCodeID
 
-relationship c03ac025-349f-4773-81c0-09e18e4f058c
+relationship 93227fa5-d300-4f7b-86f5-813d1d305dc7
 	fromColumn: fact_work_orders.StatusID
 	toColumn: dim_work_order_status.StatusID
 
-relationship 71fd6ceb-e233-40f5-b92b-ed0d748ceeb0
+relationship b15336d4-0fcf-422f-841a-348bf9bd5f10
 	fromColumn: fact_work_orders.ShiftID
 	toColumn: dim_repair_shift.ShiftID
 
-relationship 9201440d-f556-4482-a0a1-de6db9dfd763
+relationship 8ee3378b-c2a6-4e2d-9448-94013ce07c1c
 	fromColumn: fact_work_orders.StartDateID
 	toColumn: dim_date.DateID
 
-relationship ed0d11f7-b3f0-4454-8348-8107ecc1c1be
+relationship 63b566b2-4ab8-4ce8-b5e0-53fc209ec270
 	fromColumn: fact_po_lines.PurchaseOrderID
 	toColumn: dim_purchase_order.PurchaseOrderID
 
-relationship 25a2c78c-a59f-4ac5-bacd-6278bb96494a
+relationship e2a32ed0-7be4-416b-9ef9-a41929ca6950
 	fromColumn: fact_po_lines.SupplierID
 	toColumn: dim_supplier.SupplierID
 
-relationship a63ef5d9-5209-4baa-b3b6-14ce918b995d
+relationship ebbb0fbc-c400-4061-85b8-1ddf5b6105be
 	fromColumn: fact_po_lines.PartID
 	toColumn: dim_part.PartID
 
-relationship 202e467d-9436-4cee-bf37-e313430659ec
+relationship 99d46146-ce44-4580-9a39-f038485ff9d4
 	fromColumn: fact_po_lines.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship aead1700-7dd8-450d-8f0d-bdb137513b83
+relationship b396610b-bc89-44d2-9e5a-b18149aeed5c
 	fromColumn: fact_po_lines.LocationID
 	toColumn: dim_location.LocationID
 
-relationship f4054fd0-64f6-4bd4-9674-3803e37e9aea
+relationship 511e7859-9127-4b0b-a71e-7ff1fb32545a
 	fromColumn: fact_po_lines.OrderDateID
 	toColumn: dim_date.DateID
 
-relationship 0d328181-60ba-4b96-a085-19550b631bc4
+relationship dc0b8b88-33e8-4531-bd0b-87b02f99b91a
 	fromColumn: dim_purchase_order.StatusID
 	toColumn: dim_po_status.StatusID
 
-relationship a0ac1444-72fa-4d51-93e5-e638a4be681f
+relationship 4e148a41-4138-462d-87fd-c0ab8e60e13b
 	fromColumn: dim_purchase_order.RequestedByTechnicianID
 	toColumn: dim_technician.TechnicianID
 
-relationship 94df5b57-de34-41e8-99c5-3a7b5fbe15ac
+relationship bcd0bb9b-094a-45ad-9a3f-492d8f4c42b6
 	fromColumn: dim_part.CategoryID
 	toColumn: dim_part_category.CategoryID
 
-relationship 2ee737a7-a4e0-4e11-b9f2-969c12c5863c
+relationship 2651a69b-2cfc-4dfb-9b4b-a01cd9177990
 	fromColumn: fact_trips.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship 161b5c90-9062-43a2-a6e5-dd80237be418
+relationship 28853619-fcb1-4089-b7d1-5dd48297bd2f
 	fromColumn: fact_trips.DriverEmployeeID
 	toColumn: dim_driver.DriverEmployeeID
 
-relationship efa16f25-7fe5-4dae-93e5-a34acc9a8c7d
+relationship ae6e7a32-37f9-410c-a528-f7074a230148
 	fromColumn: fact_trips.LocationID
 	toColumn: dim_location.LocationID
 
-relationship 3cec4848-9a67-4041-ab72-59494e9491c0
+relationship 8964d724-c21a-49c8-a042-352ff5c44651
 	fromColumn: fact_trips.TourID
 	toColumn: dim_tour.TourID
 
-relationship 6efd75a9-ff65-449c-93b7-02db0cac00a6
+relationship 46726ce0-4519-49cc-876c-cebebfff5014
 	fromColumn: fact_trips.TripPurposeID
 	toColumn: dim_trip_purpose.TripPurposeID
 
-relationship 4eb01b50-fa34-4598-bbd4-770ad89416c4
+relationship 41680543-5019-4e78-805d-f097cb68eda8
 	fromColumn: fact_trips.PrimaryGeofenceZoneID
 	toColumn: dim_geofence_zone.ZoneID
 
-relationship 93b956ec-0d53-48bb-a236-4c378d94144e
+relationship c38ef346-455a-4de5-a1e6-6a6b90e3219e
 	fromColumn: fact_trips.TerrainID
 	toColumn: dim_terrain.TerrainID
 
-relationship 9fc0c616-46d4-465f-9743-b3669bb05cc9
+relationship f3a457e8-c79c-4892-b792-187074b7ee3a
 	fromColumn: fact_trips.WeatherConditionID
 	toColumn: dim_weather_condition.WeatherConditionID
 
-relationship c2266f57-802c-45c1-b291-ba627df08f6a
+relationship 33811640-c15b-4a98-aa36-4124653c5a5d
 	fromColumn: fact_trips.StartDateID
 	toColumn: dim_date.DateID
 
-relationship 8bf72f93-b40e-4a4d-97d2-87b0c3db0192
+relationship c9dbac62-ce91-4343-ab1c-84b1d3711ec0
 	fromColumn: fact_pings.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship e80276b5-69e5-4390-bd05-d19286ad1417
+relationship 320acdbb-d62b-4aed-bf99-0af9a7794393
 	fromColumn: fact_pings.DriverEmployeeID
 	toColumn: dim_employee.EmployeeID
 
-relationship d31ae086-62f2-4926-a11a-83150fbaabe3
+relationship 1abc84b1-e825-4b1b-8c5d-0b0d8043fb0c
 	fromColumn: fact_pings.LocationID
 	toColumn: dim_location.LocationID
 
-relationship 79c51c4d-7eaa-4002-bc20-5b2443c57063
+relationship bea2d161-f832-4d69-b030-00911dfec33a
 	fromColumn: fact_pings.GeofenceZoneID
 	toColumn: dim_geofence_zone.ZoneID
 
-relationship 176508b4-8d31-4cbe-925b-67e5d8f60c41
+relationship e53d4db4-6ab6-4498-8a7c-bb5e9bfd4d99
 	fromColumn: fact_pings.TerrainID
 	toColumn: dim_terrain.TerrainID
 
-relationship b757282c-52dc-45b0-8364-e883fa0ddc63
+relationship ea062865-a35c-4b8d-a4f3-fa3860ad5070
 	fromColumn: fact_pings.DateID
 	toColumn: dim_date.DateID
 
-relationship 1ce7e9f6-0008-480d-946d-ae953d4c653a
+relationship dc7d0c6e-9d88-4f42-9941-127c21578503
 	fromColumn: fact_events.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship 709de906-0dba-4225-bb36-8e9d59073b64
+relationship dbd70df2-55c5-4399-8f2e-8a5f996a9a3a
 	fromColumn: fact_events.DriverEmployeeID
 	toColumn: dim_employee.EmployeeID
 
-relationship 45d71db5-a119-47c2-8aae-3a7e5b3f2215
+relationship 6b798864-deed-4890-8e9c-b5872f7dae2e
 	fromColumn: fact_events.LocationID
 	toColumn: dim_location.LocationID
 
-relationship 474ab185-0edc-4242-99b0-9def3e9116cd
+relationship e643408c-c7fc-4f58-94bc-e42d89f4ea7f
 	fromColumn: fact_events.GeofenceZoneID
 	toColumn: dim_geofence_zone.ZoneID
 
-relationship 4454c00a-191f-4bbc-b26e-9c3ae669b06f
+relationship 36d1e5bf-400b-43b4-bb7f-e2824edfa6a1
 	fromColumn: fact_events.EventTypeID
 	toColumn: dim_event_type.EventTypeID
 
-relationship 753fa92b-db2d-4940-853d-9e8db2bbe07d
+relationship 1634e008-e970-432d-aae0-88f95f7eb898
 	fromColumn: fact_events.DateID
 	toColumn: dim_date.DateID
 
-relationship 41a10116-e3e6-449d-8d5b-0e32b3fdc1c1
+relationship 47a3800c-dcd9-4eb9-9e57-f3a2f0477d4e
 	fromColumn: fact_daily_vehicle_summary.VehicleID
 	toColumn: dim_vehicle.VehicleID
 
-relationship 9ddbe701-5c7b-44ec-b834-e4b023482a18
+relationship 728ea14e-4643-4bae-906c-9a2cf0b55e16
 	fromColumn: fact_daily_vehicle_summary.LocationID
 	toColumn: dim_location.LocationID
 
-relationship b0cd329f-ebe0-4ed5-aa99-c8166ff2483b
+relationship efb5b037-11c0-48ed-89fe-340d409dfcaa
 	fromColumn: fact_daily_vehicle_summary.DateID
 	toColumn: dim_date.DateID
 
-relationship 2efe9639-dcf0-49df-a7f0-dd96b2948738
+relationship 117dfa11-7206-4ee2-9c54-8c3aa048e8d0
 	fromColumn: fact_shifts.EmployeeID
 	toColumn: dim_employee.EmployeeID
 
-relationship f7eec882-9705-4138-a5ca-18ed3ca44ce6
+relationship 886e792d-33dc-4d9e-8a43-5bc72ed1e508
 	fromColumn: fact_shifts.RoleID
 	toColumn: dim_role.RoleID
 
-relationship 13870477-9d6f-46e3-bcad-12d798c30bc8
+relationship f131c1fa-3a58-48c2-9850-25404ea3d598
 	fromColumn: fact_shifts.LocationID
 	toColumn: dim_location.LocationID
 
-relationship 00e36c24-123b-46b2-ab5a-a1e00f8108a6
+relationship 751f4b1d-c045-46be-801f-399e6ac8f55f
 	fromColumn: fact_shifts.ShiftTypeID
 	toColumn: dim_shift_type.ShiftTypeID
 
-relationship 32f1d455-f5cd-4be1-a426-a7ed6f22a824
+relationship f791f7be-4846-406e-97b6-ff233416a223
 	fromColumn: fact_shifts.StatusID
 	toColumn: dim_shift_status.StatusID
 
-relationship f10013e6-e897-4678-9c70-50525bfbe55e
+relationship 7aff0ded-2035-44c5-94ab-4e2686d9a31d
 	fromColumn: fact_shifts.DateID
 	toColumn: dim_date.DateID
 
-relationship 5f318fe1-d8e4-4fae-8c1c-6613912eff70
+relationship 846f7d49-b055-43af-b536-d819bead468c
 	fromColumn: fact_daily_labor_summary.LocationID
 	toColumn: dim_location.LocationID
 
-relationship c3083a8d-eba1-4028-ac72-4022f77cddbc
+relationship 024ce83b-d4ae-477f-ab50-186ba3d750ba
 	fromColumn: fact_daily_labor_summary.DateID
 	toColumn: dim_date.DateID
 
-relationship eca5715b-8020-430b-9d32-1490efb888ea
+relationship 6d2a4622-4783-4056-b2ac-13d17b83c043
 	fromColumn: dim_employee_shift_pattern.UsualShiftTypeID
 	toColumn: dim_shift_type.ShiftTypeID
 

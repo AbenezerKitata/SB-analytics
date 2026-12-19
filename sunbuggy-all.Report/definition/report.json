@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "Fluent2-CY26SU12",
+      "name": "SunBuggyDusk",
       "reportVersionAtImport": {
         "page": "2.4.0",
         "visual": "2.16.0",
@@ -32,9 +32,95 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "Fluent2-CY26SU12",
-          "path": "BaseThemes/Fluent2-CY26SU12.json",
+          "name": "SunBuggyDusk",
+          "path": "BaseThemes/SunBuggyDusk.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "bg-pg01overviewhome.png",
+          "path": "bg-pg01overviewhome.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg01partsoverview.png",
+          "path": "bg-pg01partsoverview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg01repairoverview.png",
+          "path": "bg-pg01repairoverview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg01schedulingoverview.png",
+          "path": "bg-pg01schedulingoverview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg01telematicsoverview.png",
+          "path": "bg-pg01telematicsoverview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg01tipsoverview.png",
+          "path": "bg-pg01tipsoverview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg02partssuppliers.png",
+          "path": "bg-pg02partssuppliers.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg02repairreliability.png",
+          "path": "bg-pg02repairreliability.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg02schedulingovertime.png",
+          "path": "bg-pg02schedulingovertime.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg02telematicssafety.png",
+          "path": "bg-pg02telematicssafety.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg02tipstours.png",
+          "path": "bg-pg02tipstours.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg03partsworkorders.png",
+          "path": "bg-pg03partsworkorders.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg03repairoperations.png",
+          "path": "bg-pg03repairoperations.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg03schedulingreliability.png",
+          "path": "bg-pg03schedulingreliability.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg03telematicsfleet.png",
+          "path": "bg-pg03telematicsfleet.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-pg03tipspayment.png",
+          "path": "bg-pg03tipspayment.png",
+          "type": "Image"
         }
       ]
     }

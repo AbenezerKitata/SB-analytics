@@ -1,8 +1,50 @@
 {
-  "name": "pg02tipstours",
-  "displayOption": "FitToPage",
-  "width": 1920,
-  "height": 1080,
-  "displayName": "Tours & Revenue",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json"
+    "name":  "pg02tipstours",
+    "displayOption":  "FitToPage",
+    "width":  1920,
+    "objects":  {
+                    "background":  [
+                                       {
+                                           "properties":  {
+                                                              "transparency":  {
+                                                                                   "expr":  {
+                                                                                                "Literal":  {
+                                                                                                                "Value":  "0D"
+                                                                                                            }
+                                                                                            }
+                                                                               },
+                                                              "image":  {
+                                                                            "image":  {
+                                                                                          "scaling":  {
+                                                                                                          "expr":  {
+                                                                                                                       "Literal":  {
+                                                                                                                                       "Value":  "\u0027Normal\u0027"
+                                                                                                                                   }
+                                                                                                                   }
+                                                                                                      },
+                                                                                          "url":  {
+                                                                                                      "expr":  {
+                                                                                                                   "ResourcePackageItem":  {
+                                                                                                                                               "ItemName":  "bg-pg02tipstours.png",
+                                                                                                                                               "PackageType":  1,
+                                                                                                                                               "PackageName":  "RegisteredResources"
+                                                                                                                                           }
+                                                                                                               }
+                                                                                                  },
+                                                                                          "name":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "\u0027bg-pg02tipstours.png\u0027"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                        }
+                                                          }
+                                       }
+                                   ]
+                },
+    "height":  1080,
+    "displayName":  "Tours \u0026 Revenue",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json"
 }

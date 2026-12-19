@@ -1,11 +1,11 @@
 table dim_repair_shift
-	lineageTag: 1d01026a-f1b3-48d5-93a6-83514601b7f5
+	lineageTag: 66c8b5f1-8008-4e26-95d3-e7f8c4f23e6f
 
 	column ShiftID
 		dataType: int64
 		isKey
 		formatString: 0
-		lineageTag: dac840f4-67a1-42fb-901c-9c12d884f355
+		lineageTag: 2960d372-e814-492d-9ac7-f3d5b7cec000
 		summarizeBy: count
 		sourceColumn: ShiftID
 
@@ -13,7 +13,7 @@ table dim_repair_shift
 
 	column ShiftName
 		dataType: string
-		lineageTag: e20216d6-ec72-40e8-b42a-512b6df19c24
+		lineageTag: f972b3cc-06b7-4f7c-93e4-4f90348d32ba
 		summarizeBy: none
 		sourceColumn: ShiftName
 
@@ -22,7 +22,7 @@ table dim_repair_shift
 	column IsOvernightFlag
 		dataType: int64
 		formatString: 0
-		lineageTag: 8e77e21e-8888-47f1-9b10-533ece2019ae
+		lineageTag: 93a3a222-2780-40f8-86ab-d37517ce0650
 		summarizeBy: sum
 		sourceColumn: IsOvernightFlag
 
